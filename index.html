@@ -559,6 +559,20 @@ function fillSelect(id,items,first){
  items.map(x=>'<option value="'+safe(x.value)+'">'+safe(x.label)+'</option>').join("");
  if(items.some(x=>x.value===old))el.value=old;
 }
+ function updateProductCategories(selectedCategory=""){
+ const division=divisions.find(d=>d.id===$("pDivision").value);
+ const categories=division?.categories||[];
+
+ fillSelect(
+  "pCategory",
+  categories.map(c=>({value:c,label:c})),
+  "Select product category"
+ );
+
+ if(selectedCategory&&categories.includes(selectedCategory)){
+  $("pCategory").value=selectedCategory;
+ }
+ }
 function initialise(){
  $("today").textContent=new Date().toLocaleDateString("en-TZ",{weekday:"short",year:"numeric",month:"short",day:"numeric"});
  fillSelect("pDivision",divisions.map(d=>({value:d.id,label:d.name})));
