@@ -1,0 +1,845 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b25">
+<title>NEOLIFE | Global Enterprise System</title>
+<style>
+:root{
+ --bg:#f3f6f4;--nav:#102b25;--nav2:#183c32;
+ --green:#167653;--gold:#c79b42;--white:#fff;
+ --text:#20342d;--muted:#73847c;--line:#e0e8e3;
+ --red:#b84040;--shadow:0 4px 18px #102b2510;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-columns:255px 1fr}
+.sidebar{background:var(--nav);color:white;padding:20px 13px;min-height:100vh;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{padding:8px 12px 22px;border-bottom:1px solid #ffffff20}
+.brand h2{margin:0;font-size:24px;letter-spacing:1px}
+.brand h2 span{color:#e1bb65}
+.brand small{color:#a9c2b5;font-size:10px;letter-spacing:2px}
+.nav-title{font-size:10px;color:#8da99b;padding:20px 12px 7px;letter-spacing:1.5px}
+.nav button{display:block;width:100%;border:0;background:transparent;color:#d5e3dc;text-align:left;padding:11px 12px;border-radius:8px;margin:3px 0;font-size:13px}
+.nav button:hover,.nav button.active{background:#245342;color:white}
+.sidebar-foot{margin-top:25px;padding:12px;border-top:1px solid #ffffff20;color:#a9c2b5;font-size:11px;line-height:1.7}
+.main{min-width:0}
+.topbar{background:white;border-bottom:1px solid var(--line);padding:13px 23px;display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+.topbar h3{margin:0;font-size:17px}
+.topbar small{color:var(--muted)}
+.content{padding:23px;max-width:1600px;margin:auto}
+.page{display:none}.page.active{display:block}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.heading h1{font-size:23px;margin:0 0 5px}
+.heading p{margin:0;color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card,.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:17px;box-shadow:var(--shadow);min-width:0}
+.metric small{color:var(--muted);font-size:11px}
+.metric strong{display:block;font-size:25px;margin:9px 0 4px}
+.metric span{font-size:11px;color:var(--green)}
+.panel{margin-bottom:17px}
+.panel h3{font-size:15px;margin:0 0 14px}
+.division{border-left:4px solid var(--green)}
+.division:nth-child(2){border-left-color:var(--gold)}
+.division:nth-child(3){border-left-color:#6886b1}
+.division h3{margin-bottom:7px}
+.division p{font-size:12px;color:var(--muted);line-height:1.5}
+.btn{border:0;border-radius:7px;padding:10px 14px;background:var(--green);color:white;font-weight:700;font-size:12px}
+.btn.gold{background:var(--gold);color:#17251f}
+.btn.dark{background:var(--nav)}
+.btn.light{background:#edf3ef;color:var(--text)}
+.btn.red{background:var(--red)}
+.btn.small{padding:7px 9px;font-size:11px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.field label{display:block;font-size:11px;font-weight:700;color:#63756c;margin-bottom:6px}
+.field input,.field select,.field textarea,input.search{
+ width:100%;border:1px solid #d6e0d9;border-radius:7px;padding:10px;background:white;color:var(--text);outline:none;min-width:0
+}
+.field input:focus,.field select:focus,.field textarea:focus,input.search:focus{border-color:var(--green)}
+.field textarea{min-height:70px;resize:vertical}
+.wide{grid-column:1/-1}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px;font-size:12px}
+th,td{padding:11px 9px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;background:#f8faf8}
+.status{display:inline-block;padding:5px 8px;border-radius:20px;background:#e5f4eb;color:#176b48;font-size:10px}
+.status.low{background:#fff0dc;color:#98611b}
+.status.bad{background:#fde9e9;color:#a33232}
+.muted{color:var(--muted)}
+.smalltext{font-size:11px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{border:1px solid var(--line);background:white;padding:8px 12px;border-radius:7px;font-size:11px}
+.tabs button.active{background:var(--nav);color:white}
+.hidden{display:none!important}
+.division-tag{font-size:10px;color:#52665b;background:#eef4ef;border-radius:20px;padding:4px 7px}
+.empty{text-align:center;padding:28px;color:var(--muted);font-size:12px}
+#toast{position:fixed;bottom:20px;right:20px;background:var(--nav);color:white;padding:13px 17px;border-radius:8px;z-index:20;display:none;font-size:12px;box-shadow:var(--shadow)}
+.scanner{background:#eff7f1;border:1px dashed #7da68d;padding:14px;border-radius:9px;margin-bottom:13px}
+.scanner input{max-width:400px}
+.barcode-text{font-family:monospace;letter-spacing:2px;font-size:12px}
+.photo{width:100%;max-height:180px;object-fit:contain;background:#f4f6f4;border-radius:8px}
+.footer{font-size:10px;color:var(--muted);text-align:center;padding:20px}
+@media(max-width:950px){
+ .app{grid-template-columns:1fr}
+ .sidebar{height:auto;min-height:0;position:relative;padding:12px}
+ .brand{padding:7px 10px}
+ .nav{display:flex;overflow-x:auto;gap:5px}
+ .nav-title,.sidebar-foot{display:none}
+ .nav button{white-space:nowrap;width:auto;flex-shrink:0}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .topbar{position:relative}
+}
+@media(max-width:560px){
+ .content{padding:12px}
+ .topbar{padding:12px}
+ .grid,.grid.two,.form{grid-template-columns:1fr}
+ .wide{grid-column:auto}
+ .metric strong{font-size:21px}
+}
+@media print{
+ .sidebar,.topbar,.no-print,.actions{display:none!important}
+ .app{display:block}.content{padding:0}.page{display:none!important}
+ .page.active{display:block!important}
+ body{background:white}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<aside class="sidebar">
+ <div class="brand">
+  <h2>NEO<span>LIFE</span></h2>
+  <small>GLOBAL ENTERPRISE SYSTEM</small>
+ </div>
+ <nav class="nav">
+  <div class="nav-title">COMMAND CENTRE</div>
+  <button class="active" data-page="dashboard">▦ Executive Dashboard</button>
+  <button data-page="divisions">◈ Commercial Divisions</button>
+  <div class="nav-title">PRODUCT OPERATIONS</div>
+  <button data-page="products">▣ Product Centre</button>
+  <button data-page="inventory">▤ Inventory Management</button>
+  <button data-page="scanner">▥ Barcode Scanner</button>
+  <div class="nav-title">CUSTOMER & COMMERCE</div>
+  <button data-page="customers">♙ Customer Registry</button>
+  <button data-page="sales">▧ Sales & Cart</button>
+  <button data-page="returns">↩ Returns & Refunds</button>
+  <button data-page="payments">◇ Payment Records</button>
+  <div class="nav-title">INTELLIGENCE</div>
+  <button data-page="reports">▤ Reports & Analytics</button>
+  <button data-page="settings">⚙ System Settings</button>
+ </nav>
+ <div class="sidebar-foot">
+  AAMUSH TECHNOLOGIES<br>
+  NEOLIFE Enterprise Platform<br>
+  Independent application environment
+ </div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+ <div><h3 id="pageTitle">Executive Dashboard</h3><small>NEOLIFE Global Enterprise System</small></div>
+ <div class="smalltext muted" id="today"></div>
+</header>
+
+<div class="content">
+
+<!-- DASHBOARD -->
+<section class="page active" id="dashboard">
+ <div class="heading">
+  <div><h1>Executive Dashboard</h1><p>Enterprise operational overview and commercial performance.</p></div>
+  <button class="btn" onclick="showPage('sales')">+ New Sale</button>
+ </div>
+ <div class="grid" id="metrics"></div>
+ <div class="panel">
+  <h3>Commercial Divisions</h3>
+  <div class="grid" id="divisionCards"></div>
+ </div>
+ <div class="panel">
+  <h3>Recent Sales Transactions</h3>
+  <div class="table-wrap" id="recentSales"></div>
+ </div>
+ <div class="panel">
+  <h3>Inventory Alerts</h3>
+  <div class="table-wrap" id="alerts"></div>
+ </div>
+</section>
+
+<!-- DIVISIONS -->
+<section class="page" id="divisions">
+ <div class="heading"><div><h1>Commercial Divisions</h1><p>Three separate commercial operating areas within one enterprise.</p></div></div>
+ <div class="grid" id="divisionDetails"></div>
+ <div class="panel"><h3>Division Management Principle</h3>
+ <p class="smalltext muted">Each division retains its own product classification, operational controls, stock reporting and relevant compliance information. A shared product master and transaction framework supports consolidated executive reporting without mixing product categories.</p></div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="page" id="products">
+ <div class="heading"><div><h1>Product Centre</h1><p>Register and maintain the central product master catalogue.</p></div><button class="btn" onclick="productFormReset()">+ New Product</button></div>
+ <div class="panel">
+  <h3 id="productFormTitle">Product Registration</h3>
+  <form id="productForm">
+   <input type="hidden" id="pId">
+   <div class="form">
+    <div class="field"><label>Commercial Division *</label><select id="pDivision" required></select></div>
+    <div class="field"><label>Product Category *</label><input id="pCategory" required placeholder="Category"></div>
+    <div class="field"><label>Product Name *</label><input id="pName" required></div>
+    <div class="field"><label>Product Code *</label><input id="pCode" required></div>
+    <div class="field"><label>Barcode</label><input id="pBarcode" placeholder="Existing or internal barcode"></div>
+    <div class="field"><label>Unit of Measure</label><select id="pUnit"><option>Piece</option><option>Box</option><option>Bottle</option><option>Pack</option><option>Carton</option><option>Kg</option><option>Gram</option><option>Litre</option><option>Set</option></select></div>
+    <div class="field"><label>Cost Price (TZS)</label><input id="pCost" type="number" min="0" value="0"></div>
+    <div class="field"><label>Selling Price (TZS) *</label><input id="pPrice" type="number" min="0" required></div>
+    <div class="field"><label>Minimum Stock Level</label><input id="pMinimum" type="number" min="0" value="5"></div>
+    <div class="field"><label>Supplier</label><input id="pSupplier"></div>
+    <div class="field"><label>Registration Status</label><select id="pStatus"><option>Active</option><option>Inactive</option><option>Under Review</option></select></div>
+    <div class="field"><label>Regulatory / Handling Reference</label><input id="pCompliance" placeholder="Where applicable"></div>
+    <div class="wide actions"><button class="btn" type="submit">SAVE PRODUCT</button><button class="btn light" type="button" onclick="productFormReset()">CLEAR</button></div>
+   </div>
+  </form>
+ </div>
+ <div class="panel">
+  <h3>Registered Product Catalogue</h3>
+  <div class="form">
+   <div class="field"><label>Search products</label><input id="productSearch" placeholder="Name, code or barcode" oninput="renderProducts()"></div>
+   <div class="field"><label>Filter division</label><select id="productFilter" onchange="renderProducts()"><option value="">All divisions</option></select></div>
+  </div>
+  <div class="table-wrap" id="productTable"></div>
+ </div>
+</section>
+
+<!-- INVENTORY -->
+<section class="page" id="inventory">
+ <div class="heading"><div><h1>Inventory Management</h1><p>Batch-controlled stock receipts, balances and stock movement.</p></div></div>
+ <div class="grid" id="stockMetrics"></div>
+ <div class="panel">
+  <h3>Receive Stock / Record Stock Adjustment</h3>
+  <form id="stockForm">
+   <div class="form">
+    <div class="field"><label>Product *</label><select id="sProduct" required></select></div>
+    <div class="field"><label>Movement Type</label><select id="sType"><option value="RECEIPT">Stock Receipt</option><option value="ADJUSTMENT">Positive Adjustment</option><option value="DAMAGE">Damaged / Quarantine</option></select></div>
+    <div class="field"><label>Batch / Lot Number *</label><input id="sBatch" required></div>
+    <div class="field"><label>Expiry Date</label><input id="sExpiry" type="date"></div>
+    <div class="field"><label>Quantity *</label><input id="sQty" type="number" min="1" required></div>
+    <div class="field"><label>Supplier / Source</label><input id="sSupplier"></div>
+    <div class="field"><label>Reference Number</label><input id="sReference"></div>
+    <div class="field"><label>Movement Notes</label><input id="sNotes"></div>
+    <div class="wide actions"><button class="btn">RECORD MOVEMENT</button></div>
+   </div>
+  </form>
+ </div>
+ <div class="panel"><h3>Batch Inventory Register</h3><div class="table-wrap" id="batchTable"></div></div>
+ <div class="panel"><h3>Stock Movement Audit Trail</h3><div class="table-wrap" id="movementTable"></div></div>
+</section>
+
+<!-- BARCODE -->
+<section class="page" id="scanner">
+ <div class="heading"><div><h1>Barcode Scanner</h1><p>USB/Bluetooth keyboard scanners and compatible device cameras.</p></div></div>
+ <div class="panel">
+  <h3>Keyboard Scanner / Manual Barcode Input</h3>
+  <div class="scanner">
+   <label class="smalltext">Scan a barcode. Most USB and Bluetooth scanners enter the code and send Enter.</label>
+   <input class="search" id="scanInput" placeholder="Scan or enter barcode and press Enter">
+   <div class="actions"><button class="btn" onclick="lookupBarcode()">LOOK UP PRODUCT</button><button class="btn light" onclick="$('scanInput').value=''">CLEAR</button></div>
+  </div>
+  <div id="scanResult" class="smalltext muted">No product scanned.</div>
+ </div>
+ <div class="panel">
+  <h3>Camera-Based Scanning</h3>
+  <p class="smalltext muted">Requires a compatible browser, camera permission and HTTPS. BarcodeDetector availability depends on the device and browser.</p>
+  <video id="cameraVideo" style="width:100%;max-width:500px;background:#111;border-radius:8px" playsinline class="hidden"></video>
+  <div class="actions"><button class="btn" onclick="startCamera()">START CAMERA</button><button class="btn red" onclick="stopCamera()">STOP CAMERA</button></div>
+  <div id="cameraStatus" class="smalltext muted"></div>
+ </div>
+ <div class="panel"><h3>Barcode Product Reference</h3><div class="table-wrap" id="barcodeTable"></div></div>
+</section>
+
+<!-- CUSTOMERS -->
+<section class="page" id="customers">
+ <div class="heading"><div><h1>Customer Registry</h1><p>Customer identification and Tanzanian administrative location records.</p></div></div>
+ <div class="panel">
+  <h3>Customer Registration</h3>
+  <form id="customerForm">
+   <input type="hidden" id="cId">
+   <div class="form">
+    <div class="field"><label>Customer / Business Name *</label><input id="cName" required></div>
+    <div class="field"><label>Customer Type</label><select id="cType"><option>Individual</option><option>Retailer</option><option>Distributor</option><option>Institution</option><option>Farm / Agricultural Business</option><option>Corporate</option></select></div>
+    <div class="field"><label>Phone Number *</label><input id="cPhone" required placeholder="+255..."></div>
+    <div class="field"><label>Email</label><input id="cEmail" type="email"></div>
+    <div class="field"><label>Country</label><select id="cCountry"><option value="Tanzania">Tanzania</option><option>Other</option></select></div>
+    <div class="field"><label>Region *</label><select id="cRegion" required></select></div>
+    <div class="field"><label>District / City / Municipality *</label><input id="cDistrict" required></div>
+    <div class="field"><label>Ward</label><input id="cWard"></div>
+    <div class="field"><label>Street / Village / Hamlet</label><input id="cStreet"></div>
+    <div class="field"><label>Customer Account Reference</label><input id="cAccount"></div>
+    <div class="wide field"><label>Additional Address / Notes</label><textarea id="cAddress"></textarea></div>
+    <div class="wide actions"><button class="btn">SAVE CUSTOMER</button><button class="btn light" type="button" onclick="customerFormReset()">CLEAR</button></div>
+   </div>
+  </form>
+ </div>
+ <div class="panel"><h3>Registered Customers</h3><input class="search" id="customerSearch" placeholder="Search name, phone or location" oninput="renderCustomers()"><div class="table-wrap" id="customerTable"></div></div>
+</section>
+
+<!-- SALES -->
+<section class="page" id="sales">
+ <div class="heading"><div><h1>Sales & Cart</h1><p>Product sales, payment recording and transaction control.</p></div></div>
+ <div class="panel">
+  <h3>Scan or Add Products</h3>
+  <div class="form">
+   <div class="field"><label>Barcode / Product Code</label><input id="saleScan" placeholder="Scan then press Enter"></div>
+   <div class="field"><label>Product</label><select id="saleProduct"></select></div>
+   <div class="field"><label>Quantity</label><input id="saleQty" type="number" min="1" value="1"></div>
+   <div class="field"><label>Batch (if multiple batches)</label><select id="saleBatch"><option value="">Automatic batch selection</option></select></div>
+  </div>
+  <div class="actions"><button class="btn" onclick="addSaleProduct()">ADD TO CART</button></div>
+ </div>
+ <div class="panel">
+  <h3>Shopping Cart</h3>
+  <div class="field"><label>Customer</label><select id="saleCustomer"><option value="">Walk-in Customer</option></select></div>
+  <div class="table-wrap" id="cartTable"></div>
+  <div style="text-align:right;padding:15px 0"><span class="muted smalltext">TOTAL AMOUNT</span><div style="font-size:25px;font-weight:bold" id="cartTotal">TZS 0</div></div>
+  <h3>Payment and Sale Completion</h3>
+  <div class="form">
+   <div class="field"><label>Payment Method *</label><select id="payMethod"><option>Cash</option><option>Mobile Money</option><option>Bank Transfer</option><option>Authorised Credit</option></select></div>
+   <div class="field"><label>Amount Received (TZS)</label><input id="payAmount" type="number" min="0"></div>
+   <div class="field"><label>Payment Provider / Bank</label><input id="payProvider" placeholder="M-Pesa, Airtel Money, bank..."></div>
+   <div class="field"><label>Transaction Reference</label><input id="payReference"></div>
+   <div class="field"><label>Payment Status</label><select id="payStatus"><option>Confirmed</option><option>Pending Verification</option></select></div>
+   <div class="field"><label>Credit Authorisation Reference</label><input id="creditApproval" placeholder="Required for credit"></div>
+  </div>
+  <div class="actions"><button class="btn gold" onclick="completeSale()">COMPLETE SALE</button><button class="btn light" onclick="clearCart()">CLEAR CART</button></div>
+ </div>
+ <div class="panel"><h3>Sale Receipt</h3><div id="receipt" class="smalltext muted">No completed sale.</div></div>
+</section>
+
+<!-- RETURNS -->
+<section class="page" id="returns">
+ <div class="heading"><div><h1>Sales Returns & Refunds</h1><p>Controlled returns linked to original sales transactions.</p></div></div>
+ <div class="panel">
+  <h3>Register a Return</h3>
+  <form id="returnForm">
+   <div class="form">
+    <div class="field"><label>Original Sale Reference *</label><input id="rSale" required placeholder="Enter sale ID"></div>
+    <div class="field"><label>Product from Original Sale *</label><select id="rProduct" required></select></div>
+    <div class="field"><label>Return Quantity *</label><input id="rQty" type="number" min="1" required></div>
+    <div class="field"><label>Return Reason *</label><select id="rReason"><option>Damaged</option><option>Incorrect Product</option><option>Customer Request</option><option>Expired</option><option>Other</option></select></div>
+    <div class="field"><label>Returned Batch</label><input id="rBatch"></div>
+    <div class="field"><label>Disposition</label><select id="rDisposition"><option>Quarantine - Inspection Required</option><option>Return to Saleable Stock</option><option>Damaged - Not Saleable</option></select></div>
+    <div class="field"><label>Refund Method</label><select id="rMethod"><option>Original Payment Method</option><option>Cash</option><option>Mobile Money</option><option>Bank Transfer</option><option>Customer Credit Note</option></select></div>
+    <div class="field"><label>Refund Reference</label><input id="rReference"></div>
+    <div class="wide actions"><button class="btn">RECORD RETURN</button></div>
+   </div>
+  </form>
+ </div>
+ <div class="panel"><h3>Returns Register</h3><div class="table-wrap" id="returnTable"></div></div>
+</section>
+
+<!-- PAYMENTS -->
+<section class="page" id="payments">
+ <div class="heading"><div><h1>Payment Records</h1><p>Cash, mobile money, banking and authorised credit transactions.</p></div></div>
+ <div class="grid" id="paymentMetrics"></div>
+ <div class="panel"><h3>Payment Register</h3><div class="table-wrap" id="paymentTable"></div></div>
+ <div class="panel"><h3>Outstanding Customer Credit</h3><div class="table-wrap" id="creditTable"></div></div>
+</section>
+
+<!-- REPORTS -->
+<section class="page" id="reports">
+ <div class="heading"><div><h1>Reports & Analytics</h1><p>Sales performance, inventory and financial summaries.</p></div><button class="btn" onclick="window.print()">PRINT REPORT</button></div>
+ <div class="panel">
+  <div class="form">
+   <div class="field"><label>Report Start Date</label><input id="reportStart" type="date"></div>
+   <div class="field"><label>Report End Date</label><input id="reportEnd" type="date"></div>
+   <div class="field"><label>Division</label><select id="reportDivision"><option value="">All divisions</option></select></div>
+   <div class="field"><label>Report Type</label><select id="reportType"><option value="sales">Sales</option><option value="payments">Payments</option><option value="inventory">Inventory</option><option value="returns">Returns</option></select></div>
+  </div>
+  <div class="actions"><button class="btn" onclick="generateReport()">GENERATE REPORT</button><button class="btn light" onclick="monthlyReport()">THIS MONTH</button><button class="btn light" onclick="dailyReport()">TODAY</button><button class="btn dark" onclick="exportReport()">EXPORT CSV</button></div>
+ </div>
+ <div class="panel"><h3>Report Summary</h3><div id="reportSummary" class="grid"></div></div>
+ <div class="panel"><h3>Report Details</h3><div class="table-wrap" id="reportTable"></div></div>
+</section>
+
+<!-- SETTINGS -->
+<section class="page" id="settings">
+ <div class="heading"><div><h1>System Settings</h1><p>Application identity, data management and operational controls.</p></div></div>
+ <div class="panel">
+  <h3>Enterprise Identity</h3>
+  <p class="smalltext">Platform: NEO Global Enterprise System</p>
+  <p class="smalltext">Commercial Brand: NEOLIFE</p>
+  <p class="smalltext">Developer: AAMUSH TECHNOLOGIES</p>
+  <p class="smalltext">Environment: Independent browser-based application</p>
+ </div>
+ <div class="panel">
+  <h3>Data Management</h3>
+  <p class="smalltext muted">The initial foundation stores records in this browser's local storage. Export backups regularly. This is not yet a shared multi-user database.</p>
+  <div class="actions">
+   <button class="btn" onclick="exportBackup()">EXPORT DATA BACKUP</button>
+   <button class="btn light" onclick="$('restoreFile').click()">RESTORE BACKUP</button>
+   <input id="restoreFile" type="file" accept=".json,application/json" hidden onchange="restoreBackup(this)">
+  </div>
+ </div>
+ <div class="panel">
+  <h3>System Isolation</h3>
+  <p class="smalltext muted">NEOLIFE uses its own storage namespace. It does not read or write TibaPro or PMC application records.</p>
+  <p class="smalltext">Storage namespace: <b>neolife_global_enterprise_v1</b></p>
+ </div>
+ <div class="panel">
+  <h3>Homepage Asset</h3>
+  <p class="smalltext muted">The agreed homepage photograph will be referenced as assets/afya-ni-mtaji-homepage.jpg when the public landing page is implemented.</p>
+ </div>
+</section>
+
+<div class="footer">NEOLIFE Global Enterprise System · AAMUSH TECHNOLOGIES</div>
+</div>
+</main>
+</div>
+<div id="toast"></div>
+
+<script>
+"use strict";
+
+const KEY="neolife_global_enterprise_v1";
+const $=id=>document.getElementById(id);
+const fmt=n=>"TZS "+Number(n||0).toLocaleString("en-TZ");
+const today=()=>new Date().toISOString().slice(0,10);
+const stamp=()=>new Date().toISOString();
+const uid=prefix=>prefix+"-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
+
+const divisions=[
+ {id:"nutrition",name:"Human Nutrition & Health",description:"Human nutrition, dietary products and health-related product ranges.",color:"#167653"},
+ {id:"wellness",name:"Wellness & Lifestyle",description:"Wellness, lifestyle and personal-care product ranges.",color:"#c79b42"},
+ {id:"agriculture",name:"Agriculture & Farm Solutions",description:"Agricultural products, farm inputs and farm-management solutions.",color:"#6886b1"}
+];
+
+const regions=[
+"Arusha","Dar es Salaam","Dodoma","Geita","Iringa","Kagera","Katavi",
+"Kigoma","Kilimanjaro","Lindi","Manyara","Mara","Mbeya","Morogoro",
+"Mtwara","Mwanza","Njombe","Pemba North","Pemba South","Pwani",
+"Rukwa","Ruvuma","Shinyanga","Simiyu","Singida","Songwe",
+"Tabora","Tanga","Unguja North","Unguja South","Unguja West"
+];
+
+function freshData(){
+ return {products:[],batches:[],movements:[],customers:[],sales:[],payments:[],returns:[]};
+}
+function loadData(){
+ try{
+  const d=JSON.parse(localStorage.getItem(KEY));
+  return d&&typeof d==="object"?{...freshData(),...d}:freshData();
+ }catch(e){return freshData();}
+}
+let db=loadData();
+let cart=[];
+let cameraStream=null;
+let reportRows=[];
+
+function save(){
+ localStorage.setItem(KEY,JSON.stringify(db));
+}
+function toast(message){
+ const t=$("toast");t.textContent=message;t.style.display="block";
+ clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.display="none",2600);
+}
+function safe(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function table(headers,rows){
+ if(!rows.length)return '<div class="empty">No records available.</div>';
+ return '<table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+function divisionName(id){return divisions.find(d=>d.id===id)?.name||"Unassigned";}
+function product(id){return db.products.find(p=>p.id===id);}
+function customer(id){return db.customers.find(c=>c.id===id);}
+function batchesFor(id){return db.batches.filter(b=>b.productId===id);}
+function batchBalance(b){return Math.max(0,Number(b.qty||0));}
+function totalStock(id){return batchesFor(id).reduce((s,b)=>s+batchBalance(b),0);}
+function availableBatches(id){return batchesFor(id).filter(b=>b.qty>0&&!b.quarantined);}
+
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+ const btn=document.querySelector('[data-page="'+id+'"]');
+ $("pageTitle").textContent=btn?btn.textContent.trim():id;
+ renderAll();
+ window.scrollTo(0,0);
+}
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+
+function fillSelect(id,items,first){
+ const el=$(id);if(!el)return;
+ const old=el.value;
+ el.innerHTML=(first!==undefined?'<option value="">'+safe(first)+'</option>':'')+
+ items.map(x=>'<option value="'+safe(x.value)+'">'+safe(x.label)+'</option>').join("");
+ if(items.some(x=>x.value===old))el.value=old;
+}
+function initialise(){
+ $("today").textContent=new Date().toLocaleDateString("en-TZ",{weekday:"short",year:"numeric",month:"short",day:"numeric"});
+ fillSelect("pDivision",divisions.map(d=>({value:d.id,label:d.name})));
+ fillSelect("productFilter",divisions.map(d=>({value:d.id,label:d.name})),"All divisions");
+ fillSelect("reportDivision",divisions.map(d=>({value:d.id,label:d.name})),"All divisions");
+ fillSelect("cRegion",regions.map(r=>({value:r,label:r})),"Select region");
+ $("reportStart").value=today().slice(0,8)+"01";
+ $("reportEnd").value=today();
+ $("reportDivision").value="";
+ renderAll();
+}
+function renderAll(){
+ renderDashboard();renderDivisionCards();renderProducts();renderStock();
+ renderCustomers();renderCart();renderPayments();renderReturns();
+ renderBarcode();refreshSelects();
+}
+function refreshSelects(){
+ const productOptions=db.products.map(p=>({value:p.id,label:p.name+" ("+p.code+")"}));
+ ["sProduct","saleProduct","rProduct"].forEach(id=>{
+  if($(id))fillSelect(id,productOptions,"Select product");
+ });
+ if($("saleCustomer")){
+  fillSelect("saleCustomer",db.customers.map(c=>({value:c.id,label:c.name+" - "+c.phone})),"Walk-in Customer");
+ }
+ updateBatchSelect();
+}
+function renderDashboard(){
+ const salesToday=db.sales.filter(s=>s.date===today());
+ const revenue=salesToday.reduce((n,s)=>n+s.total,0);
+ const stock=db.products.reduce((n,p)=>n+totalStock(p.id),0);
+ const low=db.products.filter(p=>totalStock(p.id)<=Number(p.minimum||0)).length;
+ const metrics=[
+  ["REGISTERED PRODUCTS",db.products.length,"Central catalogue"],
+  ["REGISTERED CUSTOMERS",db.customers.length,"Customer accounts"],
+  ["TODAY'S SALES",fmt(revenue),salesToday.length+" transactions"],
+  ["LOW STOCK ALERTS",low,"Products requiring review"]
+ ];
+ $("metrics").innerHTML=metrics.map(m=>'<div class="card metric"><small>'+m[0]+'</small><strong>'+m[1]+'</strong><span>'+m[2]+'</span></div>').join("");
+ $("recentSales").innerHTML=table(["Reference","Date","Customer","Amount","Status"],db.sales.slice().reverse().slice(0,8).map(s=>[
+ safe(s.id),s.date,safe(customer(s.customerId)?.name||"Walk-in"),fmt(s.total),
+ '<span class="status">'+safe(s.status)+'</span>'
+ ]));
+ $("alerts").innerHTML=table(["Product","Division","Available Stock","Minimum","Status"],db.products.filter(p=>totalStock(p.id)<=Number(p.minimum||0)).map(p=>[
+ safe(p.name),safe(divisionName(p.division)),totalStock(p.id),p.minimum,'<span class="status low">LOW STOCK</span>'
+ ]));
+}
+function renderDivisionCards(){
+ const html=divisions.map(d=>{
+ const products=db.products.filter(p=>p.division===d.id);
+ const revenue=db.sales.reduce((n,s)=>n+s.items.filter(i=>i.division===d.id).reduce((a,i)=>a+i.total,0),0);
+ return '<div class="card division"><h3>'+safe(d.name)+'</h3><p>'+safe(d.description)+'</p><strong>'+products.length+'</strong> <span class="muted smalltext">products</span><p>Sales value: <b>'+fmt(revenue)+'</b></p><button class="btn small" onclick="filterDivision(\''+d.id+'\')">VIEW PRODUCTS</button></div>';
+ }).join("");
+ $("divisionCards").innerHTML=html;$("divisionDetails").innerHTML=html;
+}
+function filterDivision(id){$("productFilter").value=id;showPage("products");renderProducts();}
+
+function productFormReset(){
+ $("productForm").reset();$("pId").value="";$("pMinimum").value=5;$("productFormTitle").textContent="Product Registration";
+}
+$("productForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const id=$("pId").value;
+ const code=$("pCode").value.trim();
+ if(db.products.some(p=>p.code.toLowerCase()===code.toLowerCase()&&p.id!==id))return toast("Product code already exists.");
+ const p={
+  id:id||uid("PRD"),division:$("pDivision").value,category:$("pCategory").value.trim(),
+  name:$("pName").value.trim(),code,barcode:$("pBarcode").value.trim()||code,
+  unit:$("pUnit").value,cost:+$("pCost").value||0,price:+$("pPrice").value,
+  minimum:+$("pMinimum").value||0,supplier:$("pSupplier").value.trim(),
+  status:$("pStatus").value,compliance:$("pCompliance").value.trim(),updated:stamp()
+ };
+ if(id){const i=db.products.findIndex(x=>x.id===id);if(i>=0)db.products[i]=p;}
+ else db.products.push(p);
+ save();productFormReset();renderAll();toast("Product saved.");
+});
+function editProduct(id){
+ const p=product(id);if(!p)return;
+ $("pId").value=p.id;
+ ["Division","Category","Name","Code","Barcode","Unit","Cost","Price","Minimum","Supplier","Status","Compliance"].forEach(k=>{
+  const map={Division:"pDivision",Category:"pCategory",Name:"pName",Code:"pCode",Barcode:"pBarcode",Unit:"pUnit",Cost:"pCost",Price:"pPrice",Minimum:"pMinimum",Supplier:"pSupplier",Status:"pStatus",Compliance:"pCompliance"};
+  $(map[k]).value=p[k.toLowerCase()]??"";
+ });
+ $("productFormTitle").textContent="Edit Product";
+ window.scrollTo(0,0);
+}
+function renderProducts(){
+ if(!$("productTable"))return;
+ const q=($("productSearch")?.value||"").toLowerCase();
+ const f=$("productFilter")?.value||"";
+ const rows=db.products.filter(p=>(!f||p.division===f)&&[p.name,p.code,p.barcode,p.category].join(" ").toLowerCase().includes(q));
+ $("productTable").innerHTML=table(["Product","Division","Code / Barcode","Price","Stock","Status","Action"],rows.map(p=>[
+ '<b>'+safe(p.name)+'</b><br><span class="muted">'+safe(p.category)+'</span>',
+ safe(divisionName(p.division)),safe(p.code)+'<br><span class="barcode-text">'+safe(p.barcode)+'</span>',
+ fmt(p.price),totalStock(p.id),'<span class="status">'+safe(p.status)+'</span>',
+ '<button class="btn small light" onclick="editProduct(\''+p.id+'\')">EDIT</button>'
+ ]));
+}
+
+$("stockForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const id=$("sProduct").value,q=+$("sQty").value;
+ if(!id||q<=0)return toast("Select a product and valid quantity.");
+ const p=product(id),type=$("sType").value;
+ const batchNo=$("sBatch").value.trim();
+ if(type!=="DAMAGE"&&!batchNo)return toast("Batch number is required.");
+ if(type==="DAMAGE"){
+  const candidates=availableBatches(id);
+  if(candidates.reduce((n,b)=>n+b.qty,0)<q)return toast("Insufficient saleable stock for this adjustment.");
+  let remaining=q;
+  for(const b of candidates){
+   const take=Math.min(remaining,b.qty);b.qty-=take;remaining-=take;if(!remaining)break;
+  }
+  db.movements.push({id:uid("MOV"),productId:id,type,qty:-q,batch:batchNo||"Multiple",date:today(),reference:$("sReference").value,notes:$("sNotes").value});
+ }else{
+  let b=db.batches.find(x=>x.productId===id&&x.batch===batchNo);
+  if(b){b.qty+=q;if($("sExpiry").value)b.expiry=$("sExpiry").value;}
+  else db.batches.push({id:uid("BAT"),productId:id,batch:batchNo,expiry:$("sExpiry").value,qty:q,supplier:$("sSupplier").value,quarantined:false});
+  db.movements.push({id:uid("MOV"),productId:id,type,qty:q,batch:batchNo,date:today(),reference:$("sReference").value,notes:$("sNotes").value});
+ }
+ save();$("stockForm").reset();renderAll();toast("Stock movement recorded.");
+});
+function renderStock(){
+ const total=db.products.reduce((n,p)=>n+totalStock(p.id),0);
+ const expired=db.batches.filter(b=>b.expiry&&b.expiry<today()&&b.qty>0).length;
+ $("stockMetrics").innerHTML=[
+ ["TOTAL STOCK UNITS",total],["BATCH RECORDS",db.batches.length],
+ ["LOW STOCK PRODUCTS",db.products.filter(p=>totalStock(p.id)<=p.minimum).length],
+ ["EXPIRED BATCHES",expired]
+ ].map(x=>'<div class="card metric"><small>'+x[0]+'</small><strong>'+x[1]+'</strong></div>').join("");
+ $("batchTable").innerHTML=table(["Product","Batch","Expiry","Supplier","Quantity","Condition"],db.batches.map(b=>{
+ const p=product(b.productId);const expired=b.expiry&&b.expiry<today();
+ return [safe(p?.name||"Unknown"),safe(b.batch),safe(b.expiry||"Not recorded"),safe(b.supplier||"Not recorded"),b.qty,
+ expired?'<span class="status bad">EXPIRED</span>':b.quarantined?'<span class="status low">QUARANTINE</span>':'<span class="status">RECORDED</span>'];
+ }));
+ $("movementTable").innerHTML=table(["Date","Product","Type","Batch","Quantity","Reference"],db.movements.slice().reverse().slice(0,100).map(m=>[
+ m.date,safe(product(m.productId)?.name||"Unknown"),safe(m.type),safe(m.batch),m.qty,safe(m.reference||"-")
+ ]));
+}
+
+$("customerForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const id=$("cId").value;
+ const c={id:id||uid("CUS"),name:$("cName").value.trim(),type:$("cType").value,phone:$("cPhone").value.trim(),email:$("cEmail").value.trim(),country:$("cCountry").value,region:$("cRegion").value,district:$("cDistrict").value.trim(),ward:$("cWard").value.trim(),street:$("cStreet").value.trim(),account:$("cAccount").value.trim(),address:$("cAddress").value.trim(),updated:stamp()};
+ if(id){const i=db.customers.findIndex(x=>x.id===id);if(i>=0)db.customers[i]=c;}
+ else db.customers.push(c);
+ save();customerFormReset();renderAll();toast("Customer record saved.");
+});
+function customerFormReset(){$("customerForm").reset();$("cId").value="";}
+function renderCustomers(){
+ const q=($("customerSearch")?.value||"").toLowerCase();
+ const rows=db.customers.filter(c=>[c.name,c.phone,c.region,c.district,c.ward,c.street].join(" ").toLowerCase().includes(q));
+ $("customerTable").innerHTML=table(["Customer","Type","Phone","Region","District / City","Ward / Street","Action"],rows.map(c=>[
+ safe(c.name),safe(c.type),safe(c.phone),safe(c.region),safe(c.district),safe([c.ward,c.street].filter(Boolean).join(" / ")),
+ '<button class="btn small light" onclick="editCustomer(\''+c.id+'\')">EDIT</button>'
+ ]));
+}
+function editCustomer(id){
+ const c=customer(id);if(!c)return;
+ $("cId").value=c.id;
+ ["Name","Type","Phone","Email","Country","Region","District","Ward","Street","Account","Address"].forEach(k=>{
+ const map={Name:"cName",Type:"cType",Phone:"cPhone",Email:"cEmail",Country:"cCountry",Region:"cRegion",District:"cDistrict",Ward:"cWard",Street:"cStreet",Account:"cAccount",Address:"cAddress"};
+ $(map[k]).value=c[k.toLowerCase()]||"";
+ });
+ window.scrollTo(0,0);
+}
+
+function updateBatchSelect(){
+ const id=$("saleProduct")?.value;
+ const batches=id?availableBatches(id):[];
+ fillSelect("saleBatch",batches.map(b=>({value:b.id,label:b.batch+" — "+b.qty+" available"})),"Automatic batch selection");
+}
+$("saleProduct").addEventListener("change",updateBatchSelect);
+$("saleScan").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();addSaleProduct();}});
+$("scanInput").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();lookupBarcode();}});
+function addSaleProduct(){
+ const code=$("saleScan").value.trim();
+ let p=code?db.products.find(x=>x.barcode===code||x.code===code):product($("saleProduct").value);
+ if(!p)return toast("Product not found.");
+ const qty=+$("saleQty").value||1;
+ const batchId=$("saleBatch").value;
+ let batch=batchId?db.batches.find(b=>b.id===batchId):availableBatches(p.id).filter(b=>!b.expiry||b.expiry>=today()).sort((a,b)=>(a.expiry||"9999").localeCompare(b.expiry||"9999"))[0];
+ if(!batch)return toast("No available, non-quarantined batch for this product.");
+ if(batch.qty<qty)return toast("Insufficient stock in selected batch.");
+ const existing=cart.find(i=>i.productId===p.id&&i.batchId===batch.id);
+ if(existing){if(existing.qty+qty>batch.qty)return toast("Requested quantity exceeds available batch stock.");existing.qty+=qty;}
+ else cart.push({productId:p.id,batchId:batch.id,qty,price:p.price,name:p.name,code:p.code,batch:batch.batch,division:p.division,total:qty*p.price});
+ $("saleScan").value="";$("saleQty").value=1;renderCart();toast("Product added to cart.");
+}
+function renderCart(){
+ if(!$("cartTable"))return;
+ $("cartTable").innerHTML=table(["Product","Batch","Quantity","Unit Price","Subtotal","Action"],cart.map((i,n)=>[
+ safe(i.name),safe(i.batch),i.qty,fmt(i.price),fmt(i.qty*i.price),
+ '<button class="btn red small" onclick="removeCart('+n+')">REMOVE</button>'
+ ]));
+ $("cartTotal").textContent=fmt(cart.reduce((n,i)=>n+i.qty*i.price,0));
+}
+function removeCart(i){cart.splice(i,1);renderCart();}
+function clearCart(){cart=[];renderCart();}
+function completeSale(){
+ if(!cart.length)return toast("The cart is empty.");
+ const total=cart.reduce((n,i)=>n+i.qty*i.price,0);
+ const method=$("payMethod").value,amount=+$("payAmount").value||0;
+ const status=$("payStatus").value,approval=$("creditApproval").value.trim();
+ if(method==="Authorised Credit"&&!approval)return toast("Credit authorisation reference required.");
+ if(method!=="Authorised Credit"&&amount>total)return toast("Amount received cannot exceed sale total.");
+ if(method!=="Authorised Credit"&&status==="Confirmed"&&amount<total)return toast("Confirmed payment must cover the full total. Use pending verification or authorised credit where appropriate.");
+ for(const i of cart){const b=db.batches.find(x=>x.id===i.batchId);if(!b||b.qty<i.qty)return toast("Stock changed. Review cart and batch availability.");}
+ const saleId=uid("SALE");
+ const saleStatus=method==="Authorised Credit"?"CREDIT OUTSTANDING":status==="Confirmed"?"PAID":"PAYMENT PENDING";
+ const sale={id:saleId,date:today(),timestamp:stamp(),customerId:$("saleCustomer").value||"",items:cart.map(i=>({...i,total:i.qty*i.price})),total,method,amountPaid:method==="Authorised Credit"?0:amount,provider:$("payProvider").value,reference:$("payReference").value,approval,status:saleStatus};
+ cart.forEach(i=>{const b=db.batches.find(x=>x.id===i.batchId);b.qty-=i.qty;});
+ db.sales.push(sale);
+ db.payments.push({id:uid("PAY"),saleId,date:today(),method,amount:method==="Authorised Credit"?0:amount,provider:sale.provider,reference:sale.reference,status,approval});
+ save();
+ $("receipt").innerHTML='<b>Sale '+safe(saleId)+'</b><br>Date: '+sale.date+'<br>Customer: '+safe(customer(sale.customerId)?.name||"Walk-in")+'<br>Total: '+fmt(total)+'<br>Paid: '+fmt(sale.amountPaid)+'<br>Balance: '+fmt(total-sale.amountPaid)+'<br>Status: '+safe(saleStatus)+'<br><button class="btn small no-print" onclick="printReceipt(\''+saleId+'\')">PRINT RECEIPT</button>';
+ clearCart();$("payAmount").value="";$("payReference").value="";$("payProvider").value="";$("creditApproval").value="";
+ renderAll();toast("Sale recorded: "+saleId);
+}
+function printReceipt(id){
+ const s=db.sales.find(x=>x.id===id);if(!s)return;
+ const w=window.open("","_blank");
+ if(!w)return toast("Allow pop-ups to print receipt.");
+ w.document.write("<html><head><title>NEOLIFE Receipt</title></head><body style='font-family:Arial;padding:25px'><h2>NEOLIFE</h2><p>Sale: "+safe(s.id)+"</p><p>Date: "+s.date+"</p><hr>"+s.items.map(i=>"<p>"+safe(i.name)+" — "+i.qty+" × "+fmt(i.price)+" = "+fmt(i.total)+"</p>").join("")+"<hr><h3>Total: "+fmt(s.total)+"</h3><p>Payment: "+safe(s.method)+"</p><p>Status: "+safe(s.status)+"</p></body></html>");
+ w.document.close();w.print();
+}
+
+function renderReturns(){
+ $("returnTable").innerHTML=table(["Reference","Original Sale","Date","Product","Quantity","Reason","Disposition","Refund"],db.returns.slice().reverse().map(r=>[
+ safe(r.id),safe(r.saleId),r.date,safe(product(r.productId)?.name||"Unknown"),r.qty,safe(r.reason),safe(r.disposition),fmt(r.refund)
+ ]));
+}
+$("returnForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const s=db.sales.find(x=>x.id===$("rSale").value.trim());
+ if(!s)return toast("Original sale reference not found.");
+ const pId=$("rProduct").value;
+ const item=s.items.find(i=>i.productId===pId);
+ if(!item)return toast("Product is not part of the original sale.");
+ const already=db.returns.filter(r=>r.saleId===s.id&&r.productId===pId).reduce((n,r)=>n+r.qty,0);
+ const qty=+$("rQty").value;
+ if(qty<=0||already+qty>item.qty)return toast("Return quantity exceeds the remaining quantity sold.");
+ const batch=$("rBatch").value.trim()||item.batch;
+ const refund=qty*item.price;
+ const disposition=$("rDisposition").value;
+ if(disposition==="Return to Saleable Stock"){
+  const b=db.batches.find(x=>x.productId===pId&&x.batch===batch);
+  if(b)b.qty+=qty;else db.batches.push({id:uid("BAT"),productId:pId,batch,expiry:"",qty,supplier:"Customer return",quarantined:false});
+ }else{
+  db.batches.push({id:uid("BAT"),productId:pId,batch,expiry:"",qty,supplier:"Customer return",quarantined:true});
+ }
+ const r={id:uid("RET"),saleId:s.id,productId:pId,date:today(),qty,reason:$("rReason").value,batch,disposition,method:$("rMethod").value,reference:$("rReference").value,refund};
+ db.returns.push(r);
+ db.movements.push({id:uid("MOV"),productId:pId,type:"CUSTOMER RETURN",qty,batch,date:today(),reference:r.id,notes:disposition});
+ save();$("returnForm").reset();renderAll();toast("Return recorded. Refund must be processed and reconciled separately.");
+});
+
+function renderPayments(){
+ const paid=db.payments.filter(p=>p.status==="Confirmed").reduce((n,p)=>n+p.amount,0);
+ const pending=db.payments.filter(p=>p.status!=="Confirmed").reduce((n,p)=>n+p.amount,0);
+ const credit=db.sales.filter(s=>s.status==="CREDIT OUTSTANDING").reduce((n,s)=>n+s.total,0);
+ $("paymentMetrics").innerHTML=[["CONFIRMED PAYMENTS",fmt(paid)],["PENDING PAYMENTS",fmt(pending)],["CREDIT SALES",fmt(credit)],["PAYMENT RECORDS",db.payments.length]].map(x=>'<div class="card metric"><small>'+x[0]+'</small><strong>'+x[1]+'</strong></div>').join("");
+ $("paymentTable").innerHTML=table(["Date","Payment Ref","Sale Ref","Method","Provider","Amount","Status"],db.payments.slice().reverse().map(p=>[
+ p.date,safe(p.id),safe(p.saleId),safe(p.method),safe(p.provider||"-"),fmt(p.amount),safe(p.status)
+ ]));
+ $("creditTable").innerHTML=table(["Customer","Sale","Total","Paid","Outstanding"],db.sales.filter(s=>s.total>s.amountPaid).map(s=>[
+ safe(customer(s.customerId)?.name||"Walk-in"),safe(s.id),fmt(s.total),fmt(s.amountPaid),fmt(s.total-s.amountPaid)
+ ]));
+}
+
+function lookupBarcode(){
+ const code=$("scanInput").value.trim();
+ const p=db.products.find(x=>x.barcode===code||x.code===code);
+ if(!p){$("scanResult").innerHTML='<span class="status bad">PRODUCT NOT FOUND</span>';return;}
+ $("scanResult").innerHTML='<h3>'+safe(p.name)+'</h3><p>Code: '+safe(p.code)+' | Division: '+safe(divisionName(p.division))+'</p><p>Price: '+fmt(p.price)+' | Stock: '+totalStock(p.id)+' '+safe(p.unit)+'</p>';
+}
+function renderBarcode(){
+ $("barcodeTable").innerHTML=table(["Product","Product Code","Barcode","Division","Available Stock"],db.products.map(p=>[
+ safe(p.name),safe(p.code),'<span class="barcode-text">'+safe(p.barcode)+'</span>',safe(divisionName(p.division)),totalStock(p.id)
+ ]));
+}
+async function startCamera(){
+ if(!("BarcodeDetector" in window)){ $("cameraStatus").textContent="This browser does not support native BarcodeDetector. Use a USB/Bluetooth scanner or a compatible scanning browser.";return;}
+ try{
+  const detector=new BarcodeDetector({formats:["ean_13","ean_8","upc_a","upc_e","code_128","code_39","qr_code"]});
+  cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});
+  const video=$("cameraVideo");video.srcObject=cameraStream;video.classList.remove("hidden");await video.play();
+  $("cameraStatus").textContent="Camera active. Point it at a product barcode.";
+  const scan=async()=>{
+   if(!cameraStream)return;
+   try{
+    const codes=await detector.detect(video);
+    if(codes.length){
+     $("scanInput").value=codes[0].rawValue;lookupBarcode();
+     stopCamera();return;
+    }
+   }catch(e){}
+   if(cameraStream)requestAnimationFrame(scan);
+  };
+  scan();
+ }catch(e){$("cameraStatus").textContent="Camera could not start. Check HTTPS permissions and device access.";}
+}
+function stopCamera(){
+ if(cameraStream)cameraStream.getTracks().forEach(t=>t.stop());
+ cameraStream=null;$("cameraVideo").srcObject=null;$("cameraVideo").classList.add("hidden");
+ $("cameraStatus").textContent="Camera stopped.";
+}
+
+function dateFilter(rows){
+ const start=$("reportStart").value,end=$("reportEnd").value,div=$("reportDivision").value;
+ return rows.filter(x=>(!start||x.date>=start)&&(!end||x.date<=end)).filter(x=>!div||x.items?.some(i=>i.division===div)||x.productId&&product(x.productId)?.division===div);
+}
+function generateReport(){
+ const type=$("reportType").value;
+ let rows=[],summary=[];
+ if(type==="sales"){
+  rows=dateFilter(db.sales);
+  summary=[["Transactions",rows.length],["Sales Value",fmt(rows.reduce((n,s)=>n+s.total,0))],["Recorded Payments",fmt(rows.reduce((n,s)=>n+s.amountPaid,0))]];
+  $("reportTable").innerHTML=table(["Sale","Date","Customer","Method","Total","Paid","Status"],rows.map(s=>[safe(s.id),s.date,safe(customer(s.customerId)?.name||"Walk-in"),safe(s.method),fmt(s.total),fmt(s.amountPaid),safe(s.status)]));
+ }else if(type==="payments"){
+  rows=db.payments.filter(p=>(!$("reportStart").value||p.date>=$("reportStart").value)&&(!$("reportEnd").value||p.date<=$("reportEnd").value));
+  summary=[["Payment Records",rows.length],["Payment Amount",fmt(rows.reduce((n,p)=>n+p.amount,0))]];
+  $("reportTable").innerHTML=table(["Payment","Sale","Date","Method","Amount","Status"],rows.map(p=>[safe(p.id),safe(p.saleId),p.date,safe(p.method),fmt(p.amount),safe(p.status)]));
+ }else if(type==="inventory"){
+  rows=db.batches.filter(b=>!$("reportDivision").value||product(b.productId)?.division===$("reportDivision").value);
+  summary=[["Batch Records",rows.length],["Stock Units",rows.reduce((n,b)=>n+b.qty,0)]];
+  $("reportTable").innerHTML=table(["Product","Division","Batch","Expiry","Quantity","Supplier"],rows.map(b=>[safe(product(b.productId)?.name||"Unknown"),safe(divisionName(product(b.productId)?.division)),safe(b.batch),safe(b.expiry||"-"),b.qty,safe(b.supplier||"-")]));
+ }else{
+  rows=db.returns.filter(r=>(!$("reportStart").value||r.date>=$("reportStart").value)&&(!$("reportEnd").value||r.date<=$("reportEnd").value)&&(!$("reportDivision").value||product(r.productId)?.division===$("reportDivision").value));
+  summary=[["Returns",rows.length],["Refund Value",fmt(rows.reduce((n,r)=>n+r.refund,0))]];
+  $("reportTable").innerHTML=table(["Return","Sale","Date","Product","Quantity","Reason","Refund"],rows.map(r=>[safe(r.id),safe(r.saleId),r.date,safe(product(r.productId)?.name||"Unknown"),r.qty,safe(r.reason),fmt(r.refund)]));
+ }
+ reportRows=rows;
+ $("reportSummary").innerHTML=summary.map(x=>'<div class="card metric"><small>'+x[0]+'</small><strong>'+x[1]+'</strong></div>').join("");
+}
+function dailyReport(){$("reportStart").value=today();$("reportEnd").value=today();generateReport();}
+function monthlyReport(){const d=new Date();$("reportStart").value=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-01";$("reportEnd").value=today();generateReport();}
+function exportReport(){
+ const rows=reportRows;if(!rows.length)return toast("Generate a report with records first.");
+ const csv=Object.keys(rows[0]).filter(k=>typeof rows[0][k]!=="object").join(",")+"\n"+
+ rows.map(r=>Object.keys(rows[0]).filter(k=>typeof r[k]!=="object").map(k=>'"'+String(r[k]??"").replace(/"/g,'""')+'"').join(",")).join("\n");
+ downloadFile(csv,"NEOLIFE_Report.csv","text/csv");
+}
+function downloadFile(content,name,type){
+ const a=document.createElement("a"),url=URL.createObjectURL(new Blob([content],{type}));
+ a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);
+}
+function exportBackup(){
+ downloadFile(JSON.stringify(db,null,2),"NEOLIFE_Data_Backup_"+today()+".json","application/json");
+}
+function restoreBackup(input){
+ const f=input.files[0];if(!f)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const d=JSON.parse(reader.result);
+   for(const k of Object.keys(freshData()))if(!Array.isArray(d[k]))throw Error("Invalid backup structure");
+   if(!confirm("Replace current NEOLIFE browser records with this backup?"))return;
+   db={...freshData(),...d};save();renderAll();toast("Backup restored.");
+  }catch(e){toast("Backup file is invalid.");}
+ };
+ reader.readAsText(f);input.value="";
+}
+
+initialise();
+</script>
+</body>
+</html>
