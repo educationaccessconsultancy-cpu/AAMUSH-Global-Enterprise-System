@@ -573,6 +573,9 @@ function fillSelect(id,items,first){
   $("pCategory").value=selectedCategory;
  }
  }
+ $("pDivision").addEventListener("change",()=>{
+  updateProductCategories();
+});
 function initialise(){
  $("today").textContent=new Date().toLocaleDateString("en-TZ",{weekday:"short",year:"numeric",month:"short",day:"numeric"});
  fillSelect("pDivision",divisions.map(d=>({value:d.id,label:d.name})));
