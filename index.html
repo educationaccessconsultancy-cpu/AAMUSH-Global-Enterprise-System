@@ -409,11 +409,90 @@ const today=()=>new Date().toISOString().slice(0,10);
 const stamp=()=>new Date().toISOString();
 const uid=prefix=>prefix+"-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
 
-const divisions=[
- {id:"nutrition",name:"Human Nutrition & Health",description:"Human nutrition, dietary products and health-related product ranges.",color:"#167653"},
- {id:"wellness",name:"Wellness & Lifestyle",description:"Wellness, lifestyle and personal-care product ranges.",color:"#c79b42"},
- {id:"agriculture",name:"Agriculture & Farm Solutions",description:"Agricultural products, farm inputs and farm-management solutions.",color:"#6886b1"}
+
+const divisions = [
+  {
+    id: "nutrition",
+    name: "Human Nutrition & Health",
+    description: "Human nutrition, dietary products and health-related product ranges.",
+    color: "#167653",
+    categories: [
+      "Nutritional Supplements",
+      "Vitamins and Minerals",
+      "Protein and Amino Acid Products",
+      "Herbal Nutrition Products",
+      "Functional Foods",
+      "Specialised Nutrition",
+      "Digestive Health Products",
+      "General Wellness Nutrition"
+    ],
+    controls: [
+      "Product Registration",
+      "Regulatory Documentation",
+      "Batch and Lot Tracking",
+      "Expiry Date Monitoring",
+      "Storage Conditions",
+      "Quality Assurance",
+      "Product Recall Records"
+    ]
+  },
+  {
+    id: "wellness",
+    name: "Wellness & Lifestyle",
+    description: "Wellness, personal care and lifestyle products.",
+    color: "#8b5cf6",
+    categories: [
+      "Personal Care",
+      "Skin Care",
+      "Hair Care",
+      "Body Care",
+      "Oral Care",
+      "Lifestyle Products",
+      "Beauty and Cosmetic Products",
+      "Wellness Accessories",
+      "Home and Personal Hygiene"
+    ],
+    controls: [
+      "Product Classification",
+      "Supplier Documentation",
+      "Batch Tracking",
+      "Expiry Monitoring Where Applicable",
+      "Product Safety Records",
+      "Quality Assurance",
+      "Customer Feedback"
+    ]
+  },
+  {
+    id: "agriculture",
+    name: "Agriculture & Farm Solutions",
+    description: "Agricultural inputs, farm supplies and integrated farm solutions.",
+    color: "#b7791f",
+    categories: [
+      "Organic Fertilisers",
+      "Inorganic Fertilisers",
+      "Soil Conditioners",
+      "Plant Nutrition",
+      "Crop Protection Products",
+      "Seeds and Planting Materials",
+      "Animal Nutrition",
+      "Livestock Farm Inputs",
+      "Farm Equipment",
+      "Irrigation Supplies",
+      "Agricultural Tools",
+      "Farm Management Products"
+    ],
+    controls: [
+      "Agricultural Product Classification",
+      "Supplier and Import Documentation",
+      "Batch and Lot Tracking",
+      "Storage and Handling Requirements",
+      "Expiry and Shelf-Life Monitoring",
+      "Quality Assurance",
+      "Distribution Records"
+    ]
+  }
 ];
+
 
 const regions=[
 "Arusha","Dar es Salaam","Dodoma","Geita","Iringa","Kagera","Katavi",
