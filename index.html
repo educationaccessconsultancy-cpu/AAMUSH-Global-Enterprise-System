@@ -576,17 +576,29 @@ function fillSelect(id,items,first){
  $("pDivision").addEventListener("change",()=>{
   updateProductCategories();
 });
+
 function initialise(){
  $("today").textContent=new Date().toLocaleDateString("en-TZ",{weekday:"short",year:"numeric",month:"short",day:"numeric"});
+
  fillSelect("pDivision",divisions.map(d=>({value:d.id,label:d.name})));
+
+ $("pDivision").addEventListener("change",()=>{
+  updateProductCategories();
+ });
+
+ updateProductCategories();
+
  fillSelect("productFilter",divisions.map(d=>({value:d.id,label:d.name})),"All divisions");
  fillSelect("reportDivision",divisions.map(d=>({value:d.id,label:d.name})),"All divisions");
  fillSelect("cRegion",regions.map(r=>({value:r,label:r})),"Select region");
+
  $("reportStart").value=today().slice(0,8)+"01";
  $("reportEnd").value=today();
  $("reportDivision").value="";
+
  renderAll();
 }
+
 function renderAll(){
  renderDashboard();renderDivisionCards();renderProducts();renderStock();
  renderCustomers();renderCart();renderPayments();renderReturns();
