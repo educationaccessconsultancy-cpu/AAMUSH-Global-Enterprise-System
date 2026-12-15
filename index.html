@@ -697,6 +697,16 @@ function fillSelect(id,items,first){
  $("pDivision").addEventListener("change",()=>{
   updateProductCategories();
 });
+ 
+function syncProductDivisionFromFilter(){
+ const selectedDivision=$("productFilter").value;
+
+ if(!selectedDivision)return;
+
+ $("pDivision").value=selectedDivision;
+ updateProductCategories();
+}
+
 
 function initialise(){
  $("today").textContent=new Date().toLocaleDateString("en-TZ",{weekday:"short",year:"numeric",month:"short",day:"numeric"});
