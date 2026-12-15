@@ -773,7 +773,12 @@ function renderDivisionCards(){
  }).join("");
  $("divisionCards").innerHTML=html;$("divisionDetails").innerHTML=html;
 }
-function filterDivision(id){$("productFilter").value=id;showPage("products");renderProducts();}
+function filterDivision(id){
+  $("productFilter").value=id;
+  $("pDivision").value=id;
+  updateProductCategories();
+  showPage("products");
+}
 
 function productFormReset(){
  $("productForm").reset();$("pId").value="";$("pMinimum").value=5;$("productFormTitle").textContent="Product Registration";
