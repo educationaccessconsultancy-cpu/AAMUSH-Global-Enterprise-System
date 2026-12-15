@@ -4,1274 +4,278 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#102b25">
+<meta name="description" content="NEOLIFE Global Enterprise System — AAMUSH TECHNOLOGIES">
 <title>NEOLIFE | Global Enterprise System</title>
 <style>
-:root{
- --bg:#f3f6f4;--nav:#102b25;--nav2:#183c32;
- --green:#167653;--gold:#c79b42;--white:#fff;
- --text:#20342d;--muted:#73847c;--line:#e0e8e3;
- --red:#b84040;--shadow:0 4px 18px #102b2510;
-}
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-.app{min-height:100vh;display:grid;grid-template-columns:255px 1fr}
-.sidebar{background:var(--nav);color:white;padding:20px 13px;min-height:100vh;position:sticky;top:0;height:100vh;overflow-y:auto}
-.brand{padding:8px 12px 22px;border-bottom:1px solid #ffffff20}
-.brand h2{margin:0;font-size:24px;letter-spacing:1px}
-.brand h2 span{color:#e1bb65}
-.brand small{color:#a9c2b5;font-size:10px;letter-spacing:2px}
-.nav-title{font-size:10px;color:#8da99b;padding:20px 12px 7px;letter-spacing:1.5px}
-.nav button{display:block;width:100%;border:0;background:transparent;color:#d5e3dc;text-align:left;padding:11px 12px;border-radius:8px;margin:3px 0;font-size:13px}
-.nav button:hover,.nav button.active{background:#245342;color:white}
-.sidebar-foot{margin-top:25px;padding:12px;border-top:1px solid #ffffff20;color:#a9c2b5;font-size:11px;line-height:1.7}
-.main{min-width:0}
-.topbar{background:white;border-bottom:1px solid var(--line);padding:13px 23px;display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
-.topbar h3{margin:0;font-size:17px}
-.topbar small{color:var(--muted)}
-.content{padding:23px;max-width:1600px;margin:auto}
-.page{display:none}.page.active{display:block}
-.heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
-.heading h1{font-size:23px;margin:0 0 5px}
-.heading p{margin:0;color:var(--muted);font-size:12px}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
-.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.card,.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:17px;box-shadow:var(--shadow);min-width:0}
-.metric small{color:var(--muted);font-size:11px}
-.metric strong{display:block;font-size:25px;margin:9px 0 4px}
-.metric span{font-size:11px;color:var(--green)}
-.panel{margin-bottom:17px}
-.panel h3{font-size:15px;margin:0 0 14px}
-.division{border-left:4px solid var(--green)}
-.division:nth-child(2){border-left-color:var(--gold)}
-.division:nth-child(3){border-left-color:#6886b1}
-.division h3{margin-bottom:7px}
-.division p{font-size:12px;color:var(--muted);line-height:1.5}
-.btn{border:0;border-radius:7px;padding:10px 14px;background:var(--green);color:white;font-weight:700;font-size:12px}
-.btn.gold{background:var(--gold);color:#17251f}
-.btn.dark{background:var(--nav)}
-.btn.light{background:#edf3ef;color:var(--text)}
-.btn.red{background:var(--red)}
-.btn.small{padding:7px 9px;font-size:11px}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
-.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.field label{display:block;font-size:11px;font-weight:700;color:#63756c;margin-bottom:6px}
-.field input,.field select,.field textarea,input.search{
- width:100%;border:1px solid #d6e0d9;border-radius:7px;padding:10px;background:white;color:var(--text);outline:none;min-width:0
-}
-.field input:focus,.field select:focus,.field textarea:focus,input.search:focus{border-color:var(--green)}
-.field textarea{min-height:70px;resize:vertical}
-.wide{grid-column:1/-1}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:650px;font-size:12px}
-th,td{padding:11px 9px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
-th{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;background:#f8faf8}
-.status{display:inline-block;padding:5px 8px;border-radius:20px;background:#e5f4eb;color:#176b48;font-size:10px}
-.status.low{background:#fff0dc;color:#98611b}
-.status.bad{background:#fde9e9;color:#a33232}
-.muted{color:var(--muted)}
-.smalltext{font-size:11px}
-.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
-.tabs button{border:1px solid var(--line);background:white;padding:8px 12px;border-radius:7px;font-size:11px}
-.tabs button.active{background:var(--nav);color:white}
-.hidden{display:none!important}
-.division-tag{font-size:10px;color:#52665b;background:#eef4ef;border-radius:20px;padding:4px 7px}
-.empty{text-align:center;padding:28px;color:var(--muted);font-size:12px}
-#toast{position:fixed;bottom:20px;right:20px;background:var(--nav);color:white;padding:13px 17px;border-radius:8px;z-index:20;display:none;font-size:12px;box-shadow:var(--shadow)}
-.scanner{background:#eff7f1;border:1px dashed #7da68d;padding:14px;border-radius:9px;margin-bottom:13px}
-.scanner input{max-width:400px}
-.barcode-text{font-family:monospace;letter-spacing:2px;font-size:12px}
-.photo{width:100%;max-height:180px;object-fit:contain;background:#f4f6f4;border-radius:8px}
-.footer{font-size:10px;color:var(--muted);text-align:center;padding:20px}
- 
-/* AGRICULTURE SHOWCASE */
-.agri-banner{
-background:linear-gradient(120deg,#102b25,#245342);
-color:white;padding:24px;border-radius:12px;margin-bottom:17px
-}
-.agri-banner h2{margin:0 0 8px;font-size:23px}
-.agri-banner p{font-size:12px;line-height:1.7;color:#d6e8dd;margin:0}
-.agri-products{
-display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px
-}
-.agri-product{
-background:white;border:1px solid var(--line);border-radius:12px;
-padding:17px;min-width:0
-}
-.agri-product h3{margin:8px 0;font-size:17px}
-.agri-price{font-size:23px;font-weight:bold;color:var(--green);margin:12px 0}
-.agri-gallery{
-display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px
-}
-.agri-gallery-item{
-background:white;border:1px solid var(--line);
-border-radius:10px;padding:9px;min-width:0
-}
-.agri-gallery-item img{
-width:100%;height:170px;object-fit:cover;
-border-radius:7px;background:#edf3ef
-}
-.agri-gallery-item h4{font-size:12px;margin:9px 2px 5px}
-.agri-gallery-item p{
-font-size:10px;color:var(--muted);margin:0 2px;line-height:1.5
-}
-.agri-placeholder{
-display:none;height:170px;border-radius:7px;
-background:#edf3ef;color:#61756a;
-align-items:center;justify-content:center;
-text-align:center;padding:12px;font-size:11px
-}
-.agri-note{
-background:#fff8e9;border-left:4px solid var(--gold);
-padding:13px;border-radius:7px;font-size:11px;
-line-height:1.7;margin-top:12px
-}
-@media(max-width:650px){
-.agri-products{grid-template-columns:1fr}
-.agri-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-
-@media(max-width:950px){
- .app{grid-template-columns:1fr}
- .sidebar{height:auto;min-height:0;position:relative;padding:12px}
- .brand{padding:7px 10px}
- .nav{display:flex;overflow-x:auto;gap:5px}
- .nav-title,.sidebar-foot{display:none}
- .nav button{white-space:nowrap;width:auto;flex-shrink:0}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .topbar{position:relative}
-}
-@media(max-width:560px){
- .content{padding:12px}
- .topbar{padding:12px}
- .grid,.grid.two,.form{grid-template-columns:1fr}
- .wide{grid-column:auto}
- .metric strong{font-size:21px}
-}
-@media print{
- .sidebar,.topbar,.no-print,.actions{display:none!important}
- .app{display:block}.content{padding:0}.page{display:none!important}
- .page.active{display:block!important}
- body{background:white}
-}
+:root{--bg:#f3f6f4;--nav:#102b25;--nav2:#183c32;--green:#167653;--gold:#c79b42;--white:#fff;--text:#20342d;--muted:#73847c;--line:#e0e8e3;--red:#b84040;--blue:#416b9b;--shadow:0 4px 18px #102b2510}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-columns:255px 1fr}.sidebar{background:var(--nav);color:#fff;padding:18px 12px;min-height:100vh;position:sticky;top:0;height:100vh;overflow:auto}.brand{padding:8px 12px 18px;border-bottom:1px solid #ffffff20}.brand h2{margin:0;font-size:25px;letter-spacing:1px}.brand h2 span{color:#e1bb65}.brand small{color:#a9c2b5;font-size:10px;letter-spacing:2px}
+.nav-title{font-size:10px;color:#8da99b;padding:17px 12px 6px;letter-spacing:1.4px}.nav button{display:block;width:100%;border:0;background:transparent;color:#d5e3dc;text-align:left;padding:10px 12px;border-radius:8px;margin:2px 0;font-size:12px}.nav button:hover,.nav button.active{background:#245342;color:white}.sidebar-foot{margin-top:20px;padding:12px;border-top:1px solid #ffffff20;color:#a9c2b5;font-size:10px;line-height:1.7}
+.main{min-width:0}.topbar{background:#fff;border-bottom:1px solid var(--line);padding:13px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;z-index:5}.topbar h3{margin:0;font-size:17px}.topbar small{color:var(--muted)}.content{padding:22px;max-width:1700px;margin:auto}.page{display:none}.page.active{display:block}.heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px;flex-wrap:wrap}.heading h1{font-size:23px;margin:0 0 5px}.heading p{margin:0;color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.card,.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow);min-width:0}.panel{margin-bottom:15px}.panel h3{font-size:15px;margin:0 0 13px}.metric small{color:var(--muted);font-size:10px}.metric strong{display:block;font-size:24px;margin:8px 0 4px;overflow-wrap:anywhere}.metric span{font-size:10px;color:var(--green)}.division{border-left:4px solid var(--green)}.division:nth-child(2){border-left-color:var(--gold)}.division:nth-child(3){border-left-color:#6886b1}.division h3{margin:0 0 7px}.division p{font-size:12px;color:var(--muted);line-height:1.5}
+.btn{border:0;border-radius:7px;padding:9px 13px;background:var(--green);color:white;font-weight:700;font-size:11px}.btn.gold{background:var(--gold);color:#17251f}.btn.dark{background:var(--nav)}.btn.light{background:#edf3ef;color:var(--text)}.btn.red{background:var(--red)}.btn.blue{background:var(--blue)}.btn.small{padding:6px 8px;font-size:10px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field label{display:block;font-size:10px;font-weight:700;color:#63756c;margin-bottom:5px}.field input,.field select,.field textarea,input.search{width:100%;border:1px solid #d6e0d9;border-radius:7px;padding:9px;background:#fff;color:var(--text);outline:none;min-width:0;font-size:12px}.field input:focus,.field select:focus,.field textarea:focus,input.search:focus{border-color:var(--green)}.field textarea{min-height:65px;resize:vertical}.wide{grid-column:1/-1}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:650px;font-size:11px}th,td{padding:10px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}th{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;background:#f8faf8}.status{display:inline-block;padding:4px 7px;border-radius:20px;background:#e5f4eb;color:#176b48;font-size:9px}.status.low{background:#fff0dc;color:#98611b}.status.bad{background:#fde9e9;color:#a33232}.muted{color:var(--muted)}.smalltext{font-size:10px;line-height:1.6}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.tabs button{border:1px solid var(--line);background:#fff;padding:7px 10px;border-radius:7px;font-size:10px}.tabs button.active{background:var(--nav);color:#fff}.hidden{display:none!important}.empty{text-align:center;padding:25px;color:var(--muted);font-size:11px}.tag{font-size:9px;color:#52665b;background:#eef4ef;border-radius:20px;padding:4px 7px}.notice{border-left:3px solid var(--gold);background:#fff9ec;padding:11px 13px;border-radius:7px;font-size:11px;line-height:1.6;margin:10px 0}.hero{background:linear-gradient(120deg,#102b25,#1e5a42);color:#fff;border-radius:14px;padding:23px;margin-bottom:16px}.hero h1{font-size:26px;margin:0 0 8px}.hero p{color:#d2e1d8;font-size:12px;max-width:760px;line-height:1.6}.hero .goldline{color:#e1bb65;font-size:10px;letter-spacing:1.5px}.product-card{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fff}.product-card h4{margin:0 0 7px}.product-card p{font-size:11px;color:var(--muted);margin:5px 0}.footer{font-size:10px;color:var(--muted);text-align:center;padding:20px}
+#toast{position:fixed;bottom:18px;right:18px;background:var(--nav);color:#fff;padding:12px 16px;border-radius:8px;z-index:30;display:none;font-size:11px;box-shadow:var(--shadow);max-width:90vw}.scanner{background:#eff7f1;border:1px dashed #7da68d;padding:13px;border-radius:9px;margin-bottom:12px}.barcode-text{font-family:monospace;letter-spacing:1px;font-size:11px}.subnav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+@media(max-width:1000px){.app{grid-template-columns:1fr}.sidebar{height:auto;min-height:0;position:relative;padding:10px}.brand{padding:6px 10px}.nav{display:flex;overflow-x:auto;gap:4px}.nav-title,.sidebar-foot{display:none}.nav button{white-space:nowrap;width:auto;flex-shrink:0}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.topbar{position:relative}}
+@media(max-width:600px){.content{padding:11px}.topbar{padding:11px}.grid,.grid.two,.grid.three,.form{grid-template-columns:1fr}.wide{grid-column:auto}.metric strong{font-size:21px}.hero{padding:17px}.hero h1{font-size:22px}}
+@media print{.sidebar,.topbar,.no-print,.actions{display:none!important}.app{display:block}.content{padding:0}.page{display:none!important}.page.active{display:block!important}body{background:white}}
 </style>
 </head>
 <body>
 <div class="app">
-
 <aside class="sidebar">
- <div class="brand">
-  <h2>NEO<span>LIFE</span></h2>
-  <small>GLOBAL ENTERPRISE SYSTEM</small>
- </div>
+ <div class="brand"><h2>NEO<span>LIFE</span></h2><small>GLOBAL ENTERPRISE SYSTEM</small></div>
  <nav class="nav">
   <div class="nav-title">COMMAND CENTRE</div>
   <button class="active" data-page="dashboard">▦ Executive Dashboard</button>
   <button data-page="divisions">◈ Commercial Divisions</button>
-  <div class="nav-title">PRODUCT OPERATIONS</div>
-  <button data-page="products">▣ Product Centre</button>
-  <button data-page="agriculture-showcase">🌱 Agriculture Showcase</button>
-  <button data-page="inventory">▤ Inventory Management</button>
+  <div class="nav-title">PRODUCT & SUPPLY CHAIN</div>
+  <button data-page="products">▣ Product Master Catalogue</button>
+  <button data-page="suppliers">♧ Suppliers & Procurement</button>
+  <button data-page="inventory">▤ Inventory & Batches</button>
   <button data-page="scanner">▥ Barcode Scanner</button>
   <div class="nav-title">CUSTOMER & COMMERCE</div>
   <button data-page="customers">♙ Customer Registry</button>
   <button data-page="sales">▧ Sales & Cart</button>
   <button data-page="returns">↩ Returns & Refunds</button>
   <button data-page="payments">◇ Payment Records</button>
-  <div class="nav-title">INTELLIGENCE</div>
+  <div class="nav-title">SPECIALIST WORKSPACES</div>
+  <button data-page="clinic">✚ TibaPro Practice</button>
+  <button data-page="botanicals">♧ Botanical Materia</button>
+  <button data-page="agriculture">♧ Agriculture & SUPER GRO</button>
+  <button data-page="compliance">▤ Compliance & Quality</button>
+  <div class="nav-title">CORPORATE OPERATIONS</div>
+  <button data-page="finance">▧ Finance & Expenses</button>
+  <button data-page="people">♙ Human Resources</button>
   <button data-page="reports">▤ Reports & Analytics</button>
+  <button data-page="audit">◷ Activity & Audit Trail</button>
   <button data-page="settings">⚙ System Settings</button>
  </nav>
- <div class="sidebar-foot">
-  AAMUSH TECHNOLOGIES<br>
-  NEOLIFE Enterprise Platform<br>
-  Independent application environment
- </div>
+ <div class="sidebar-foot">AAMUSH TECHNOLOGIES<br>Developed by Dr. James K. Mushi, PhD<br>Independent application environment</div>
 </aside>
-
 <main class="main">
-<header class="topbar">
- <div><h3 id="pageTitle">Executive Dashboard</h3><small>NEOLIFE Global Enterprise System</small></div>
- <div class="smalltext muted" id="today"></div>
-</header>
-
+<header class="topbar"><div><h3 id="pageTitle">Executive Dashboard</h3><small>NEOLIFE Global Enterprise System · AAMUSH TECHNOLOGIES</small></div><div class="smalltext muted" id="today"></div></header>
 <div class="content">
-
-<!-- DASHBOARD -->
 <section class="page active" id="dashboard">
- <div class="heading">
-  <div><h1>Executive Dashboard</h1><p>Enterprise operational overview and commercial performance.</p></div>
-  <button class="btn" onclick="showPage('sales')">+ New Sale</button>
- </div>
+ <div class="hero"><div class="goldline">AAMUSH TECHNOLOGIES · ENTERPRISE COMMAND CENTRE</div><h1>NEOLIFE Global Enterprise System</h1><p>One enterprise platform coordinating three distinct commercial divisions, specialist practice operations, supply-chain controls, customer engagement and executive intelligence. Division-specific controls remain separate while authorised management reporting is consolidated.</p></div>
+ <div class="heading"><div><h1>Executive Dashboard</h1><p>Operational position derived from records currently stored in this browser.</p></div><button class="btn" onclick="showPage('sales')">+ New Sale</button></div>
  <div class="grid" id="metrics"></div>
- <div class="panel">
-  <h3>Commercial Divisions</h3>
-  <div class="grid" id="divisionCards"></div>
- </div>
- <div class="panel">
-  <h3>Recent Sales Transactions</h3>
-  <div class="table-wrap" id="recentSales"></div>
- </div>
- <div class="panel">
-  <h3>Inventory Alerts</h3>
-  <div class="table-wrap" id="alerts"></div>
- </div>
+ <div class="panel"><h3>Commercial Divisions</h3><div class="grid three" id="divisionCards"></div></div>
+ <div class="grid two"><div class="panel"><h3>Recent Sales Transactions</h3><div class="table-wrap" id="recentSales"></div></div><div class="panel"><h3>Inventory Alerts</h3><div class="table-wrap" id="alerts"></div></div></div>
+ <div class="panel"><h3>Enterprise Control Notices</h3><div class="notice">This browser-based edition is a local operational prototype. Authentication, multi-user access, server-side authorisation, central database, payment-provider verification and production audit immutability require backend deployment.</div><div id="controlNotices" class="smalltext muted"></div></div>
 </section>
-
-<!-- DIVISIONS -->
 <section class="page" id="divisions">
- <div class="heading"><div><h1>Commercial Divisions</h1><p>Three separate commercial operating areas within one enterprise.</p></div></div>
- <div class="grid" id="divisionDetails"></div>
- <div class="panel"><h3>Division Management Principle</h3>
- <p class="smalltext muted">Each division retains its own product classification, operational controls, stock reporting and relevant compliance information. A shared product master and transaction framework supports consolidated executive reporting without mixing product categories.</p></div>
+ <div class="heading"><div><h1>Commercial Divisions</h1><p>Three distinct commercial operating pillars within one enterprise.</p></div></div>
+ <div class="grid three" id="divisionDetails"></div>
+ <div class="panel"><h3>Division Governance</h3><p class="smalltext muted">A shared product master and transaction framework supports consolidated executive reporting. Product classification, regulatory records, stock handling, quality controls and reporting remain division-specific. TibaPro is a specialist practice workspace, not a fourth commercial division.</p></div>
 </section>
-
-<!-- PRODUCTS -->
 <section class="page" id="products">
- <div class="heading"><div><h1>Product Centre</h1><p>Register and maintain the central product master catalogue.</p></div><button class="btn" onclick="productFormReset()">+ New Product</button></div>
- <div class="panel">
-  <h3 id="productFormTitle">Product Registration</h3>
-  <form id="productForm">
-   <input type="hidden" id="pId">
-   <div class="form">
-    <div class="field"><label>Commercial Division *</label><select id="pDivision" required></select></div>
-    <div class="field">
-  <label>Product Category *</label>
-  <select id="pCategory" required>
-    <option value="">Select product category</option>
-  </select>
-</div>
-    <div class="field"><label>Product Name *</label><input id="pName" required></div>
-    <div class="field"><label>Product Code *</label><input id="pCode" required></div>
-    <div class="field"><label>Barcode</label><input id="pBarcode" placeholder="Existing or internal barcode"></div>
-    <div class="field"><label>Unit of Measure</label><select id="pUnit"><option>Piece</option><option>Box</option><option>Bottle</option><option>Pack</option><option>Carton</option><option>Kg</option><option>Gram</option><option>Litre</option><option>Set</option></select></div>
-    <div class="field"><label>Cost Price (TZS)</label><input id="pCost" type="number" min="0" value="0"></div>
-    <div class="field"><label>Selling Price (TZS) *</label><input id="pPrice" type="number" min="0" required></div>
-    <div class="field"><label>Minimum Stock Level</label><input id="pMinimum" type="number" min="0" value="5"></div>
-    <div class="field"><label>Supplier</label><input id="pSupplier"></div>
-    <div class="field"><label>Registration Status</label><select id="pStatus"><option>Active</option><option>Inactive</option><option>Under Review</option></select></div>
-    <div class="field"><label>Regulatory / Handling Reference</label><input id="pCompliance" placeholder="Where applicable"></div>
-    <div class="wide actions"><button class="btn" type="submit">SAVE PRODUCT</button><button class="btn light" type="button" onclick="productFormReset()">CLEAR</button></div>
-   </div>
-  </form>
- </div>
- <div class="panel">
-  <h3>Registered Product Catalogue</h3>
-  <div class="form">
-   <div class="field"><label>Search products</label><input id="productSearch" placeholder="Name, code or barcode" oninput="renderProducts()"></div>
-   <div class="field">
-  <label>Filter division</label>
-  <select id="productFilter" onchange="syncProductDivisionFromFilter()">
-    <option value="">All divisions</option>
-  </select>
-</div>
-  </div>
-  <div class="table-wrap" id="productTable"></div>
- </div>
+ <div class="heading"><div><h1>Product Master Catalogue</h1><p>Central product identity with division-specific classification and handling.</p></div><button class="btn" onclick="productFormReset()">+ New Product</button></div>
+ <div class="panel"><h3 id="productFormTitle">Product Registration</h3><form id="productForm"><input type="hidden" id="pId"><div class="form">
+ <div class="field"><label>Commercial Division *</label><select id="pDivision" required></select></div><div class="field"><label>Product Category *</label><select id="pCategory" required></select></div>
+ <div class="field"><label>Product Name *</label><input id="pName" required></div><div class="field"><label>Product Code *</label><input id="pCode" required></div>
+ <div class="field"><label>Barcode</label><input id="pBarcode"></div><div class="field"><label>Unit of Measure</label><select id="pUnit"><option>Piece</option><option>Box</option><option>Bottle</option><option>Pack</option><option>Carton</option><option>Kg</option><option>Gram</option><option>Litre</option><option>Set</option><option>Bag</option></select></div>
+ <div class="field"><label>Cost Price (TZS)</label><input id="pCost" type="number" min="0" value="0"></div><div class="field"><label>Selling Price (TZS) *</label><input id="pPrice" type="number" min="0" required></div>
+ <div class="field"><label>Minimum Stock Level</label><input id="pMinimum" type="number" min="0" value="5"></div><div class="field"><label>Supplier</label><input id="pSupplier"></div>
+ <div class="field"><label>Registration Status</label><select id="pStatus"><option>Active</option><option>Inactive</option><option>Under Review</option></select></div><div class="field"><label>Regulatory / Handling Reference</label><input id="pCompliance"></div>
+ <div class="wide actions"><button class="btn">SAVE PRODUCT</button><button class="btn light" type="button" onclick="productFormReset()">CLEAR</button></div></div></form></div>
+ <div class="panel"><h3>Registered Product Catalogue</h3><div class="form"><div class="field"><label>Search</label><input id="productSearch" placeholder="Name, code or barcode" oninput="renderProducts()"></div><div class="field"><label>Filter division</label><select id="productFilter" onchange="renderProducts()"><option value="">All divisions</option></select></div></div><div class="table-wrap" id="productTable"></div></div>
 </section>
-
-<!-- =====================================================
-     SUPER GRO AGRICULTURE SHOWCASE
-     NEOLIFE GLOBAL ENTERPRISE SYSTEM
-===================================================== -->
-
-<section id="agriculture-showcase" class="agriculture-showcase">
-
-    <div class="section-header">
-        <span>NEOLIFE | AGRICULTURE & FARM SOLUTIONS</span>
-        <h2>SUPER GRO – Agriculture Solutions</h2>
-        <p>
-            Supporting farmers, agricultural distributors
-            and farming communities across Tanzania.
-        </p>
-    </div>
-
-    <div class="agriculture-introduction">
-        <h3>Discover SUPER GRO</h3>
-        <p>
-            SUPER GRO is presented under the NEOLIFE
-            Agriculture and Farm Solutions division.
-            This showcase provides a dedicated space for
-            product information, packaging, distribution
-            and agricultural customer engagement.
-        </p>
-        <p>
-            Our agricultural showcase supports farmers,
-            retailers, distributors and other agricultural
-            stakeholders.
-        </p>
-    </div>
-
-    <div class="agriculture-products">
-        <h3>SUPER GRO Product Catalogue</h3>
-
-        <div class="product-card">
-            <h4>SUPER GRO – 1 Litre</h4>
-            <p><strong>Product Code:</strong> SUPER-GRO-1L</p>
-            <p><strong>Division:</strong> Agriculture and Farm Solutions</p>
-            <p><strong>Category:</strong> Agricultural Inputs</p>
-            <p><strong>Packaging:</strong> 1 Litre</p>
-            <p><strong>Indicative Price:</strong> TSh 50,000</p>
-        </div>
-
-        <div class="product-card">
-            <h4>SUPER GRO – 5 Litres</h4>
-            <p><strong>Product Code:</strong> SUPER-GRO-5L</p>
-            <p><strong>Division:</strong> Agriculture and Farm Solutions</p>
-            <p><strong>Category:</strong> Agricultural Inputs</p>
-            <p><strong>Packaging:</strong> 5 Litres</p>
-            <p><strong>Indicative Price:</strong> TSh 155,000</p>
-        </div>
-    </div>
-
-    <div class="agriculture-dosage">
-        <h3>Product Application Reference</h3>
-        <p>
-            Application rates must be confirmed against the
-            manufacturer's approved product label before use.
-        </p>
-
-        <table>
-            <thead>
-                <tr>
-                    <th>Water Volume</th>
-                    <th>Reference Quantity</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>1 Litre</td>
-                    <td>1 cc</td>
-                </tr>
-                <tr>
-                    <td>16 Litres</td>
-                    <td>16 cc</td>
-                </tr>
-                <tr>
-                    <td>20 Litres</td>
-                    <td>20 cc</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-
-    <div class="agriculture-guidance">
-        <h3>Agricultural Seasonal Guidance</h3>
-
-        <h4>Rainy Season</h4>
-        <p>
-            Consider rainfall patterns, soil moisture,
-            crop conditions and approved product instructions.
-        </p>
-
-        <h4>Dry Season</h4>
-        <p>
-            Consider irrigation availability, soil conditions
-            and appropriate agricultural technical guidance.
-        </p>
-    </div>
-
-    <div class="agriculture-distribution">
-        <h3>Distribution and Availability</h3>
-        <p><strong>Service Area:</strong> Haydom, Manyara</p>
-        <p><strong>Market:</strong> Tanzania</p>
-        <p><strong>Distribution:</strong> Tanzania-wide</p>
-        <p>
-            Contact NEOLIFE for verified product availability,
-            current pricing and distribution arrangements.
-        </p>
-    </div>
-
-    <div class="agriculture-partnership">
-        <h3>Distribution Partnership Opportunities</h3>
-        <p>
-            Agricultural retailers, wholesalers, agents
-            and regional distributors are invited to
-            enquire about potential distribution partnerships.
-        </p>
-    </div>
-
-    <div class="agriculture-compliance">
-        <h3>Product Information and Regulatory Compliance</h3>
-        <p>
-            Regulatory status: Pending verification.
-            Product registration, approved applications,
-            dosage instructions, safety precautions and
-            applicable regulatory requirements must be
-            verified before commercial deployment.
-        </p>
-    </div>
-
+<section class="page" id="suppliers">
+ <div class="heading"><div><h1>Suppliers & Procurement</h1><p>Supplier register and purchase-order tracking.</p></div></div>
+ <div class="panel"><h3>Supplier Registration</h3><form id="supplierForm"><div class="form"><div class="field"><label>Supplier / Company Name *</label><input id="spName" required></div><div class="field"><label>Supplier Type</label><select id="spType"><option>Manufacturer</option><option>Importer</option><option>Wholesaler</option><option>Distributor</option><option>Local Supplier</option><option>Service Provider</option></select></div><div class="field"><label>Contact Person</label><input id="spContact"></div><div class="field"><label>Phone</label><input id="spPhone"></div><div class="field"><label>Email</label><input id="spEmail" type="email"></div><div class="field"><label>Country / Location</label><input id="spLocation"></div><div class="field"><label>Registration / Tax Reference</label><input id="spRef"></div><div class="field"><label>Supplier Status</label><select id="spStatus"><option>Active</option><option>Under Review</option><option>Suspended</option></select></div><div class="wide actions"><button class="btn">SAVE SUPPLIER</button></div></div></form></div>
+ <div class="panel"><h3>Supplier Register</h3><div id="supplierTable" class="table-wrap"></div></div>
+ <div class="panel"><h3>Purchase Order / Procurement Record</h3><form id="purchaseForm"><div class="form"><div class="field"><label>Supplier *</label><select id="poSupplier" required></select></div><div class="field"><label>Product *</label><select id="poProduct" required></select></div><div class="field"><label>Quantity *</label><input id="poQty" type="number" min="1" required></div><div class="field"><label>Unit Cost (TZS)</label><input id="poCost" type="number" min="0" required></div><div class="field"><label>Expected / Received Date</label><input id="poDate" type="date"></div><div class="field"><label>Purchase Reference</label><input id="poRef"></div><div class="field"><label>Procurement Status</label><select id="poStatus"><option>Draft</option><option>Ordered</option><option>Partially Received</option><option>Received</option><option>Cancelled</option></select></div><div class="field"><label>Batch / Lot Reference</label><input id="poBatch"></div><div class="wide actions"><button class="btn">SAVE PROCUREMENT RECORD</button></div></div></form></div>
+ <div class="panel"><h3>Procurement Register</h3><div id="purchaseTable" class="table-wrap"></div></div>
 </section>
-
-<!-- END SUPER GRO AGRICULTURE SHOWCASE -->
-
-<!-- INVENTORY -->
 <section class="page" id="inventory">
- <div class="heading"><div><h1>Inventory Management</h1><p>Batch-controlled stock receipts, balances and stock movement.</p></div></div>
- <div class="grid" id="stockMetrics"></div>
- <div class="panel">
-  <h3>Receive Stock / Record Stock Adjustment</h3>
-  <form id="stockForm">
-   <div class="form">
-    <div class="field"><label>Product *</label><select id="sProduct" required></select></div>
-    <div class="field"><label>Movement Type</label><select id="sType"><option value="RECEIPT">Stock Receipt</option><option value="ADJUSTMENT">Positive Adjustment</option><option value="DAMAGE">Damaged / Quarantine</option></select></div>
-    <div class="field"><label>Batch / Lot Number *</label><input id="sBatch" required></div>
-    <div class="field"><label>Expiry Date</label><input id="sExpiry" type="date"></div>
-    <div class="field"><label>Quantity *</label><input id="sQty" type="number" min="1" required></div>
-    <div class="field"><label>Supplier / Source</label><input id="sSupplier"></div>
-    <div class="field"><label>Reference Number</label><input id="sReference"></div>
-    <div class="field"><label>Movement Notes</label><input id="sNotes"></div>
-    <div class="wide actions"><button class="btn">RECORD MOVEMENT</button></div>
-   </div>
-  </form>
- </div>
- <div class="panel"><h3>Batch Inventory Register</h3><div class="table-wrap" id="batchTable"></div></div>
- <div class="panel"><h3>Stock Movement Audit Trail</h3><div class="table-wrap" id="movementTable"></div></div>
+ <div class="heading"><div><h1>Inventory & Batch Management</h1><p>Receipts, stock adjustments, quarantine, expiry and traceability.</p></div></div><div class="grid" id="stockMetrics"></div>
+ <div class="panel"><h3>Receive Stock / Record Adjustment</h3><form id="stockForm"><div class="form"><div class="field"><label>Product *</label><select id="sProduct" required></select></div><div class="field"><label>Movement Type</label><select id="sType"><option value="RECEIPT">Stock Receipt</option><option value="ADJUSTMENT">Positive Adjustment</option><option value="DAMAGE">Damaged / Quarantine</option><option value="ISSUE">Stock Issue</option></select></div><div class="field"><label>Batch / Lot Number *</label><input id="sBatch" required></div><div class="field"><label>Expiry Date</label><input id="sExpiry" type="date"></div><div class="field"><label>Quantity *</label><input id="sQty" type="number" min="1" required></div><div class="field"><label>Supplier / Source</label><input id="sSupplier"></div><div class="field"><label>Reference Number</label><input id="sReference"></div><div class="field"><label>Movement Notes</label><input id="sNotes"></div><div class="wide actions"><button class="btn">RECORD MOVEMENT</button></div></div></form></div>
+ <div class="panel"><h3>Batch Inventory Register</h3><div class="table-wrap" id="batchTable"></div></div><div class="panel"><h3>Stock Movement Audit Trail</h3><div class="table-wrap" id="movementTable"></div></div>
 </section>
-
-<!-- BARCODE -->
 <section class="page" id="scanner">
  <div class="heading"><div><h1>Barcode Scanner</h1><p>USB/Bluetooth keyboard scanners and compatible device cameras.</p></div></div>
- <div class="panel">
-  <h3>Keyboard Scanner / Manual Barcode Input</h3>
-  <div class="scanner">
-   <label class="smalltext">Scan a barcode. Most USB and Bluetooth scanners enter the code and send Enter.</label>
-   <input class="search" id="scanInput" placeholder="Scan or enter barcode and press Enter">
-   <div class="actions"><button class="btn" onclick="lookupBarcode()">LOOK UP PRODUCT</button><button class="btn light" onclick="$('scanInput').value=''">CLEAR</button></div>
-  </div>
-  <div id="scanResult" class="smalltext muted">No product scanned.</div>
- </div>
- <div class="panel">
-  <h3>Camera-Based Scanning</h3>
-  <p class="smalltext muted">Requires a compatible browser, camera permission and HTTPS. BarcodeDetector availability depends on the device and browser.</p>
-  <video id="cameraVideo" style="width:100%;max-width:500px;background:#111;border-radius:8px" playsinline class="hidden"></video>
-  <div class="actions"><button class="btn" onclick="startCamera()">START CAMERA</button><button class="btn red" onclick="stopCamera()">STOP CAMERA</button></div>
-  <div id="cameraStatus" class="smalltext muted"></div>
- </div>
- <div class="panel"><h3>Barcode Product Reference</h3><div class="table-wrap" id="barcodeTable"></div></div>
+ <div class="panel"><h3>Keyboard Scanner / Manual Input</h3><div class="scanner"><input class="search" id="scanInput" placeholder="Scan or enter barcode and press Enter"><div class="actions"><button class="btn" onclick="lookupBarcode()">LOOK UP PRODUCT</button><button class="btn light" onclick="$('scanInput').value=''">CLEAR</button></div></div><div id="scanResult" class="smalltext muted">No product scanned.</div></div>
+ <div class="panel"><h3>Camera-Based Scanning</h3><p class="smalltext muted">Requires HTTPS, camera permission and browser BarcodeDetector support.</p><video id="cameraVideo" style="width:100%;max-width:500px;background:#111;border-radius:8px" playsinline class="hidden"></video><div class="actions"><button class="btn" onclick="startCamera()">START CAMERA</button><button class="btn red" onclick="stopCamera()">STOP CAMERA</button></div><div id="cameraStatus" class="smalltext muted"></div></div><div class="panel"><h3>Barcode Product Reference</h3><div class="table-wrap" id="barcodeTable"></div></div>
 </section>
-
-<!-- CUSTOMERS -->
 <section class="page" id="customers">
- <div class="heading"><div><h1>Customer Registry</h1><p>Customer identification and Tanzanian administrative location records.</p></div></div>
- <div class="panel">
-  <h3>Customer Registration</h3>
-  <form id="customerForm">
-   <input type="hidden" id="cId">
-   <div class="form">
-    <div class="field"><label>Customer / Business Name *</label><input id="cName" required></div>
-    <div class="field"><label>Customer Type</label><select id="cType"><option>Individual</option><option>Retailer</option><option>Distributor</option><option>Institution</option><option>Farm / Agricultural Business</option><option>Corporate</option></select></div>
-    <div class="field"><label>Phone Number *</label><input id="cPhone" required placeholder="+255..."></div>
-    <div class="field"><label>Email</label><input id="cEmail" type="email"></div>
-    <div class="field"><label>Country</label><select id="cCountry"><option value="Tanzania">Tanzania</option><option>Other</option></select></div>
-    <div class="field"><label>Region *</label><select id="cRegion" required></select></div>
-    <div class="field"><label>District / City / Municipality *</label><input id="cDistrict" required></div>
-    <div class="field"><label>Ward</label><input id="cWard"></div>
-    <div class="field"><label>Street / Village / Hamlet</label><input id="cStreet"></div>
-    <div class="field"><label>Customer Account Reference</label><input id="cAccount"></div>
-    <div class="wide field"><label>Additional Address / Notes</label><textarea id="cAddress"></textarea></div>
-    <div class="wide actions"><button class="btn">SAVE CUSTOMER</button><button class="btn light" type="button" onclick="customerFormReset()">CLEAR</button></div>
-   </div>
-  </form>
- </div>
+ <div class="heading"><div><h1>Customer Registry</h1><p>Customer and business accounts with Tanzania location records.</p></div></div>
+ <div class="panel"><h3>Customer Registration</h3><form id="customerForm"><input type="hidden" id="cId"><div class="form"><div class="field"><label>Customer / Business Name *</label><input id="cName" required></div><div class="field"><label>Customer Type</label><select id="cType"><option>Individual</option><option>Retailer</option><option>Distributor</option><option>Institution</option><option>Farm / Agricultural Business</option><option>Corporate</option><option>Clinic / Practice</option></select></div><div class="field"><label>Phone Number *</label><input id="cPhone" required placeholder="+255..."></div><div class="field"><label>Email</label><input id="cEmail" type="email"></div><div class="field"><label>Country</label><select id="cCountry"><option>Tanzania</option><option>Other</option></select></div><div class="field"><label>Region *</label><select id="cRegion" required></select></div><div class="field"><label>District / City / Municipality *</label><input id="cDistrict" required></div><div class="field"><label>Ward</label><input id="cWard"></div><div class="field"><label>Street / Village / Hamlet</label><input id="cStreet"></div><div class="field"><label>Account Reference</label><input id="cAccount"></div><div class="wide field"><label>Additional Address / Notes</label><textarea id="cAddress"></textarea></div><div class="wide actions"><button class="btn">SAVE CUSTOMER</button><button class="btn light" type="button" onclick="customerFormReset()">CLEAR</button></div></div></form></div>
  <div class="panel"><h3>Registered Customers</h3><input class="search" id="customerSearch" placeholder="Search name, phone or location" oninput="renderCustomers()"><div class="table-wrap" id="customerTable"></div></div>
 </section>
-
-<!-- SALES -->
 <section class="page" id="sales">
- <div class="heading"><div><h1>Sales & Cart</h1><p>Product sales, payment recording and transaction control.</p></div></div>
- <div class="panel">
-  <h3>Scan or Add Products</h3>
-  <div class="form">
-   <div class="field"><label>Barcode / Product Code</label><input id="saleScan" placeholder="Scan then press Enter"></div>
-   <div class="field"><label>Product</label><select id="saleProduct"></select></div>
-   <div class="field"><label>Quantity</label><input id="saleQty" type="number" min="1" value="1"></div>
-   <div class="field"><label>Batch (if multiple batches)</label><select id="saleBatch"><option value="">Automatic batch selection</option></select></div>
-  </div>
-  <div class="actions"><button class="btn" onclick="addSaleProduct()">ADD TO CART</button></div>
- </div>
- <div class="panel">
-  <h3>Shopping Cart</h3>
-  <div class="field"><label>Customer</label><select id="saleCustomer"><option value="">Walk-in Customer</option></select></div>
-  <div class="table-wrap" id="cartTable"></div>
-  <div style="text-align:right;padding:15px 0"><span class="muted smalltext">TOTAL AMOUNT</span><div style="font-size:25px;font-weight:bold" id="cartTotal">TZS 0</div></div>
-  <h3>Payment and Sale Completion</h3>
-  <div class="form">
-   <div class="field"><label>Payment Method *</label><select id="payMethod"><option>Cash</option><option>Mobile Money</option><option>Bank Transfer</option><option>Authorised Credit</option></select></div>
-   <div class="field"><label>Amount Received (TZS)</label><input id="payAmount" type="number" min="0"></div>
-   <div class="field"><label>Payment Provider / Bank</label><input id="payProvider" placeholder="M-Pesa, Airtel Money, bank..."></div>
-   <div class="field"><label>Transaction Reference</label><input id="payReference"></div>
-   <div class="field"><label>Payment Status</label><select id="payStatus"><option>Confirmed</option><option>Pending Verification</option></select></div>
-   <div class="field"><label>Credit Authorisation Reference</label><input id="creditApproval" placeholder="Required for credit"></div>
-  </div>
-  <div class="actions"><button class="btn gold" onclick="completeSale()">COMPLETE SALE</button><button class="btn light" onclick="clearCart()">CLEAR CART</button></div>
- </div>
- <div class="panel"><h3>Sale Receipt</h3><div id="receipt" class="smalltext muted">No completed sale.</div></div>
+ <div class="heading"><div><h1>Sales & Cart</h1><p>Product sales, payment capture and transaction control.</p></div></div>
+ <div class="panel"><h3>Scan or Add Products</h3><div class="form"><div class="field"><label>Barcode / Product Code</label><input id="saleScan" placeholder="Scan then press Enter"></div><div class="field"><label>Product</label><select id="saleProduct"></select></div><div class="field"><label>Quantity</label><input id="saleQty" type="number" min="1" value="1"></div><div class="field"><label>Batch</label><select id="saleBatch"><option value="">Automatic batch selection</option></select></div></div><div class="actions"><button class="btn" onclick="addSaleProduct()">ADD TO CART</button></div></div>
+ <div class="panel"><h3>Shopping Cart</h3><div class="field"><label>Customer</label><select id="saleCustomer"><option value="">Walk-in Customer</option></select></div><div class="table-wrap" id="cartTable"></div><div style="text-align:right;padding:12px 0"><span class="muted smalltext">TOTAL AMOUNT</span><div style="font-size:24px;font-weight:bold" id="cartTotal">TZS 0</div></div><h3>Payment and Sale Completion</h3><div class="form"><div class="field"><label>Payment Method *</label><select id="payMethod"><option>Cash</option><option>Mobile Money</option><option>Bank Transfer</option><option>Authorised Credit</option></select></div><div class="field"><label>Amount Received (TZS)</label><input id="payAmount" type="number" min="0"></div><div class="field"><label>Payment Provider / Bank</label><input id="payProvider"></div><div class="field"><label>Transaction Reference</label><input id="payReference"></div><div class="field"><label>Payment Status</label><select id="payStatus"><option>Confirmed</option><option>Pending Verification</option></select></div><div class="field"><label>Credit Authorisation Reference</label><input id="creditApproval"></div></div><div class="actions"><button class="btn gold" onclick="completeSale()">COMPLETE SALE</button><button class="btn light" onclick="clearCart()">CLEAR CART</button></div></div><div class="panel"><h3>Sale Receipt</h3><div id="receipt" class="smalltext muted">No completed sale.</div></div>
 </section>
-
-<!-- RETURNS -->
 <section class="page" id="returns">
- <div class="heading"><div><h1>Sales Returns & Refunds</h1><p>Controlled returns linked to original sales transactions.</p></div></div>
- <div class="panel">
-  <h3>Register a Return</h3>
-  <form id="returnForm">
-   <div class="form">
-    <div class="field"><label>Original Sale Reference *</label><input id="rSale" required placeholder="Enter sale ID"></div>
-    <div class="field"><label>Product from Original Sale *</label><select id="rProduct" required></select></div>
-    <div class="field"><label>Return Quantity *</label><input id="rQty" type="number" min="1" required></div>
-    <div class="field"><label>Return Reason *</label><select id="rReason"><option>Damaged</option><option>Incorrect Product</option><option>Customer Request</option><option>Expired</option><option>Other</option></select></div>
-    <div class="field"><label>Returned Batch</label><input id="rBatch"></div>
-    <div class="field"><label>Disposition</label><select id="rDisposition"><option>Quarantine - Inspection Required</option><option>Return to Saleable Stock</option><option>Damaged - Not Saleable</option></select></div>
-    <div class="field"><label>Refund Method</label><select id="rMethod"><option>Original Payment Method</option><option>Cash</option><option>Mobile Money</option><option>Bank Transfer</option><option>Customer Credit Note</option></select></div>
-    <div class="field"><label>Refund Reference</label><input id="rReference"></div>
-    <div class="wide actions"><button class="btn">RECORD RETURN</button></div>
-   </div>
-  </form>
- </div>
- <div class="panel"><h3>Returns Register</h3><div class="table-wrap" id="returnTable"></div></div>
+ <div class="heading"><div><h1>Sales Returns & Refunds</h1><p>Returns linked to original sales with stock disposition control.</p></div></div>
+ <div class="panel"><h3>Register a Return</h3><form id="returnForm"><div class="form"><div class="field"><label>Original Sale Reference *</label><input id="rSale" required></div><div class="field"><label>Product from Original Sale *</label><select id="rProduct" required></select></div><div class="field"><label>Return Quantity *</label><input id="rQty" type="number" min="1" required></div><div class="field"><label>Return Reason *</label><select id="rReason"><option>Damaged</option><option>Incorrect Product</option><option>Customer Request</option><option>Expired</option><option>Other</option></select></div><div class="field"><label>Returned Batch</label><input id="rBatch"></div><div class="field"><label>Disposition</label><select id="rDisposition"><option>Quarantine - Inspection Required</option><option>Return to Saleable Stock</option><option>Damaged - Not Saleable</option></select></div><div class="field"><label>Refund Method</label><select id="rMethod"><option>Original Payment Method</option><option>Cash</option><option>Mobile Money</option><option>Bank Transfer</option><option>Customer Credit Note</option></select></div><div class="field"><label>Refund Reference</label><input id="rReference"></div><div class="wide actions"><button class="btn">RECORD RETURN</button></div></div></form></div><div class="panel"><h3>Returns Register</h3><div class="table-wrap" id="returnTable"></div></div>
 </section>
-
-<!-- PAYMENTS -->
 <section class="page" id="payments">
- <div class="heading"><div><h1>Payment Records</h1><p>Cash, mobile money, banking and authorised credit transactions.</p></div></div>
- <div class="grid" id="paymentMetrics"></div>
- <div class="panel"><h3>Payment Register</h3><div class="table-wrap" id="paymentTable"></div></div>
- <div class="panel"><h3>Outstanding Customer Credit</h3><div class="table-wrap" id="creditTable"></div></div>
+ <div class="heading"><div><h1>Payment Records</h1><p>Cash, mobile money, banking and authorised credit transactions.</p></div></div><div class="grid" id="paymentMetrics"></div><div class="panel"><h3>Payment Register</h3><div class="table-wrap" id="paymentTable"></div></div><div class="panel"><h3>Outstanding Customer Credit</h3><div class="table-wrap" id="creditTable"></div></div>
 </section>
-
-<!-- REPORTS -->
+<section class="page" id="clinic">
+ <div class="heading"><div><h1>TibaPro Herbal Practice Management</h1><p>Specialist practice workspace. Patient records are confidential and separate from commercial customer records.</p></div></div>
+ <div class="notice">Clinical and patient information in this browser prototype is not encrypted or protected by production authentication. Do not enter real sensitive patient information until a secure backend, access controls and applicable privacy safeguards are deployed.</div>
+ <div class="panel"><h3>Patient Registration</h3><form id="patientForm"><div class="form"><div class="field"><label>Patient Reference *</label><input id="ptRef" required></div><div class="field"><label>Patient Name / Identifier *</label><input id="ptName" required></div><div class="field"><label>Age</label><input id="ptAge" type="number" min="0"></div><div class="field"><label>Sex (optional)</label><select id="ptSex"><option value="">Not recorded</option><option>Female</option><option>Male</option><option>Other / not specified</option></select></div><div class="field"><label>Contact</label><input id="ptContact"></div><div class="field"><label>Consent Status</label><select id="ptConsent"><option>Not recorded</option><option>Consent documented</option><option>Consent declined</option></select></div><div class="wide actions"><button class="btn">REGISTER PATIENT</button></div></div></form></div>
+ <div class="panel"><h3>Consultation Record</h3><form id="consultForm"><div class="form"><div class="field"><label>Patient *</label><select id="coPatient" required></select></div><div class="field"><label>Consultation Date</label><input id="coDate" type="date"></div><div class="field"><label>Presenting Concern</label><input id="coConcern"></div><div class="field"><label>Assessment / Practitioner Notes</label><textarea id="coAssessment"></textarea></div><div class="field"><label>Intervention / Care Plan</label><textarea id="coPlan"></textarea></div><div class="field"><label>Follow-up Date</label><input id="coFollow" type="date"></div><div class="wide actions"><button class="btn">SAVE CONSULTATION</button></div></div></form></div>
+ <div class="panel"><h3>Patient Register</h3><div id="patientTable" class="table-wrap"></div></div><div class="panel"><h3>Consultation & Follow-up Register</h3><div id="consultTable" class="table-wrap"></div></div>
+</section>
+<section class="page" id="botanicals">
+ <div class="heading"><div><h1>Botanical Materia Medica</h1><p>Structured reference records for botanical identity, provenance, evidence and safety.</p></div></div>
+ <div class="notice">Botanical records are reference documentation, not proof of clinical efficacy or a substitute for practitioner judgement. Record evidence sources and known safety limitations.</div>
+ <div class="panel"><h3>Botanical Register</h3><form id="botanicalForm"><div class="form"><div class="field"><label>Botanical / Common Name *</label><input id="bName" required></div><div class="field"><label>Scientific Name</label><input id="bScientific"></div><div class="field"><label>Plant Part</label><input id="bPart"></div><div class="field"><label>Origin / Provenance</label><input id="bOrigin"></div><div class="field"><label>Traditional Use Reference</label><input id="bUse"></div><div class="field"><label>Evidence / Source Citation</label><input id="bEvidence"></div><div class="field"><label>Known Safety / Interaction Notes</label><textarea id="bSafety"></textarea></div><div class="field"><label>Quality / Identification Notes</label><textarea id="bQuality"></textarea></div><div class="wide actions"><button class="btn">SAVE BOTANICAL RECORD</button></div></div></form></div>
+ <div class="panel"><h3>Materia Medica Register</h3><div id="botanicalTable" class="table-wrap"></div></div>
+</section>
+<section class="page" id="agriculture">
+ <div class="hero"><div class="goldline">NEOLIFE · AGRICULTURE & FARM SOLUTIONS</div><h1>SUPER GRO — Agriculture Solutions</h1><p>SUPER GRO is a product showcase within Agriculture and Farm Solutions, not a separate commercial division. Product registration, availability, distribution and compliance status must be verified before commercial deployment.</p></div>
+ <div class="grid two"><div class="product-card"><h4>SUPER GRO — 1 Litre</h4><p><b>Product Code:</b> SUPER-GRO-1L</p><p><b>Category:</b> Agricultural Inputs</p><p><b>Packaging:</b> 1 Litre</p><p><b>Indicative reference price:</b> TSh 50,000 (confirm current approved price)</p></div><div class="product-card"><h4>SUPER GRO — 5 Litres</h4><p><b>Product Code:</b> SUPER-GRO-5L</p><p><b>Category:</b> Agricultural Inputs</p><p><b>Packaging:</b> 5 Litres</p><p><b>Indicative reference price:</b> TSh 155,000 (confirm current approved price)</p></div></div>
+ <div class="panel"><h3>Product Application Reference</h3><p class="smalltext muted">Application rates must be confirmed against the manufacturer's approved product label and applicable regulatory instructions. The figures below are retained as unverified reference data, not an instruction for use.</p><div class="table-wrap"><table><thead><tr><th>Water Volume</th><th>Reference Quantity</th><th>Status</th></tr></thead><tbody><tr><td>1 Litre</td><td>1 cc</td><td><span class="status low">Verification required</span></td></tr><tr><td>16 Litres</td><td>16 cc</td><td><span class="status low">Verification required</span></td></tr><tr><td>20 Litres</td><td>20 cc</td><td><span class="status low">Verification required</span></td></tr></tbody></table></div></div>
+ <div class="grid two"><div class="panel"><h3>Agricultural Seasonal Guidance</h3><b>Rainy season</b><p class="smalltext muted">Consider rainfall patterns, soil moisture, crop conditions, drainage and approved product instructions.</p><b>Dry season</b><p class="smalltext muted">Consider irrigation availability, soil conditions, water management and locally appropriate technical guidance.</p></div><div class="panel"><h3>Distribution & Partnership</h3><p class="smalltext">Service area reference: Haydom, Manyara. Intended market: Tanzania. Distribution arrangements, stock availability, pricing and partner authorisation require confirmation.</p><p class="smalltext muted">Regulatory status: pending verification. Do not publish unverified registration or efficacy claims.</p></div></div>
+ <div class="panel"><h3>Agriculture Product Categories</h3><div id="agriCategories" class="grid three"></div></div>
+ <div class="panel"><h3>Registered Agriculture Products</h3><div id="agriProducts" class="table-wrap"></div></div>
+</section>
+<section class="page" id="compliance">
+ <div class="heading"><div><h1>Compliance, Quality & Product Safety</h1><p>Registration references, quality events, recalls and renewal tracking.</p></div></div>
+ <div class="panel"><h3>Compliance Record</h3><form id="complianceForm"><div class="form"><div class="field"><label>Product / Subject *</label><input id="qSubject" required></div><div class="field"><label>Division</label><select id="qDivision"></select></div><div class="field"><label>Record Type</label><select id="qType"><option>Product Registration</option><option>Quality Inspection</option><option>Supplier Documentation</option><option>Safety Review</option><option>Recall / Corrective Action</option><option>Renewal / Expiry</option><option>Equipment Warranty</option><option>Other</option></select></div><div class="field"><label>Reference / Certificate Number</label><input id="qRef"></div><div class="field"><label>Issuing / Responsible Authority</label><input id="qAuthority"></div><div class="field"><label>Valid Until / Review Date</label><input id="qDate" type="date"></div><div class="field"><label>Status</label><select id="qStatus"><option>Pending Verification</option><option>Valid</option><option>Expired</option><option>Under Review</option><option>Action Required</option></select></div><div class="field"><label>Evidence / Notes</label><textarea id="qNotes"></textarea></div><div class="wide actions"><button class="btn">SAVE COMPLIANCE RECORD</button></div></div></form></div>
+ <div class="panel"><h3>Compliance Register</h3><div id="complianceTable" class="table-wrap"></div></div>
+</section>
+<section class="page" id="finance">
+ <div class="heading"><div><h1>Finance & Expenses</h1><p>Operational expense records and cash-flow visibility.</p></div></div>
+ <div class="grid" id="financeMetrics"></div><div class="panel"><h3>Record Expense</h3><form id="expenseForm"><div class="form"><div class="field"><label>Expense Category *</label><select id="eCategory"><option>Transport & Logistics</option><option>Rent & Utilities</option><option>Staff Costs</option><option>Marketing</option><option>Procurement</option><option>Professional Services</option><option>Equipment</option><option>Other</option></select></div><div class="field"><label>Amount (TZS) *</label><input id="eAmount" type="number" min="1" required></div><div class="field"><label>Date</label><input id="eDate" type="date"></div><div class="field"><label>Payment Method</label><select id="eMethod"><option>Cash</option><option>Mobile Money</option><option>Bank Transfer</option><option>Other</option></select></div><div class="field"><label>Reference</label><input id="eRef"></div><div class="field"><label>Payee / Supplier</label><input id="ePayee"></div><div class="wide field"><label>Description</label><textarea id="eDescription"></textarea></div><div class="wide actions"><button class="btn">SAVE EXPENSE</button></div></div></form></div><div class="panel"><h3>Expense Register</h3><div id="expenseTable" class="table-wrap"></div></div>
+</section>
+<section class="page" id="people">
+ <div class="heading"><div><h1>Human Resources & Access Roles</h1><p>Staff directory and proposed role allocation register.</p></div></div><div class="notice">This register does not authenticate users or enforce permissions. Production role-based access control must be implemented on the server, not trusted to browser-side interface logic.</div>
+ <div class="panel"><h3>Staff Registration</h3><form id="staffForm"><div class="form"><div class="field"><label>Staff Name *</label><input id="hName" required></div><div class="field"><label>Staff ID</label><input id="hId"></div><div class="field"><label>Role</label><select id="hRole"><option>Super Administrator</option><option>Executive Management</option><option>Division Manager</option><option>Inventory Officer</option><option>Sales Officer</option><option>Finance Officer</option><option>Procurement Officer</option><option>Practitioner</option><option>Field Officer</option><option>Read-only Auditor</option></select></div><div class="field"><label>Assigned Division</label><select id="hDivision"></select></div><div class="field"><label>Phone / Email</label><input id="hContact"></div><div class="field"><label>Status</label><select id="hStatus"><option>Active</option><option>Inactive</option><option>Suspended</option></select></div><div class="wide actions"><button class="btn">SAVE STAFF RECORD</button></div></div></form></div><div class="panel"><h3>Staff Directory</h3><div id="staffTable" class="table-wrap"></div></div>
+</section>
 <section class="page" id="reports">
- <div class="heading"><div><h1>Reports & Analytics</h1><p>Sales performance, inventory and financial summaries.</p></div><button class="btn" onclick="window.print()">PRINT REPORT</button></div>
- <div class="panel">
-  <div class="form">
-   <div class="field"><label>Report Start Date</label><input id="reportStart" type="date"></div>
-   <div class="field"><label>Report End Date</label><input id="reportEnd" type="date"></div>
-   <div class="field"><label>Division</label><select id="reportDivision"><option value="">All divisions</option></select></div>
-   <div class="field"><label>Report Type</label><select id="reportType"><option value="sales">Sales</option><option value="payments">Payments</option><option value="inventory">Inventory</option><option value="returns">Returns</option></select></div>
-  </div>
-  <div class="actions"><button class="btn" onclick="generateReport()">GENERATE REPORT</button><button class="btn light" onclick="monthlyReport()">THIS MONTH</button><button class="btn light" onclick="dailyReport()">TODAY</button><button class="btn dark" onclick="exportReport()">EXPORT CSV</button></div>
- </div>
- <div class="panel"><h3>Report Summary</h3><div id="reportSummary" class="grid"></div></div>
- <div class="panel"><h3>Report Details</h3><div class="table-wrap" id="reportTable"></div></div>
+ <div class="heading"><div><h1>Reports & Analytics</h1><p>Sales, payments, inventory, returns, expenses and division summaries.</p></div><button class="btn" onclick="window.print()">PRINT REPORT</button></div>
+ <div class="panel"><div class="form"><div class="field"><label>Report Start Date</label><input id="reportStart" type="date"></div><div class="field"><label>Report End Date</label><input id="reportEnd" type="date"></div><div class="field"><label>Division</label><select id="reportDivision"></select></div><div class="field"><label>Report Type</label><select id="reportType"><option value="sales">Sales</option><option value="payments">Payments</option><option value="inventory">Inventory</option><option value="returns">Returns</option><option value="expenses">Expenses</option></select></div></div><div class="actions"><button class="btn" onclick="generateReport()">GENERATE REPORT</button><button class="btn light" onclick="monthlyReport()">THIS MONTH</button><button class="btn light" onclick="dailyReport()">TODAY</button><button class="btn dark" onclick="exportReport()">EXPORT CSV</button></div></div>
+ <div class="panel"><h3>Report Summary</h3><div id="reportSummary" class="grid"></div></div><div class="panel"><h3>Report Details</h3><div class="table-wrap" id="reportTable"></div></div>
 </section>
-
-<!-- SETTINGS -->
+<section class="page" id="audit">
+ <div class="heading"><div><h1>Activity & Audit Trail</h1><p>Local event history for operational review. Not tamper-proof.</p></div></div><div class="notice">Browser-local audit events can be modified by anyone with access to the browser profile. Production audit trails require server-side event logging, protected retention and access controls.</div><div class="panel"><h3>Recorded Activity</h3><div id="auditTable" class="table-wrap"></div></div>
+</section>
 <section class="page" id="settings">
- <div class="heading"><div><h1>System Settings</h1><p>Application identity, data management and operational controls.</p></div></div>
- <div class="panel">
-  <h3>Enterprise Identity</h3>
-  <p class="smalltext">Platform: NEO Global Enterprise System</p>
-  <p class="smalltext">Commercial Brand: NEOLIFE</p>
-  <p class="smalltext">Developer: AAMUSH TECHNOLOGIES</p>
-  <p class="smalltext">Environment: Independent browser-based application</p>
- </div>
- <div class="panel">
-  <h3>Data Management</h3>
-  <p class="smalltext muted">The initial foundation stores records in this browser's local storage. Export backups regularly. This is not yet a shared multi-user database.</p>
-  <div class="actions">
-   <button class="btn" onclick="exportBackup()">EXPORT DATA BACKUP</button>
-   <button class="btn light" onclick="$('restoreFile').click()">RESTORE BACKUP</button>
-   <input id="restoreFile" type="file" accept=".json,application/json" hidden onchange="restoreBackup(this)">
-  </div>
- </div>
- <div class="panel">
-  <h3>System Isolation</h3>
-  <p class="smalltext muted">NEOLIFE uses its own storage namespace. It does not read or write TibaPro or PMC application records.</p>
-  <p class="smalltext">Storage namespace: <b>neolife_global_enterprise_v1</b></p>
- </div>
- <div class="panel">
-  <h3>Homepage Asset</h3>
-  <p class="smalltext muted">The agreed homepage photograph will be referenced as assets/afya-ni-mtaji-homepage.jpg when the public landing page is implemented.</p>
- </div>
+ <div class="heading"><div><h1>System Settings</h1><p>Application identity, data management, system isolation and operational controls.</p></div></div>
+ <div class="panel"><h3>Enterprise Identity</h3><p class="smalltext">Platform: NEOLIFE Global Enterprise System</p><p class="smalltext">Commercial Brand: NEOLIFE</p><p class="smalltext">Developing Organisation: AAMUSH TECHNOLOGIES</p><p class="smalltext">Developer: Dr. James K. Mushi, PhD</p><p class="smalltext">Environment: Independent browser-based application</p></div>
+ <div class="panel"><h3>Data Management</h3><p class="smalltext muted">Records are stored in this browser's local storage. This application is not yet a shared multi-user database. Export backups regularly and store them securely.</p><div class="actions"><button class="btn" onclick="exportBackup()">EXPORT DATA BACKUP</button><button class="btn light" onclick="$('restoreFile').click()">RESTORE BACKUP</button><input id="restoreFile" type="file" accept=".json,application/json" hidden onchange="restoreBackup(this)"></div></div>
+ <div class="panel"><h3>System Isolation</h3><p class="smalltext muted">NEOLIFE uses its own storage namespace. It does not read or write TibaPro legacy or PMC application records.</p><p class="smalltext">Storage namespace: <b>neolife_global_enterprise_v1</b></p></div>
+ <div class="panel"><h3>Production Readiness Register</h3><ul class="smalltext"><li>Server-side authentication and role-based access control.</li><li>Central database with backups, recovery and migration controls.</li><li>Encryption in transit and at rest, especially for patient information.</li><li>Payment-provider integration and independent transaction verification.</li><li>Immutable audit logging and monitored administrative actions.</li><li>Privacy notices, consent management and retention schedules.</li><li>Regulatory verification for products and claims before commercial publication.</li></ul></div>
+ <div class="panel"><h3>Homepage Asset</h3><p class="smalltext muted">Reserved reference: assets/afya-ni-mtaji-homepage.jpg. The asset is not embedded in this standalone file.</p></div>
 </section>
-
-<div class="footer">NEOLIFE Global Enterprise System · AAMUSH TECHNOLOGIES</div>
-</div>
-</main>
-</div>
-<div id="toast"></div>
-
+<div class="footer">NEOLIFE Global Enterprise System · Developed by AAMUSH TECHNOLOGIES · Dr. James K. Mushi, PhD</div>
+</div></main></div><div id="toast"></div>
 <script>
 "use strict";
-
-const KEY="neolife_global_enterprise_v1";
-const $=id=>document.getElementById(id);
-const fmt=n=>"TZS "+Number(n||0).toLocaleString("en-TZ");
-const today=()=>new Date().toISOString().slice(0,10);
-const stamp=()=>new Date().toISOString();
-const uid=prefix=>prefix+"-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
-
-
-
-const divisions = [
-  {
-    id: "nutrition",
-    name: "Human Nutrition & Health",
-    description: "Human nutrition, dietary products and health-related product ranges.",
-    color: "#167653",
-    categories: [
-      "Nutritional Supplements",
-      "Vitamins and Minerals",
-      "Protein and Amino Acid Products",
-      "Herbal Nutrition Products",
-      "Functional Foods",
-      "Specialised Nutrition",
-      "Digestive Health Products",
-      "General Wellness Nutrition"
-    ],
-    controls: [
-      "Product Registration",
-      "Regulatory Documentation",
-      "Batch and Lot Tracking",
-      "Expiry Date Monitoring",
-      "Storage Conditions",
-      "Quality Assurance",
-      "Product Recall Records"
-    ]
-  },
-  {
-    id: "wellness",
-    name: "Wellness & Lifestyle",
-    description: "Wellness, personal care and lifestyle products.",
-    color: "#8b5cf6",
-    categories: [
-      "Personal Care",
-      "Skin Care",
-      "Hair Care",
-      "Body Care",
-      "Oral Care",
-      "Lifestyle Products",
-      "Beauty and Cosmetic Products",
-      "Wellness Accessories",
-      "Home and Personal Hygiene"
-    ],
-    controls: [
-      "Product Classification",
-      "Supplier Documentation",
-      "Batch Tracking",
-      "Expiry Monitoring Where Applicable",
-      "Product Safety Records",
-      "Quality Assurance",
-      "Customer Feedback"
-    ]
-  },
-  {
-    id: "agriculture",
-    name: "Agriculture & Farm Solutions",
-    description: "An integrated agricultural products, farm supplies, crop production, livestock and farm management division.",
-    color: "#b7791f",
-    categories: [
-      "SEEDS AND PLANTING MATERIALS",
-      "Cereal Seeds",
-      "Vegetable Seeds",
-      "Legume Seeds",
-      "Oilseed Crops",
-      "Fruit and Tree Planting Materials",
-      "Pasture and Fodder Seeds",
-      "Seedlings and Nursery Materials",
-      "Seed Treatment Products",
-
-      "FERTILISERS AND PLANT NUTRITION",
-"Organic Fertilisers",
-"Organic / Natural Plant Nutrients",
-"Inorganic Fertilisers",
-"Compound NPK Fertilisers",
-      "Nitrogen Fertilisers",
-      "Phosphate Fertilisers",
-      "Potassium Fertilisers",
-      "Micronutrient Fertilisers",
-      "Foliar Fertilisers",
-      "Liquid Fertilisers",
-      "Plant Growth Products",
-
-      "SOIL AND LAND MANAGEMENT",
-      "Soil Conditioners",
-      "Organic Soil Amendments",
-      "Agricultural Lime",
-      "Compost and Manure",
-      "Soil Testing Supplies",
-      "Soil Improvement Products",
-      "Mulching Materials",
-
-      "CROP PROTECTION AND PLANT HEALTH",
-      "Insecticides",
-      "Fungicides",
-      "Herbicides",
-      "Acaricides",
-      "Biological Crop Protection",
-      "Biopesticides",
-      "Rodent Control Products",
-      "Plant Disease Management",
-"Pest Monitoring Supplies",
-      "Protective Application Equipment",
-
-      "ANIMAL NUTRITION AND FEED",
-      "Cattle Feed",
-      "Poultry Feed",
-      "Pig Feed",
-      "Goat and Sheep Feed",
-      "Fish Feed",
-      "Pet and Companion Animal Feed",
-      "Animal Feed Supplements",
-      "Mineral Blocks",
-      "Feed Ingredients",
-      "Feed Additives",
-
-      "LIVESTOCK AND ANIMAL FARM INPUTS",
-      "Livestock Equipment",
-      "Animal Housing Supplies",
-      "Poultry Farming Supplies",
-      "Dairy Farming Supplies",
-      "Pig Farming Supplies",
-      "Animal Identification Equipment",
-      "Animal Hygiene Supplies",
-      "Veterinary and Animal Health Products",
-
-      "FARM EQUIPMENT AND MACHINERY",
-      "Tractors and Farm Machinery",
-      "Land Preparation Equipment",
-      "Planting and Seeding Equipment",
-      "Harvesting Equipment",
-      "Post-Harvest Equipment",
-      "Processing Machinery",
-      "Farm Power Equipment",
-      "Equipment Spare Parts",
-      "Farm Hand Tools",
-
-      "IRRIGATION AND WATER MANAGEMENT",
-      "Drip Irrigation Systems",
-      "Sprinkler Irrigation Systems",
-      "Water Pumps",
-      "Water Storage Equipment",
-      "Irrigation Pipes and Fittings",
-      "Water Filtration Systems",
-      "Water Distribution Equipment",
-      "Water Management Accessories",
-
-      "FARM INFRASTRUCTURE AND SUPPLIES",
-      "Greenhouse Materials",
-      "Shade Nets",
-      "Fencing Materials",
-      "Storage and Silos",
-      "Farm Buildings and Structures",
-      "Nursery Equipment",
-      "Protective Clothing",
-      "Harvest and Packaging Materials",
-
-      "AGRICULTURAL TOOLS AND TECHNOLOGY",
-      "Pruning Tools",
-      "Sprayers and Applicators",
-      "Measuring Instruments",
-      "Farm Monitoring Devices",
-      "Agricultural Sensors",
-      "Precision Agriculture Technology",
-      "Farm Software and Digital Tools",
-
-      "FARM MANAGEMENT AND PRODUCTION",
-      "Crop Production Supplies",
-      "Horticultural Supplies",
-      "Organic Farming Supplies",
-      "Agroforestry Supplies",
-      "Aquaculture Supplies",
-      "Post-Harvest Handling Supplies",
-      "Farm Planning and Management Products"
-    ],
-    controls: [
-      "Agricultural Product Registration",
-      "Agricultural Product Classification",
-      "Crop and Variety Identification",
-      "Seed Quality and Germination Records",
-      "Nutrient Composition Records",
-      "Active Ingredient and Formulation Records",
-      "Supplier and Import Documentation",
-      "Batch and Lot Tracking",
-      "Manufacturing and Production Records",
-      "Expiry and Shelf-Life Monitoring",
-      "Storage and Handling Requirements",
-      "Agricultural Product Safety Records",
-      "Quality Inspection and Assurance",
-      "Product Recall and Traceability",
-      "Agricultural Distribution Records",
-      "Farm and Customer Traceability",
-      "Equipment Serial Number Tracking",
-      "Warranty and Maintenance Records",
-      "Agricultural Regulatory Compliance"
-    ]
-  }
+const KEY="neolife_global_enterprise_v1", $=id=>document.getElementById(id);
+const fmt=n=>"TZS "+Number(n||0).toLocaleString("en-TZ"), today=()=>new Date().toISOString().slice(0,10), stamp=()=>new Date().toISOString();
+const uid=p=>p+"-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
+const divisions=[
+{id:"nutrition",name:"Human Nutrition & Health",description:"Human nutrition, dietary products and health-related product ranges.",categories:["Nutritional Supplements","Vitamins and Minerals","Protein and Amino Acid Products","Herbal Nutrition Products","Functional Foods","Specialised Nutrition","Digestive Health Products","General Wellness Nutrition"],controls:["Product Registration","Regulatory Documentation","Batch and Lot Tracking","Expiry Date Monitoring","Storage Conditions","Quality Assurance","Product Recall Records"]},
+{id:"wellness",name:"Wellness & Lifestyle",description:"Wellness, personal care and lifestyle products.",categories:["Personal Care","Skin Care","Hair Care","Body Care","Oral Care","Lifestyle Products","Beauty and Cosmetic Products","Wellness Accessories","Home and Personal Hygiene"],controls:["Product Classification","Supplier Documentation","Batch Tracking","Expiry Monitoring Where Applicable","Product Safety Records","Quality Assurance","Customer Feedback"]},
+{id:"agriculture",name:"Agriculture & Farm Solutions",description:"Agricultural products, farm supplies, crop production, livestock and farm management.",categories:["Seeds and Planting Materials","Cereal Seeds","Vegetable Seeds","Legume Seeds","Oilseed Crops","Seedlings and Nursery Materials","Fertilisers and Plant Nutrition","Organic Fertilisers","Inorganic Fertilisers","Compound NPK Fertilisers","Micronutrient Fertilisers","Foliar Fertilisers","Soil and Land Management","Soil Conditioners","Organic Soil Amendments","Compost and Manure","Crop Protection and Plant Health","Insecticides","Fungicides","Herbicides","Biological Crop Protection","Animal Nutrition and Feed","Cattle Feed","Poultry Feed","Pig Feed","Goat and Sheep Feed","Fish Feed","Livestock and Animal Farm Inputs","Veterinary and Animal Health Products","Farm Equipment and Machinery","Tractors and Farm Machinery","Harvesting Equipment","Irrigation and Water Management","Drip Irrigation Systems","Water Pumps","Farm Infrastructure and Supplies","Greenhouse Materials","Agricultural Tools and Technology","Sprayers and Applicators","Precision Agriculture Technology","Farm Management and Production","Organic Farming Supplies","Aquaculture Supplies"],controls:["Agricultural Product Registration","Agricultural Product Classification","Crop and Variety Identification","Seed Quality and Germination Records","Nutrient Composition Records","Active Ingredient and Formulation Records","Supplier and Import Documentation","Batch and Lot Tracking","Manufacturing and Production Records","Expiry and Shelf-Life Monitoring","Storage and Handling Requirements","Agricultural Product Safety Records","Quality Inspection and Assurance","Product Recall and Traceability","Agricultural Distribution Records","Farm and Customer Traceability","Equipment Serial Number Tracking","Warranty and Maintenance Records","Agricultural Regulatory Compliance"]}
 ];
-
-
-
-const regions=[
-"Arusha","Dar es Salaam","Dodoma","Geita","Iringa","Kagera","Katavi",
-"Kigoma","Kilimanjaro","Lindi","Manyara","Mara","Mbeya","Morogoro",
-"Mtwara","Mwanza","Njombe","Pemba North","Pemba South","Pwani",
-"Rukwa","Ruvuma","Shinyanga","Simiyu","Singida","Songwe",
-"Tabora","Tanga","Unguja North","Unguja South","Unguja West"
-];
-
-function freshData(){
- return {products:[],batches:[],movements:[],customers:[],sales:[],payments:[],returns:[]};
-}
-function loadData(){
- try{
-  const d=JSON.parse(localStorage.getItem(KEY));
-  return d&&typeof d==="object"?{...freshData(),...d}:freshData();
- }catch(e){return freshData();}
-}
-let db=loadData();
-let cart=[];
-let cameraStream=null;
-let reportRows=[];
-
-function save(){
- localStorage.setItem(KEY,JSON.stringify(db));
-}
-function toast(message){
- const t=$("toast");t.textContent=message;t.style.display="block";
- clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.display="none",2600);
-}
-function safe(v){
- return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function table(headers,rows){
- if(!rows.length)return '<div class="empty">No records available.</div>';
- return '<table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
-}
-function divisionName(id){return divisions.find(d=>d.id===id)?.name||"Unassigned";}
-function product(id){return db.products.find(p=>p.id===id);}
-function customer(id){return db.customers.find(c=>c.id===id);}
-function batchesFor(id){return db.batches.filter(b=>b.productId===id);}
-function batchBalance(b){return Math.max(0,Number(b.qty||0));}
-function totalStock(id){return batchesFor(id).reduce((s,b)=>s+batchBalance(b),0);}
-function availableBatches(id){return batchesFor(id).filter(b=>b.qty>0&&!b.quarantined);}
-
-function showPage(id){
- document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
- document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
- const btn=document.querySelector('[data-page="'+id+'"]');
- $("pageTitle").textContent=btn?btn.textContent.trim():id;
- renderAll();
- window.scrollTo(0,0);
-}
+const regions=["Arusha","Dar es Salaam","Dodoma","Geita","Iringa","Kagera","Katavi","Kigoma","Kilimanjaro","Lindi","Manyara","Mara","Mbeya","Morogoro","Mtwara","Mwanza","Njombe","Pemba North","Pemba South","Pwani","Rukwa","Ruvuma","Shinyanga","Simiyu","Singida","Songwe","Tabora","Tanga","Unguja North","Unguja South","Unguja West"];
+function freshData(){return {products:[],batches:[],movements:[],customers:[],sales:[],payments:[],returns:[],suppliers:[],purchases:[],patients:[],consultations:[],botanicals:[],compliance:[],expenses:[],staff:[],audit:[]};}
+function loadData(){try{const d=JSON.parse(localStorage.getItem(KEY));return d&&typeof d==="object"?{...freshData(),...d}:freshData()}catch(e){return freshData()}}
+let db=loadData(),cart=[],cameraStream=null,reportRows=[];
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function log(action,detail){db.audit.push({id:uid("LOG"),date:stamp(),action,detail});if(db.audit.length>1000)db.audit=db.audit.slice(-1000);save()}
+function toast(m){const t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.display="none",2600)}
+function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function table(h,rows){if(!rows.length)return '<div class="empty">No records available.</div>';return '<table><thead><tr>'+h.map(x=>'<th>'+safe(x)+'</th>').join("")+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join("")+'</tr>').join("")+'</tbody></table>'}
+function divisionName(id){return divisions.find(d=>d.id===id)?.name||"Unassigned"}function product(id){return db.products.find(p=>p.id===id)}function customer(id){return db.customers.find(c=>c.id===id)}
+function batchesFor(id){return db.batches.filter(b=>b.productId===id)}function totalStock(id){return batchesFor(id).reduce((s,b)=>s+Math.max(0,Number(b.qty||0)),0)}function availableBatches(id){return batchesFor(id).filter(b=>b.qty>0&&!b.quarantined&&(!b.expiry||b.expiry>=today()))}
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));const btn=document.querySelector('[data-page="'+id+'"]');$("pageTitle").textContent=btn?btn.textContent.trim():id;renderAll();window.scrollTo(0,0)}
 document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
-
-function fillSelect(id,items,first){
- const el=$(id);if(!el)return;
- const old=el.value;
- el.innerHTML=(first!==undefined?'<option value="">'+safe(first)+'</option>':'')+
- items.map(x=>'<option value="'+safe(x.value)+'">'+safe(x.label)+'</option>').join("");
- if(items.some(x=>x.value===old))el.value=old;
-}
- function updateProductCategories(selectedCategory=""){
- const division=divisions.find(d=>d.id===$("pDivision").value);
- const categories=division?.categories||[];
-
- fillSelect(
-  "pCategory",
-  categories.map(c=>({value:c,label:c})),
-  "Select product category"
- );
-
- if(selectedCategory&&categories.includes(selectedCategory)){
-  $("pCategory").value=selectedCategory;
- }
- }
- $("pDivision").addEventListener("change",()=>{
-  updateProductCategories();
-});
- 
-function syncProductDivisionFromFilter(){
- const selectedDivision=$("productFilter").value;
-
- if(!selectedDivision)return;
-
- $("pDivision").value=selectedDivision;
- updateProductCategories();
-}
-
-
+function fillSelect(id,items,first){const el=$(id);if(!el)return;const old=el.value;el.innerHTML=(first!==undefined?'<option value="">'+safe(first)+'</option>':"")+items.map(x=>'<option value="'+safe(x.value)+'">'+safe(x.label)+'</option>').join("");if(items.some(x=>x.value===old))el.value=old}
+function updateProductCategories(selected=""){const d=divisions.find(x=>x.id===$("pDivision").value);fillSelect("pCategory",(d?.categories||[]).map(c=>({value:c,label:c})),"Select product category");if(selected)$("pCategory").value=selected}
+$("pDivision").addEventListener("change",()=>updateProductCategories());
 function initialise(){
  $("today").textContent=new Date().toLocaleDateString("en-TZ",{weekday:"short",year:"numeric",month:"short",day:"numeric"});
-
- fillSelect("pDivision",divisions.map(d=>({value:d.id,label:d.name})));
-
- $("pDivision").addEventListener("change",()=>{
-  updateProductCategories();
- });
-
- updateProductCategories();
-
+ fillSelect("pDivision",divisions.map(d=>({value:d.id,label:d.name})));updateProductCategories();
  fillSelect("productFilter",divisions.map(d=>({value:d.id,label:d.name})),"All divisions");
  fillSelect("reportDivision",divisions.map(d=>({value:d.id,label:d.name})),"All divisions");
+ fillSelect("qDivision",divisions.map(d=>({value:d.id,label:d.name})),"Select division");
+ fillSelect("hDivision",divisions.map(d=>({value:d.id,label:d.name})),"Enterprise / unassigned");
  fillSelect("cRegion",regions.map(r=>({value:r,label:r})),"Select region");
-
- $("reportStart").value=today().slice(0,8)+"01";
- $("reportEnd").value=today();
- $("reportDivision").value="";
-
+ $("reportStart").value=today().slice(0,8)+"01";$("reportEnd").value=today();
+ $("poDate").value=today();$("eDate").value=today();$("coDate").value=today();
  renderAll();
 }
-
-function renderAll(){
- renderDashboard();renderDivisionCards();renderProducts();renderStock();
- renderCustomers();renderCart();renderPayments();renderReturns();
- renderBarcode();refreshSelects();
-}
 function refreshSelects(){
- const productOptions=db.products.map(p=>({value:p.id,label:p.name+" ("+p.code+")"}));
- ["sProduct","saleProduct","rProduct"].forEach(id=>{
-  if($(id))fillSelect(id,productOptions,"Select product");
- });
- if($("saleCustomer")){
-  fillSelect("saleCustomer",db.customers.map(c=>({value:c.id,label:c.name+" - "+c.phone})),"Walk-in Customer");
- }
+ const opts=db.products.map(p=>({value:p.id,label:p.name+" ("+p.code+")"}));
+ ["sProduct","saleProduct","rProduct","poProduct"].forEach(id=>fillSelect(id,opts,"Select product"));
+ fillSelect("saleCustomer",db.customers.map(c=>({value:c.id,label:c.name+" - "+c.phone})),"Walk-in Customer");
+ fillSelect("poSupplier",db.suppliers.map(s=>({value:s.id,label:s.name})),"Select supplier");
+ fillSelect("coPatient",db.patients.map(p=>({value:p.id,label:p.name+" ("+p.ref+")"})),"Select patient");
  updateBatchSelect();
 }
+function renderAll(){renderDashboard();renderDivisionCards();renderProducts();renderStock();renderCustomers();renderCart();renderPayments();renderReturns();renderBarcode();renderSuppliers();renderPurchases();renderClinic();renderBotanicals();renderAgriculture();renderCompliance();renderFinance();renderPeople();renderAudit();refreshSelects()}
 function renderDashboard(){
- const salesToday=db.sales.filter(s=>s.date===today());
- const revenue=salesToday.reduce((n,s)=>n+s.total,0);
- const stock=db.products.reduce((n,p)=>n+totalStock(p.id),0);
- const low=db.products.filter(p=>totalStock(p.id)<=Number(p.minimum||0)).length;
- const metrics=[
-  ["REGISTERED PRODUCTS",db.products.length,"Central catalogue"],
-  ["REGISTERED CUSTOMERS",db.customers.length,"Customer accounts"],
-  ["TODAY'S SALES",fmt(revenue),salesToday.length+" transactions"],
-  ["LOW STOCK ALERTS",low,"Products requiring review"]
- ];
+ const daySales=db.sales.filter(s=>s.date===today()),rev=daySales.reduce((n,s)=>n+s.total,0),stock=db.products.reduce((n,p)=>n+totalStock(p.id),0),low=db.products.filter(p=>totalStock(p.id)<=Number(p.minimum||0)).length;
+ const metrics=[["REGISTERED PRODUCTS",db.products.length,"Central catalogue"],["REGISTERED CUSTOMERS",db.customers.length,"Customer accounts"],["TODAY'S SALES",fmt(rev),daySales.length+" transactions"],["TOTAL STOCK UNITS",stock,"Across registered batches"],["LOW STOCK ALERTS",low,"Products requiring review"],["PATIENT FILES",db.patients.length,"Restricted practice workspace"],["SUPPLIERS",db.suppliers.length,"Supplier register"],["PENDING COMPLIANCE",db.compliance.filter(x=>x.status!=="Valid").length,"Records requiring review"]];
  $("metrics").innerHTML=metrics.map(m=>'<div class="card metric"><small>'+m[0]+'</small><strong>'+m[1]+'</strong><span>'+m[2]+'</span></div>').join("");
- $("recentSales").innerHTML=table(["Reference","Date","Customer","Amount","Status"],db.sales.slice().reverse().slice(0,8).map(s=>[
- safe(s.id),s.date,safe(customer(s.customerId)?.name||"Walk-in"),fmt(s.total),
- '<span class="status">'+safe(s.status)+'</span>'
- ]));
- $("alerts").innerHTML=table(["Product","Division","Available Stock","Minimum","Status"],db.products.filter(p=>totalStock(p.id)<=Number(p.minimum||0)).map(p=>[
- safe(p.name),safe(divisionName(p.division)),totalStock(p.id),p.minimum,'<span class="status low">LOW STOCK</span>'
- ]));
+ $("recentSales").innerHTML=table(["Reference","Date","Customer","Amount","Status"],db.sales.slice().reverse().slice(0,8).map(s=>[safe(s.id),safe(s.date),safe(customer(s.customerId)?.name||"Walk-in"),fmt(s.total),'<span class="status">'+safe(s.status)+'</span>']));
+ $("alerts").innerHTML=table(["Product","Division","Stock","Minimum","Status"],db.products.filter(p=>totalStock(p.id)<=Number(p.minimum||0)).map(p=>[safe(p.name),safe(divisionName(p.division)),totalStock(p.id),p.minimum,'<span class="status low">LOW STOCK</span>']));
+ $("controlNotices").textContent="Local records: "+Object.values(db).reduce((n,a)=>n+(Array.isArray(a)?a.length:0),0)+" across all registers. Last page refresh: "+new Date().toLocaleString();
 }
 function renderDivisionCards(){
- const html=divisions.map(d=>{
- const products=db.products.filter(p=>p.division===d.id);
- const revenue=db.sales.reduce((n,s)=>n+s.items.filter(i=>i.division===d.id).reduce((a,i)=>a+i.total,0),0);
- return '<div class="card division"><h3>'+safe(d.name)+'</h3><p>'+safe(d.description)+'</p><strong>'+products.length+'</strong> <span class="muted smalltext">products</span><p>Sales value: <b>'+fmt(revenue)+'</b></p><button class="btn small" onclick="filterDivision(\''+d.id+'\')">VIEW PRODUCTS</button></div>';
- }).join("");
+ const html=divisions.map(d=>{const ps=db.products.filter(p=>p.division===d.id),revenue=db.sales.reduce((n,s)=>n+s.items.filter(i=>i.division===d.id).reduce((a,i)=>a+i.total,0),0);return '<div class="card division"><h3>'+safe(d.name)+'</h3><p>'+safe(d.description)+'</p><strong>'+ps.length+'</strong> <span class="muted smalltext">registered products</span><p>Sales value: <b>'+fmt(revenue)+'</b></p><button class="btn small" onclick="filterDivision(\''+d.id+'\')">VIEW PRODUCTS</button></div>'}).join("");
  $("divisionCards").innerHTML=html;$("divisionDetails").innerHTML=html;
 }
-function filterDivision(id){
-  $("productFilter").value=id;
-  $("pDivision").value=id;
-  updateProductCategories();
-  showPage("products");
-}
-
-function productFormReset(){
- $("productForm").reset();$("pId").value="";$("pMinimum").value=5;$("productFormTitle").textContent="Product Registration";
-}
-$("productForm").addEventListener("submit",e=>{
- e.preventDefault();
- const id=$("pId").value;
- const code=$("pCode").value.trim();
- if(db.products.some(p=>p.code.toLowerCase()===code.toLowerCase()&&p.id!==id))return toast("Product code already exists.");
- const p={
-  id:id||uid("PRD"),division:$("pDivision").value,category:$("pCategory").value.trim(),
-  name:$("pName").value.trim(),code,barcode:$("pBarcode").value.trim()||code,
-  unit:$("pUnit").value,cost:+$("pCost").value||0,price:+$("pPrice").value,
-  minimum:+$("pMinimum").value||0,supplier:$("pSupplier").value.trim(),
-  status:$("pStatus").value,compliance:$("pCompliance").value.trim(),updated:stamp()
- };
- if(id){const i=db.products.findIndex(x=>x.id===id);if(i>=0)db.products[i]=p;}
- else db.products.push(p);
- save();productFormReset();renderAll();toast("Product saved.");
-});
-function editProduct(id){
- const p=product(id);if(!p)return;
- $("pId").value=p.id;
- ["Division","Category","Name","Code","Barcode","Unit","Cost","Price","Minimum","Supplier","Status","Compliance"].forEach(k=>{
-  const map={Division:"pDivision",Category:"pCategory",Name:"pName",Code:"pCode",Barcode:"pBarcode",Unit:"pUnit",Cost:"pCost",Price:"pPrice",Minimum:"pMinimum",Supplier:"pSupplier",Status:"pStatus",Compliance:"pCompliance"};
-  $(map[k]).value=p[k.toLowerCase()]??"";
- });
- $("productFormTitle").textContent="Edit Product";
- window.scrollTo(0,0);
-}
-function renderProducts(){
- if(!$("productTable"))return;
- const q=($("productSearch")?.value||"").toLowerCase();
- const f=$("productFilter")?.value||"";
- const rows=db.products.filter(p=>(!f||p.division===f)&&[p.name,p.code,p.barcode,p.category].join(" ").toLowerCase().includes(q));
- $("productTable").innerHTML=table(["Product","Division","Code / Barcode","Price","Stock","Status","Action"],rows.map(p=>[
- '<b>'+safe(p.name)+'</b><br><span class="muted">'+safe(p.category)+'</span>',
- safe(divisionName(p.division)),safe(p.code)+'<br><span class="barcode-text">'+safe(p.barcode)+'</span>',
- fmt(p.price),totalStock(p.id),'<span class="status">'+safe(p.status)+'</span>',
- '<button class="btn small light" onclick="editProduct(\''+p.id+'\')">EDIT</button>'
- ]));
-}
-
-$("stockForm").addEventListener("submit",e=>{
- e.preventDefault();
- const id=$("sProduct").value,q=+$("sQty").value;
- if(!id||q<=0)return toast("Select a product and valid quantity.");
- const p=product(id),type=$("sType").value;
- const batchNo=$("sBatch").value.trim();
- if(type!=="DAMAGE"&&!batchNo)return toast("Batch number is required.");
- if(type==="DAMAGE"){
-  const candidates=availableBatches(id);
-  if(candidates.reduce((n,b)=>n+b.qty,0)<q)return toast("Insufficient saleable stock for this adjustment.");
-  let remaining=q;
-  for(const b of candidates){
-   const take=Math.min(remaining,b.qty);b.qty-=take;remaining-=take;if(!remaining)break;
-  }
-  db.movements.push({id:uid("MOV"),productId:id,type,qty:-q,batch:batchNo||"Multiple",date:today(),reference:$("sReference").value,notes:$("sNotes").value});
- }else{
-  let b=db.batches.find(x=>x.productId===id&&x.batch===batchNo);
-  if(b){b.qty+=q;if($("sExpiry").value)b.expiry=$("sExpiry").value;}
-  else db.batches.push({id:uid("BAT"),productId:id,batch:batchNo,expiry:$("sExpiry").value,qty:q,supplier:$("sSupplier").value,quarantined:false});
-  db.movements.push({id:uid("MOV"),productId:id,type,qty:q,batch:batchNo,date:today(),reference:$("sReference").value,notes:$("sNotes").value});
- }
- save();$("stockForm").reset();renderAll();toast("Stock movement recorded.");
-});
-function renderStock(){
- const total=db.products.reduce((n,p)=>n+totalStock(p.id),0);
- const expired=db.batches.filter(b=>b.expiry&&b.expiry<today()&&b.qty>0).length;
- $("stockMetrics").innerHTML=[
- ["TOTAL STOCK UNITS",total],["BATCH RECORDS",db.batches.length],
- ["LOW STOCK PRODUCTS",db.products.filter(p=>totalStock(p.id)<=p.minimum).length],
- ["EXPIRED BATCHES",expired]
- ].map(x=>'<div class="card metric"><small>'+x[0]+'</small><strong>'+x[1]+'</strong></div>').join("");
- $("batchTable").innerHTML=table(["Product","Batch","Expiry","Supplier","Quantity","Condition"],db.batches.map(b=>{
- const p=product(b.productId);const expired=b.expiry&&b.expiry<today();
- return [safe(p?.name||"Unknown"),safe(b.batch),safe(b.expiry||"Not recorded"),safe(b.supplier||"Not recorded"),b.qty,
- expired?'<span class="status bad">EXPIRED</span>':b.quarantined?'<span class="status low">QUARANTINE</span>':'<span class="status">RECORDED</span>'];
- }));
- $("movementTable").innerHTML=table(["Date","Product","Type","Batch","Quantity","Reference"],db.movements.slice().reverse().slice(0,100).map(m=>[
- m.date,safe(product(m.productId)?.name||"Unknown"),safe(m.type),safe(m.batch),m.qty,safe(m.reference||"-")
- ]));
-}
-
-$("customerForm").addEventListener("submit",e=>{
- e.preventDefault();
- const id=$("cId").value;
- const c={id:id||uid("CUS"),name:$("cName").value.trim(),type:$("cType").value,phone:$("cPhone").value.trim(),email:$("cEmail").value.trim(),country:$("cCountry").value,region:$("cRegion").value,district:$("cDistrict").value.trim(),ward:$("cWard").value.trim(),street:$("cStreet").value.trim(),account:$("cAccount").value.trim(),address:$("cAddress").value.trim(),updated:stamp()};
- if(id){const i=db.customers.findIndex(x=>x.id===id);if(i>=0)db.customers[i]=c;}
- else db.customers.push(c);
- save();customerFormReset();renderAll();toast("Customer record saved.");
-});
-function customerFormReset(){$("customerForm").reset();$("cId").value="";}
-function renderCustomers(){
- const q=($("customerSearch")?.value||"").toLowerCase();
- const rows=db.customers.filter(c=>[c.name,c.phone,c.region,c.district,c.ward,c.street].join(" ").toLowerCase().includes(q));
- $("customerTable").innerHTML=table(["Customer","Type","Phone","Region","District / City","Ward / Street","Action"],rows.map(c=>[
- safe(c.name),safe(c.type),safe(c.phone),safe(c.region),safe(c.district),safe([c.ward,c.street].filter(Boolean).join(" / ")),
- '<button class="btn small light" onclick="editCustomer(\''+c.id+'\')">EDIT</button>'
- ]));
-}
-function editCustomer(id){
- const c=customer(id);if(!c)return;
- $("cId").value=c.id;
- ["Name","Type","Phone","Email","Country","Region","District","Ward","Street","Account","Address"].forEach(k=>{
- const map={Name:"cName",Type:"cType",Phone:"cPhone",Email:"cEmail",Country:"cCountry",Region:"cRegion",District:"cDistrict",Ward:"cWard",Street:"cStreet",Account:"cAccount",Address:"cAddress"};
- $(map[k]).value=c[k.toLowerCase()]||"";
- });
- window.scrollTo(0,0);
-}
-
-function updateBatchSelect(){
- const id=$("saleProduct")?.value;
- const batches=id?availableBatches(id):[];
- fillSelect("saleBatch",batches.map(b=>({value:b.id,label:b.batch+" — "+b.qty+" available"})),"Automatic batch selection");
-}
-$("saleProduct").addEventListener("change",updateBatchSelect);
-$("saleScan").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();addSaleProduct();}});
-$("scanInput").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();lookupBarcode();}});
-function addSaleProduct(){
- const code=$("saleScan").value.trim();
- let p=code?db.products.find(x=>x.barcode===code||x.code===code):product($("saleProduct").value);
- if(!p)return toast("Product not found.");
- const qty=+$("saleQty").value||1;
- const batchId=$("saleBatch").value;
- let batch=batchId?db.batches.find(b=>b.id===batchId):availableBatches(p.id).filter(b=>!b.expiry||b.expiry>=today()).sort((a,b)=>(a.expiry||"9999").localeCompare(b.expiry||"9999"))[0];
- if(!batch)return toast("No available, non-quarantined batch for this product.");
- if(batch.qty<qty)return toast("Insufficient stock in selected batch.");
- const existing=cart.find(i=>i.productId===p.id&&i.batchId===batch.id);
- if(existing){if(existing.qty+qty>batch.qty)return toast("Requested quantity exceeds available batch stock.");existing.qty+=qty;}
- else cart.push({productId:p.id,batchId:batch.id,qty,price:p.price,name:p.name,code:p.code,batch:batch.batch,division:p.division,total:qty*p.price});
- $("saleScan").value="";$("saleQty").value=1;renderCart();toast("Product added to cart.");
-}
-function renderCart(){
- if(!$("cartTable"))return;
- $("cartTable").innerHTML=table(["Product","Batch","Quantity","Unit Price","Subtotal","Action"],cart.map((i,n)=>[
- safe(i.name),safe(i.batch),i.qty,fmt(i.price),fmt(i.qty*i.price),
- '<button class="btn red small" onclick="removeCart('+n+')">REMOVE</button>'
- ]));
- $("cartTotal").textContent=fmt(cart.reduce((n,i)=>n+i.qty*i.price,0));
-}
-function removeCart(i){cart.splice(i,1);renderCart();}
-function clearCart(){cart=[];renderCart();}
-function completeSale(){
- if(!cart.length)return toast("The cart is empty.");
- const total=cart.reduce((n,i)=>n+i.qty*i.price,0);
- const method=$("payMethod").value,amount=+$("payAmount").value||0;
- const status=$("payStatus").value,approval=$("creditApproval").value.trim();
- if(method==="Authorised Credit"&&!approval)return toast("Credit authorisation reference required.");
- if(method!=="Authorised Credit"&&amount>total)return toast("Amount received cannot exceed sale total.");
- if(method!=="Authorised Credit"&&status==="Confirmed"&&amount<total)return toast("Confirmed payment must cover the full total. Use pending verification or authorised credit where appropriate.");
- for(const i of cart){const b=db.batches.find(x=>x.id===i.batchId);if(!b||b.qty<i.qty)return toast("Stock changed. Review cart and batch availability.");}
- const saleId=uid("SALE");
- const saleStatus=method==="Authorised Credit"?"CREDIT OUTSTANDING":status==="Confirmed"?"PAID":"PAYMENT PENDING";
- const sale={id:saleId,date:today(),timestamp:stamp(),customerId:$("saleCustomer").value||"",items:cart.map(i=>({...i,total:i.qty*i.price})),total,method,amountPaid:method==="Authorised Credit"?0:amount,provider:$("payProvider").value,reference:$("payReference").value,approval,status:saleStatus};
- cart.forEach(i=>{const b=db.batches.find(x=>x.id===i.batchId);b.qty-=i.qty;});
- db.sales.push(sale);
- db.payments.push({id:uid("PAY"),saleId,date:today(),method,amount:method==="Authorised Credit"?0:amount,provider:sale.provider,reference:sale.reference,status,approval});
- save();
- $("receipt").innerHTML='<b>Sale '+safe(saleId)+'</b><br>Date: '+sale.date+'<br>Customer: '+safe(customer(sale.customerId)?.name||"Walk-in")+'<br>Total: '+fmt(total)+'<br>Paid: '+fmt(sale.amountPaid)+'<br>Balance: '+fmt(total-sale.amountPaid)+'<br>Status: '+safe(saleStatus)+'<br><button class="btn small no-print" onclick="printReceipt(\''+saleId+'\')">PRINT RECEIPT</button>';
- clearCart();$("payAmount").value="";$("payReference").value="";$("payProvider").value="";$("creditApproval").value="";
- renderAll();toast("Sale recorded: "+saleId);
-}
-function printReceipt(id){
- const s=db.sales.find(x=>x.id===id);if(!s)return;
- const w=window.open("","_blank");
- if(!w)return toast("Allow pop-ups to print receipt.");
- w.document.write("<html><head><title>NEOLIFE Receipt</title></head><body style='font-family:Arial;padding:25px'><h2>NEOLIFE</h2><p>Sale: "+safe(s.id)+"</p><p>Date: "+s.date+"</p><hr>"+s.items.map(i=>"<p>"+safe(i.name)+" — "+i.qty+" × "+fmt(i.price)+" = "+fmt(i.total)+"</p>").join("")+"<hr><h3>Total: "+fmt(s.total)+"</h3><p>Payment: "+safe(s.method)+"</p><p>Status: "+safe(s.status)+"</p></body></html>");
- w.document.close();w.print();
-}
-
-function renderReturns(){
- $("returnTable").innerHTML=table(["Reference","Original Sale","Date","Product","Quantity","Reason","Disposition","Refund"],db.returns.slice().reverse().map(r=>[
- safe(r.id),safe(r.saleId),r.date,safe(product(r.productId)?.name||"Unknown"),r.qty,safe(r.reason),safe(r.disposition),fmt(r.refund)
- ]));
-}
-$("returnForm").addEventListener("submit",e=>{
- e.preventDefault();
- const s=db.sales.find(x=>x.id===$("rSale").value.trim());
- if(!s)return toast("Original sale reference not found.");
- const pId=$("rProduct").value;
- const item=s.items.find(i=>i.productId===pId);
- if(!item)return toast("Product is not part of the original sale.");
- const already=db.returns.filter(r=>r.saleId===s.id&&r.productId===pId).reduce((n,r)=>n+r.qty,0);
- const qty=+$("rQty").value;
- if(qty<=0||already+qty>item.qty)return toast("Return quantity exceeds the remaining quantity sold.");
- const batch=$("rBatch").value.trim()||item.batch;
- const refund=qty*item.price;
- const disposition=$("rDisposition").value;
- if(disposition==="Return to Saleable Stock"){
-  const b=db.batches.find(x=>x.productId===pId&&x.batch===batch);
-  if(b)b.qty+=qty;else db.batches.push({id:uid("BAT"),productId:pId,batch,expiry:"",qty,supplier:"Customer return",quarantined:false});
- }else{
-  db.batches.push({id:uid("BAT"),productId:pId,batch,expiry:"",qty,supplier:"Customer return",quarantined:true});
- }
- const r={id:uid("RET"),saleId:s.id,productId:pId,date:today(),qty,reason:$("rReason").value,batch,disposition,method:$("rMethod").value,reference:$("rReference").value,refund};
- db.returns.push(r);
- db.movements.push({id:uid("MOV"),productId:pId,type:"CUSTOMER RETURN",qty,batch,date:today(),reference:r.id,notes:disposition});
- save();$("returnForm").reset();renderAll();toast("Return recorded. Refund must be processed and reconciled separately.");
-});
-
-function renderPayments(){
- const paid=db.payments.filter(p=>p.status==="Confirmed").reduce((n,p)=>n+p.amount,0);
- const pending=db.payments.filter(p=>p.status!=="Confirmed").reduce((n,p)=>n+p.amount,0);
- const credit=db.sales.filter(s=>s.status==="CREDIT OUTSTANDING").reduce((n,s)=>n+s.total,0);
- $("paymentMetrics").innerHTML=[["CONFIRMED PAYMENTS",fmt(paid)],["PENDING PAYMENTS",fmt(pending)],["CREDIT SALES",fmt(credit)],["PAYMENT RECORDS",db.payments.length]].map(x=>'<div class="card metric"><small>'+x[0]+'</small><strong>'+x[1]+'</strong></div>').join("");
- $("paymentTable").innerHTML=table(["Date","Payment Ref","Sale Ref","Method","Provider","Amount","Status"],db.payments.slice().reverse().map(p=>[
- p.date,safe(p.id),safe(p.saleId),safe(p.method),safe(p.provider||"-"),fmt(p.amount),safe(p.status)
- ]));
- $("creditTable").innerHTML=table(["Customer","Sale","Total","Paid","Outstanding"],db.sales.filter(s=>s.total>s.amountPaid).map(s=>[
- safe(customer(s.customerId)?.name||"Walk-in"),safe(s.id),fmt(s.total),fmt(s.amountPaid),fmt(s.total-s.amountPaid)
- ]));
-}
-
-function lookupBarcode(){
- const code=$("scanInput").value.trim();
- const p=db.products.find(x=>x.barcode===code||x.code===code);
- if(!p){$("scanResult").innerHTML='<span class="status bad">PRODUCT NOT FOUND</span>';return;}
- $("scanResult").innerHTML='<h3>'+safe(p.name)+'</h3><p>Code: '+safe(p.code)+' | Division: '+safe(divisionName(p.division))+'</p><p>Price: '+fmt(p.price)+' | Stock: '+totalStock(p.id)+' '+safe(p.unit)+'</p>';
-}
-function renderBarcode(){
- $("barcodeTable").innerHTML=table(["Product","Product Code","Barcode","Division","Available Stock"],db.products.map(p=>[
- safe(p.name),safe(p.code),'<span class="barcode-text">'+safe(p.barcode)+'</span>',safe(divisionName(p.division)),totalStock(p.id)
- ]));
-}
-async function startCamera(){
- if(!("BarcodeDetector" in window)){ $("cameraStatus").textContent="This browser does not support native BarcodeDetector. Use a USB/Bluetooth scanner or a compatible scanning browser.";return;}
- try{
-  const detector=new BarcodeDetector({formats:["ean_13","ean_8","upc_a","upc_e","code_128","code_39","qr_code"]});
-  cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});
-  const video=$("cameraVideo");video.srcObject=cameraStream;video.classList.remove("hidden");await video.play();
-  $("cameraStatus").textContent="Camera active. Point it at a product barcode.";
-  const scan=async()=>{
-   if(!cameraStream)return;
-   try{
-    const codes=await detector.detect(video);
-    if(codes.length){
-     $("scanInput").value=codes[0].rawValue;lookupBarcode();
-     stopCamera();return;
-    }
-   }catch(e){}
-   if(cameraStream)requestAnimationFrame(scan);
-  };
-  scan();
- }catch(e){$("cameraStatus").textContent="Camera could not start. Check HTTPS permissions and device access.";}
-}
-function stopCamera(){
- if(cameraStream)cameraStream.getTracks().forEach(t=>t.stop());
- cameraStream=null;$("cameraVideo").srcObject=null;$("cameraVideo").classList.add("hidden");
- $("cameraStatus").textContent="Camera stopped.";
-}
-
-function dateFilter(rows){
- const start=$("reportStart").value,end=$("reportEnd").value,div=$("reportDivision").value;
- return rows.filter(x=>(!start||x.date>=start)&&(!end||x.date<=end)).filter(x=>!div||x.items?.some(i=>i.division===div)||x.productId&&product(x.productId)?.division===div);
-}
-function generateReport(){
- const type=$("reportType").value;
- let rows=[],summary=[];
- if(type==="sales"){
-  rows=dateFilter(db.sales);
-  summary=[["Transactions",rows.length],["Sales Value",fmt(rows.reduce((n,s)=>n+s.total,0))],["Recorded Payments",fmt(rows.reduce((n,s)=>n+s.amountPaid,0))]];
-  $("reportTable").innerHTML=table(["Sale","Date","Customer","Method","Total","Paid","Status"],rows.map(s=>[safe(s.id),s.date,safe(customer(s.customerId)?.name||"Walk-in"),safe(s.method),fmt(s.total),fmt(s.amountPaid),safe(s.status)]));
- }else if(type==="payments"){
-  rows=db.payments.filter(p=>(!$("reportStart").value||p.date>=$("reportStart").value)&&(!$("reportEnd").value||p.date<=$("reportEnd").value));
-  summary=[["Payment Records",rows.length],["Payment Amount",fmt(rows.reduce((n,p)=>n+p.amount,0))]];
-  $("reportTable").innerHTML=table(["Payment","Sale","Date","Method","Amount","Status"],rows.map(p=>[safe(p.id),safe(p.saleId),p.date,safe(p.method),fmt(p.amount),safe(p.status)]));
- }else if(type==="inventory"){
-  rows=db.batches.filter(b=>!$("reportDivision").value||product(b.productId)?.division===$("reportDivision").value);
-  summary=[["Batch Records",rows.length],["Stock Units",rows.reduce((n,b)=>n+b.qty,0)]];
-  $("reportTable").innerHTML=table(["Product","Division","Batch","Expiry","Quantity","Supplier"],rows.map(b=>[safe(product(b.productId)?.name||"Unknown"),safe(divisionName(product(b.productId)?.division)),safe(b.batch),safe(b.expiry||"-"),b.qty,safe(b.supplier||"-")]));
- }else{
-  rows=db.returns.filter(r=>(!$("reportStart").value||r.date>=$("reportStart").value)&&(!$("reportEnd").value||r.date<=$("reportEnd").value)&&(!$("reportDivision").value||product(r.productId)?.division===$("reportDivision").value));
-  summary=[["Returns",rows.length],["Refund Value",fmt(rows.reduce((n,r)=>n+r.refund,0))]];
-  $("reportTable").innerHTML=table(["Return","Sale","Date","Product","Quantity","Reason","Refund"],rows.map(r=>[safe(r.id),safe(r.saleId),r.date,safe(product(r.productId)?.name||"Unknown"),r.qty,safe(r.reason),fmt(r.refund)]));
- }
- reportRows=rows;
- $("reportSummary").innerHTML=summary.map(x=>'<div class="card metric"><small>'+x[0]+'</small><strong>'+x[1]+'</strong></div>').join("");
-}
-function dailyReport(){$("reportStart").value=today();$("reportEnd").value=today();generateReport();}
-function monthlyReport(){const d=new Date();$("reportStart").value=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-01";$("reportEnd").value=today();generateReport();}
-function exportReport(){
- const rows=reportRows;if(!rows.length)return toast("Generate a report with records first.");
- const csv=Object.keys(rows[0]).filter(k=>typeof rows[0][k]!=="object").join(",")+"\n"+
- rows.map(r=>Object.keys(rows[0]).filter(k=>typeof r[k]!=="object").map(k=>'"'+String(r[k]??"").replace(/"/g,'""')+'"').join(",")).join("\n");
- downloadFile(csv,"NEOLIFE_Report.csv","text/csv");
-}
-function downloadFile(content,name,type){
- const a=document.createElement("a"),url=URL.createObjectURL(new Blob([content],{type}));
- a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);
-}
-function exportBackup(){
- downloadFile(JSON.stringify(db,null,2),"NEOLIFE_Data_Backup_"+today()+".json","application/json");
-}
-function restoreBackup(input){
- const f=input.files[0];if(!f)return;
- const reader=new FileReader();
- reader.onload=()=>{
-  try{
-   const d=JSON.parse(reader.result);
-   for(const k of Object.keys(freshData()))if(!Array.isArray(d[k]))throw Error("Invalid backup structure");
-   if(!confirm("Replace current NEOLIFE browser records with this backup?"))return;
-   db={...freshData(),...d};save();renderAll();toast("Backup restored.");
-  }catch(e){toast("Backup file is invalid.");}
- };
- reader.readAsText(f);input.value="";
-}
-
+function filterDivision(id){$("productFilter").value=id;$("pDivision").value=id;updateProductCategories();showPage("products")}
+function productFormReset(){$("productForm").reset();$("pId").value="";$("pMinimum").value=5;$("productFormTitle").textContent="Product Registration";updateProductCategories()}
+$("productForm").addEventListener("submit",e=>{e.preventDefault();const id=$("pId").value,code=$("pCode").value.trim();if(db.products.some(p=>p.code.toLowerCase()===code.toLowerCase()&&p.id!==id))return toast("Product code already exists.");const p={id:id||uid("PRD"),division:$("pDivision").value,category:$("pCategory").value.trim(),name:$("pName").value.trim(),code,barcode:$("pBarcode").value.trim()||code,unit:$("pUnit").value,cost:+$("pCost").value||0,price:+$("pPrice").value,minimum:+$("pMinimum").value||0,supplier:$("pSupplier").value.trim(),status:$("pStatus").value,compliance:$("pCompliance").value.trim(),updated:stamp()};if(id){const i=db.products.findIndex(x=>x.id===id);if(i>=0)db.products[i]=p}else db.products.push(p);save();log("PRODUCT_SAVED",p.code+" — "+p.name);productFormReset();renderAll();toast("Product saved.")});
+function editProduct(id){const p=product(id);if(!p)return;$("pId").value=p.id;$("pDivision").value=p.division;updateProductCategories(p.category);const map={Name:"pName",Code:"pCode",Barcode:"pBarcode",Unit:"pUnit",Cost:"pCost",Price:"pPrice",Minimum:"pMinimum",Supplier:"pSupplier",Status:"pStatus",Compliance:"pCompliance"};Object.entries(map).forEach(([k,v])=>$(v).value=p[k.toLowerCase()]??"");$("productFormTitle").textContent="Edit Product";window.scrollTo(0,0)}
+function renderProducts(){if(!$("productTable"))return;const q=($("productSearch")?.value||"").toLowerCase(),f=$("productFilter")?.value||"";const rows=db.products.filter(p=>(!f||p.division===f)&&[p.name,p.code,p.barcode,p.category].join(" ").toLowerCase().includes(q));$("productTable").innerHTML=table(["Product","Division","Code / Barcode","Price","Stock","Status","Action"],rows.map(p=>['<b>'+safe(p.name)+'</b><br><span class="muted">'+safe(p.category)+'</span>',safe(divisionName(p.division)),safe(p.code)+'<br><span class="barcode-text">'+safe(p.barcode)+'</span>',fmt(p.price),totalStock(p.id),'<span class="status">'+safe(p.status)+'</span>','<button class="btn small light" onclick="editProduct(\''+p.id+'\')">EDIT</button>']))}
+$("stockForm").addEventListener("submit",e=>{e.preventDefault();const id=$("sProduct").value,q=+$("sQty").value,type=$("sType").value,batchNo=$("sBatch").value.trim();if(!id||q<=0)return toast("Select a product and valid quantity.");if(!batchNo)return toast("Batch / lot number is required.");if(type==="DAMAGE"||type==="ISSUE"){const c=availableBatches(id);if(c.reduce((n,b)=>n+b.qty,0)<q)return toast("Insufficient available stock.");let rem=q;for(const b of c){const take=Math.min(rem,b.qty);b.qty-=take;rem-=take;if(!rem)break}}else{let b=db.batches.find(x=>x.productId===id&&x.batch===batchNo);if(b){b.qty+=q;if($("sExpiry").value)b.expiry=$("sExpiry").value}else db.batches.push({id:uid("BAT"),productId:id,batch:batchNo,expiry:$("sExpiry").value,qty:q,supplier:$("sSupplier").value,quarantined:false})}db.movements.push({id:uid("MOV"),productId:id,type,qty:(type==="DAMAGE"||type==="ISSUE")?-q:q,batch:batchNo,date:today(),reference:$("sReference").value,notes:$("sNotes").value});save();log("STOCK_MOVEMENT",type+" "+q+" units for "+product(id)?.code);$("stockForm").reset();renderAll();toast("Stock movement recorded.")});
+function renderStock(){const total=db.products.reduce((n,p)=>n+totalStock(p.id),0),expired=db.batches.filter(b=>b.expiry&&b.expiry<today()&&b.qty>0).length;$("stockMetrics").innerHTML=[["TOTAL STOCK UNITS",total],["BATCH RECORDS",db.batches.length],["LOW STOCK PRODUCTS",db.products.filter(p=>totalStock(p.id)<=p.minimum).length],["EXPIRED BATCHES",expired]].map(x=>'<div class="card metric"><small>'+x[0]+'</small><strong>'+x[1]+'</strong></div>').join("");$("batchTable").innerHTML=table(["Product","Batch","Expiry","Supplier","Quantity","Condition"],db.batches.map(b=>{const p=product(b.productId),ex=b.expiry&&b.expiry<today();return [safe(p?.name||"Unknown"),safe(b.batch),safe(b.expiry||"Not recorded"),safe(b.supplier||"Not recorded"),b.qty,ex?'<span class="status bad">EXPIRED</span>':b.quarantined?'<span class="status low">QUARANTINE</span>':'<span class="status">RECORDED</span>']}));$("movementTable").innerHTML=table(["Date","Product","Type","Batch","Quantity","Reference"],db.movements.slice().reverse().slice(0,100).map(m=>[safe(m.date),safe(product(m.productId)?.name||"Unknown"),safe(m.type),safe(m.batch),m.qty,safe(m.reference||"-")]))}
+$("customerForm").addEventListener("submit",e=>{e.preventDefault();const id=$("cId").value,c={id:id||uid("CUS"),name:$("cName").value.trim(),type:$("cType").value,phone:$("cPhone").value.trim(),email:$("cEmail").value.trim(),country:$("cCountry").value,region:$("cRegion").value,district:$("cDistrict").value.trim(),ward:$("cWard").value.trim(),street:$("cStreet").value.trim(),account:$("cAccount").value.trim(),address:$("cAddress").value.trim(),updated:stamp()};if(id){const i=db.customers.findIndex(x=>x.id===id);if(i>=0)db.customers[i]=c}else db.customers.push(c);save();log("CUSTOMER_SAVED",c.name);customerFormReset();renderAll();toast("Customer record saved.")});
+function customerFormReset(){$("customerForm").reset();$("cId").value=""}
+function renderCustomers(){const q=($("customerSearch")?.value||"").toLowerCase(),rows=db.customers.filter(c=>[c.name,c.phone,c.region,c.district,c.ward,c.street].join(" ").toLowerCase().includes(q));$("customerTable").innerHTML=table(["Customer","Type","Phone","Region","District / City","Ward / Street","Action"],rows.map(c=>[safe(c.name),safe(c.type),safe(c.phone),safe(c.region),safe(c.district),safe([c.ward,c.street].filter(Boolean).join(" / ")),'<button class="btn small light" onclick="editCustomer(\''+c.id+'\')">EDIT</button>']))}
+function editCustomer(id){const c=customer(id);if(!c)return;$("cId").value=c.id;const map={name:"cName",type:"cType",phone:"cPhone",email:"cEmail",country:"cCountry",region:"cRegion",district:"cDistrict",ward:"cWard",street:"cStreet",account:"cAccount",address:"cAddress"};Object.entries(map).forEach(([k,v])=>$(v).value=c[k]||"");window.scrollTo(0,0)}
+function updateBatchSelect(){const id=$("saleProduct")?.value,b=id?availableBatches(id):[];fillSelect("saleBatch",b.map(x=>({value:x.id,label:x.batch+" — "+x.qty+" available"})),"Automatic batch selection")}
+$("saleProduct").addEventListener("change",updateBatchSelect);$("saleScan").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();addSaleProduct()}});$("scanInput").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();lookupBarcode()}});
+function addSaleProduct(){const code=$("saleScan").value.trim(),p=code?db.products.find(x=>x.barcode===code||x.code===code):product($("saleProduct").value);if(!p)return toast("Product not found.");const qty=+$("saleQty").value||1,bid=$("saleBatch").value;const b=bid?db.batches.find(x=>x.id===bid):availableBatches(p.id).sort((a,c)=>(a.expiry||"9999").localeCompare(c.expiry||"9999"))[0];if(!b)return toast("No available, non-quarantined batch.");if(b.qty<qty)return toast("Insufficient stock.");const ex=cart.find(i=>i.productId===p.id&&i.batchId===b.id);if(ex){if(ex.qty+qty>b.qty)return toast("Requested quantity exceeds batch stock.");ex.qty+=qty}else cart.push({productId:p.id,batchId:b.id,qty,price:p.price,name:p.name,code:p.code,batch:b.batch,division:p.division,total:qty*p.price});$("saleScan").value="";$("saleQty").value=1;renderCart();toast("Product added to cart.")}
+function renderCart(){if(!$("cartTable"))return;$("cartTable").innerHTML=table(["Product","Batch","Quantity","Unit Price","Subtotal","Action"],cart.map((i,n)=>[safe(i.name),safe(i.batch),i.qty,fmt(i.price),fmt(i.qty*i.price),'<button class="btn red small" onclick="removeCart('+n+')">REMOVE</button>']));$("cartTotal").textContent=fmt(cart.reduce((n,i)=>n+i.qty*i.price,0))}
+function removeCart(i){cart.splice(i,1);renderCart()}function clearCart(){cart=[];renderCart()}
+function completeSale(){if(!cart.length)return toast("The cart is empty.");const total=cart.reduce((n,i)=>n+i.qty*i.price,0),method=$("payMethod").value,amount=+$("payAmount").value||0,status=$("payStatus").value,approval=$("creditApproval").value.trim();if(method==="Authorised Credit"&&!approval)return toast("Credit authorisation reference required.");if(method!=="Authorised Credit"&&amount>total)return toast("Amount received cannot exceed sale total.");if(method!=="Authorised Credit"&&status==="Confirmed"&&amount<total)return toast("Confirmed payment must cover the full total.");for(const i of cart){const b=db.batches.find(x=>x.id===i.batchId);if(!b||b.qty<i.qty)return toast("Stock changed. Review cart.")}const saleId=uid("SALE"),saleStatus=method==="Authorised Credit"?"CREDIT OUTSTANDING":status==="Confirmed"?"PAID":"PAYMENT PENDING";const sale={id:saleId,date:today(),timestamp:stamp(),customerId:$("saleCustomer").value||"",items:cart.map(i=>({...i,total:i.qty*i.price})),total,method,amountPaid:method==="Authorised Credit"?0:amount,provider:$("payProvider").value,reference:$("payReference").value,approval,status:saleStatus};cart.forEach(i=>db.batches.find(x=>x.id===i.batchId).qty-=i.qty);db.sales.push(sale);db.payments.push({id:uid("PAY"),saleId,date:today(),method,amount:method==="Authorised Credit"?0:amount,provider:sale.provider,reference:sale.reference,status,approval});save();log("SALE_COMPLETED",saleId+" · "+fmt(total));$("receipt").innerHTML='<b>Sale '+safe(saleId)+'</b><br>Date: '+sale.date+'<br>Customer: '+safe(customer(sale.customerId)?.name||"Walk-in")+'<br>Total: '+fmt(total)+'<br>Paid: '+fmt(sale.amountPaid)+'<br>Balance: '+fmt(total-sale.amountPaid)+'<br>Status: '+safe(saleStatus)+'<br><button class="btn small no-print" onclick="printReceipt(\''+saleId+'\')">PRINT RECEIPT</button>';clearCart();["payAmount","payReference","payProvider","creditApproval"].forEach(id=>$(id).value="");renderAll();toast("Sale recorded: "+saleId)}
+function printReceipt(id){const s=db.sales.find(x=>x.id===id);if(!s)return;const w=window.open("","_blank");if(!w)return toast("Allow pop-ups to print receipt.");w.document.write("<html><head><title>NEOLIFE Receipt</title></head><body style='font-family:Arial;padding:25px'><h2>NEOLIFE</h2><p>Sale: "+safe(s.id)+"</p><p>Date: "+s.date+"</p><hr>"+s.items.map(i=>"<p>"+safe(i.name)+" — "+i.qty+" × "+fmt(i.price)+" = "+fmt(i.total)+"</p>").join("")+"<hr><h3>Total: "+fmt(s.total)+"</h3><p>Payment: "+safe(s.method)+"</p><p>Status: "+safe(s.status)+"</p></body></html>");w.document.close();w.print()}
+function renderReturns(){$("returnTable").innerHTML=table(["Reference","Original Sale","Date","Product","Quantity","Reason","Disposition","Refund"],db.returns.slice().reverse().map(r=>[safe(r.id),safe(r.saleId),safe(r.date),safe(product(r.productId)?.name||"Unknown"),r.qty,safe(r.reason),safe(r.disposition),fmt(r.refund)]))}
+$("returnForm").addEventListener("submit",e=>{e.preventDefault();const s=db.sales.find(x=>x.id===$("rSale").value.trim());if(!s)return toast("Original sale reference not found.");const pid=$("rProduct").value,item=s.items.find(i=>i.productId===pid);if(!item)return toast("Product is not part of original sale.");const already=db.returns.filter(r=>r.saleId===s.id&&r.productId===pid).reduce((n,r)=>n+r.qty,0),qty=+$("rQty").value;if(qty<=0||already+qty>item.qty)return toast("Return quantity exceeds remaining quantity sold.");const batch=$("rBatch").value.trim()||item.batch,refund=qty*item.price,disp=$("rDisposition").value;if(disp==="Return to Saleable Stock"){const b=db.batches.find(x=>x.productId===pid&&x.batch===batch);if(b)b.qty+=qty;else db.batches.push({id:uid("BAT"),productId:pid,batch,expiry:"",qty,supplier:"Customer return",quarantined:false})}else db.batches.push({id:uid("BAT"),productId:pid,batch,expiry:"",qty,supplier:"Customer return",quarantined:true});const r={id:uid("RET"),saleId:s.id,productId:pid,date:today(),qty,reason:$("rReason").value,batch,disposition:disp,method:$("rMethod").value,reference:$("rReference").value,refund};db.returns.push(r);db.movements.push({id:uid("MOV"),productId:pid,type:"CUSTOMER RETURN",qty,batch,date:today(),reference:r.id,notes:disp});save();log("RETURN_RECORDED",r.id);$("returnForm").reset();renderAll();toast("Return recorded. Refund reconciliation remains a separate financial action.")});
+function renderPayments(){const paid=db.payments.filter(p=>p.status==="Confirmed").reduce((n,p)=>n+p.amount,0),pending=db.payments.filter(p=>p.status!=="Confirmed").reduce((n,p)=>n+p.amount,0),credit=db.sales.filter(s=>s.status==="CREDIT OUTSTANDING").reduce((n,s)=>n+s.total,0);$("paymentMetrics").innerHTML=[["CONFIRMED PAYMENTS",fmt(paid)],["PENDING PAYMENTS",fmt(pending)],["CREDIT SALES",fmt(credit)],["PAYMENT RECORDS",db.payments.length]].map(x=>'<div class="card metric"><small>'+x[0]+'</small><strong>'+x[1]+'</strong></div>').join("");$("paymentTable").innerHTML=table(["Date","Payment Ref","Sale Ref","Method","Provider","Amount","Status"],db.payments.slice().reverse().map(p=>[safe(p.date),safe(p.id),safe(p.saleId),safe(p.method),safe(p.provider||"-"),fmt(p.amount),safe(p.status)]));$("creditTable").innerHTML=table(["Customer","Sale","Total","Paid","Outstanding"],db.sales.filter(s=>s.total>s.amountPaid).map(s=>[safe(customer(s.customerId)?.name||"Walk-in"),safe(s.id),fmt(s.total),fmt(s.amountPaid),fmt(s.total-s.amountPaid)]))}
+function lookupBarcode(){const code=$("scanInput").value.trim(),p=db.products.find(x=>x.barcode===code||x.code===code);if(!p){$("scanResult").innerHTML='<span class="status bad">PRODUCT NOT FOUND</span>';return}$("scanResult").innerHTML='<h3>'+safe(p.name)+'</h3><p>Code: '+safe(p.code)+' | Division: '+safe(divisionName(p.division))+'</p><p>Price: '+fmt(p.price)+' | Stock: '+totalStock(p.id)+' '+safe(p.unit)+'</p>'}
+function renderBarcode(){$("barcodeTable").innerHTML=table(["Product","Product Code","Barcode","Division","Available Stock"],db.products.map(p=>[safe(p.name),safe(p.code),'<span class="barcode-text">'+safe(p.barcode)+'</span>',safe(divisionName(p.division)),totalStock(p.id)]))}
+async function startCamera(){if(!("BarcodeDetector"in window)){$("cameraStatus").textContent="BarcodeDetector is not supported. Use a USB/Bluetooth scanner or manual input.";return}try{const detector=new BarcodeDetector({formats:["ean_13","ean_8","upc_a","upc_e","code_128","code_39","qr_code"]});cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});const v=$("cameraVideo");v.srcObject=cameraStream;v.classList.remove("hidden");await v.play();$("cameraStatus").textContent="Camera active. Point it at a product barcode.";const scan=async()=>{if(!cameraStream)return;try{const codes=await detector.detect(v);if(codes.length){$("scanInput").value=codes[0].rawValue;lookupBarcode();stopCamera();return}}catch(e){}if(cameraStream)requestAnimationFrame(scan)};scan()}catch(e){$("cameraStatus").textContent="Camera could not start. Check HTTPS permissions and device access."}}
+function stopCamera(){if(cameraStream)cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null;$("cameraVideo").srcObject=null;$("cameraVideo").classList.add("hidden");$("cameraStatus").textContent="Camera stopped."}
+$("supplierForm").addEventListener("submit",e=>{e.preventDefault();const s={id:uid("SUP"),name:$("spName").value.trim(),type:$("spType").value,contact:$("spContact").value,phone:$("spPhone").value,email:$("spEmail").value,location:$("spLocation").value,ref:$("spRef").value,status:$("spStatus").value,date:today()};db.suppliers.push(s);save();log("SUPPLIER_REGISTERED",s.name);$("supplierForm").reset();renderAll();toast("Supplier saved.")});
+function renderSuppliers(){$("supplierTable").innerHTML=table(["Supplier","Type","Contact","Phone","Location","Reference","Status"],db.suppliers.map(s=>[safe(s.name),safe(s.type),safe(s.contact),safe(s.phone),safe(s.location),safe(s.ref),safe(s.status)]))}
+$("purchaseForm").addEventListener("submit",e=>{e.preventDefault();const p={id:uid("PO"),supplierId:$("poSupplier").value,productId:$("poProduct").value,qty:+$("poQty").value,cost:+$("poCost").value,date:$("poDate").value||today(),ref:$("poRef").value,status:$("poStatus").value,batch:$("poBatch").value};db.purchases.push(p);save();log("PROCUREMENT_RECORDED",p.id);$("purchaseForm").reset();renderAll();toast("Procurement record saved. Record received stock separately in Inventory.")});
+function renderPurchases(){$("purchaseTable").innerHTML=table(["PO Reference","Supplier","Product","Quantity","Unit Cost","Date","Status","Batch"],db.purchases.map(p=>[safe(p.id),safe(db.suppliers.find(s=>s.id===p.supplierId)?.name||"Unknown"),safe(product(p.productId)?.name||"Unknown"),p.qty,fmt(p.cost),safe(p.date),safe(p.status),safe(p.batch)]))}
+$("patientForm").addEventListener("submit",e=>{e.preventDefault();if(db.patients.some(p=>p.ref===$("ptRef").value.trim()))return toast("Patient reference already exists.");const p={id:uid("PAT"),ref:$("ptRef").value.trim(),name:$("ptName").value.trim(),age:$("ptAge").value,sex:$("ptSex").value,contact:$("ptContact").value,consent:$("ptConsent").value,date:today()};db.patients.push(p);save();log("PATIENT_REGISTERED",p.ref);$("patientForm").reset();renderAll();toast("Patient record created. Protect access to this browser.")});
+$("consultForm").addEventListener("submit",e=>{e.preventDefault();const c={id:uid("CON"),patientId:$("coPatient").value,date:$("coDate").value||today(),concern:$("coConcern").value,assessment:$("coAssessment").value,plan:$("coPlan").value,follow:$("coFollow").value};db.consultations.push(c);save();log("CONSULTATION_RECORDED",c.id);$("consultForm").reset();$("coDate").value=today();renderAll();toast("Consultation saved.")});
+function renderClinic(){$("patientTable").innerHTML=table(["Patient Ref","Name / Identifier","Age","Contact","Consent","Registered"],db.patients.map(p=>[safe(p.ref),safe(p.name),safe(p.age),safe(p.contact),safe(p.consent),safe(p.date)]));$("consultTable").innerHTML=table(["Date","Patient","Concern","Care Plan","Follow-up"],db.consultations.slice().reverse().map(c=>[safe(c.date),safe(db.patients.find(p=>p.id===c.patientId)?.ref||"Unknown"),safe(c.concern),safe(c.plan),safe(c.follow||"-")]))}
+$("botanicalForm").addEventListener("submit",e=>{e.preventDefault();const b={id:uid("BOT"),name:$("bName").value,scientific:$("bScientific").value,part:$("bPart").value,origin:$("bOrigin").value,use:$("bUse").value,evidence:$("bEvidence").value,safety:$("bSafety").value,quality:$("bQuality").value,date:today()};db.botanicals.push(b);save();log("BOTANICAL_ADDED",b.name);$("botanicalForm").reset();renderAll();toast("Botanical reference saved.")});
+function renderBotanicals(){$("botanicalTable").innerHTML=table(["Botanical","Scientific Name","Plant Part","Origin","Traditional Use","Evidence","Safety Notes"],db.botanicals.map(b=>[safe(b.name),safe(b.scientific),safe(b.part),safe(b.origin),safe(b.use),safe(b.evidence),safe(b.safety)]))}
+function renderAgriculture(){$("agriCategories").innerHTML=divisions.find(d=>d.id==="agriculture").categories.slice(0,18).map(c=>'<div class="card smalltext">'+safe(c)+'</div>').join("");$("agriProducts").innerHTML=table(["Product","Code","Category","Price","Stock","Status"],db.products.filter(p=>p.division==="agriculture").map(p=>[safe(p.name),safe(p.code),safe(p.category),fmt(p.price),totalStock(p.id),safe(p.status)]))}
+$("complianceForm").addEventListener("submit",e=>{e.preventDefault();const q={id:uid("CMP"),subject:$("qSubject").value,division:$("qDivision").value,type:$("qType").value,ref:$("qRef").value,authority:$("qAuthority").value,date:$("qDate").value,status:$("qStatus").value,notes:$("qNotes").value};db.compliance.push(q);save();log("COMPLIANCE_RECORD_ADDED",q.subject);$("complianceForm").reset();renderAll();toast("Compliance record saved.")});
+function renderCompliance(){$("complianceTable").innerHTML=table(["Subject","Division","Record Type","Reference","Authority","Review Date","Status","Notes"],db.compliance.map(q=>[safe(q.subject),safe(divisionName(q.division)),safe(q.type),safe(q.ref),safe(q.authority),safe(q.date),safe(q.status),safe(q.notes)]))}
+$("expenseForm").addEventListener("submit",e=>{e.preventDefault();const x={id:uid("EXP"),category:$("eCategory").value,amount:+$("eAmount").value,date:$("eDate").value||today(),method:$("eMethod").value,ref:$("eRef").value,payee:$("ePayee").value,description:$("eDescription").value};db.expenses.push(x);save();log("EXPENSE_RECORDED",x.id+" "+fmt(x.amount));$("expenseForm").reset();$("eDate").value=today();renderAll();toast("Expense saved.")});
+function renderFinance(){const total=db.expenses.reduce((n,x)=>n+x.amount,0),sales=db.sales.reduce((n,x)=>n+x.total,0),payments=db.payments.filter(x=>x.status==="Confirmed").reduce((n,x)=>n+x.amount,0);$("financeMetrics").innerHTML=[["RECORDED SALES",fmt(sales)],["CONFIRMED RECEIPTS",fmt(payments)],["RECORDED EXPENSES",fmt(total)],["NET CASH INDICATOR",fmt(payments-total)]].map(x=>'<div class="card metric"><small>'+x[0]+'</small><strong>'+x[1]+'</strong></div>').join("");$("expenseTable").innerHTML=table(["Date","Expense Ref","Category","Payee","Method","Amount","Description"],db.expenses.slice().reverse().map(x=>[safe(x.date),safe(x.id),safe(x.category),safe(x.payee),safe(x.method),fmt(x.amount),safe(x.description)]))}
+$("staffForm").addEventListener("submit",e=>{e.preventDefault();const h={id:uid("HR"),staffId:$("hId").value,name:$("hName").value,role:$("hRole").value,division:$("hDivision").value,contact:$("hContact").value,status:$("hStatus").value};db.staff.push(h);save();log("STAFF_REGISTERED",h.name+" — "+h.role);$("staffForm").reset();renderAll();toast("Staff record saved.")});
+function renderPeople(){$("staffTable").innerHTML=table(["Staff ID","Name","Role","Assigned Division","Contact","Status"],db.staff.map(h=>[safe(h.staffId||h.id),safe(h.name),safe(h.role),safe(divisionName(h.division)),safe(h.contact),safe(h.status)]))}
+function renderAudit(){$("auditTable").innerHTML=table(["Timestamp","Event","Details"],db.audit.slice().reverse().slice(0,250).map(x=>[safe(x.date),safe(x.action),safe(x.detail)]))}
+function dateFilter(rows){const s=$("reportStart").value,e=$("reportEnd").value,d=$("reportDivision").value;return rows.filter(x=>(!s||x.date>=s)&&(!e||x.date<=e)).filter(x=>!d||x.items?.some(i=>i.division===d)||x.productId&&product(x.productId)?.division===d)}
+function generateReport(){const type=$("reportType").value;let rows=[],summary=[];if(type==="sales"){rows=dateFilter(db.sales);summary=[["Transactions",rows.length],["Sales Value",fmt(rows.reduce((n,s)=>n+s.total,0))],["Recorded Payments",fmt(rows.reduce((n,s)=>n+s.amountPaid,0))]];$("reportTable").innerHTML=table(["Sale","Date","Customer","Method","Total","Paid","Status"],rows.map(s=>[safe(s.id),safe(s.date),safe(customer(s.customerId)?.name||"Walk-in"),safe(s.method),fmt(s.total),fmt(s.amountPaid),safe(s.status)]))}else if(type==="payments"){rows=db.payments.filter(p=>(!$("reportStart").value||p.date>=$("reportStart").value)&&(!$("reportEnd").value||p.date<=$("reportEnd").value));summary=[["Payment Records",rows.length],["Payment Amount",fmt(rows.reduce((n,p)=>n+p.amount,0))]];$("reportTable").innerHTML=table(["Payment","Sale","Date","Method","Amount","Status"],rows.map(p=>[safe(p.id),safe(p.saleId),safe(p.date),safe(p.method),fmt(p.amount),safe(p.status)]))}else if(type==="inventory"){rows=db.batches.filter(b=>!$("reportDivision").value||product(b.productId)?.division===$("reportDivision").value);summary=[["Batch Records",rows.length],["Stock Units",rows.reduce((n,b)=>n+b.qty,0)]];$("reportTable").innerHTML=table(["Product","Division","Batch","Expiry","Quantity","Supplier"],rows.map(b=>[safe(product(b.productId)?.name||"Unknown"),safe(divisionName(product(b.productId)?.division)),safe(b.batch),safe(b.expiry),b.qty,safe(b.supplier)]))}else if(type==="returns"){rows=db.returns.filter(r=>(!$("reportStart").value||r.date>=$("reportStart").value)&&(!$("reportEnd").value||r.date<=$("reportEnd").value)&&(!$("reportDivision").value||product(r.productId)?.division===$("reportDivision").value));summary=[["Returns",rows.length],["Refund Value",fmt(rows.reduce((n,r)=>n+r.refund,0))]];$("reportTable").innerHTML=table(["Return","Sale","Date","Product","Quantity","Reason","Refund"],rows.map(r=>[safe(r.id),safe(r.saleId),safe(r.date),safe(product(r.productId)?.name||"Unknown"),r.qty,safe(r.reason),fmt(r.refund)]))}else{rows=db.expenses.filter(x=>(!$("reportStart").value||x.date>=$("reportStart").value)&&(!$("reportEnd").value||x.date<=$("reportEnd").value));summary=[["Expenses",rows.length],["Expense Value",fmt(rows.reduce((n,x)=>n+x.amount,0))]];$("reportTable").innerHTML=table(["Expense","Date","Category","Payee","Amount","Reference"],rows.map(x=>[safe(x.id),safe(x.date),safe(x.category),safe(x.payee),fmt(x.amount),safe(x.ref)]))}reportRows=rows;$("reportSummary").innerHTML=summary.map(x=>'<div class="card metric"><small>'+x[0]+'</small><strong>'+x[1]+'</strong></div>').join("")}
+function dailyReport(){$("reportStart").value=today();$("reportEnd").value=today();generateReport()}function monthlyReport(){const d=new Date();$("reportStart").value=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-01";$("reportEnd").value=today();generateReport()}
+function exportReport(){if(!reportRows.length)return toast("Generate a report with records first.");const keys=Object.keys(reportRows[0]).filter(k=>typeof reportRows[0][k]!=="object"),csv=keys.join(",")+"\n"+reportRows.map(r=>keys.map(k=>'"'+String(r[k]??"").replace(/"/g,'""')+'"').join(",")).join("\n");downloadFile(csv,"NEOLIFE_Report.csv","text/csv")}
+function downloadFile(content,name,type){const a=document.createElement("a"),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+function exportBackup(){downloadFile(JSON.stringify({application:"NEOLIFE Global Enterprise System",namespace:KEY,exportedAt:stamp(),data:db},null,2),"NEOLIFE_Data_Backup_"+today()+".json","application/json")}
+function restoreBackup(input){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const raw=JSON.parse(r.result),d=raw.data||raw;for(const k of Object.keys(d))if(k in freshData()&&!Array.isArray(d[k]))throw Error("Invalid backup structure");for(const k of ["products","batches","movements","customers","sales","payments","returns"])if(!Array.isArray(d[k]))throw Error("Backup is missing a core NEOLIFE register");if(!confirm("Replace current NEOLIFE browser records with this backup? Export a current backup first if needed."))return;db={...freshData(),...d};save();log("BACKUP_RESTORED","Backup imported on "+stamp());renderAll();toast("Backup restored.")}catch(e){toast("Backup file is invalid or incompatible.")}};r.readAsText(f);input.value=""}
 initialise();
 </script>
 </body>
