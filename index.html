@@ -211,7 +211,12 @@ th{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5p
   <h3>Registered Product Catalogue</h3>
   <div class="form">
    <div class="field"><label>Search products</label><input id="productSearch" placeholder="Name, code or barcode" oninput="renderProducts()"></div>
-   <div class="field"><label>Filter division</label><select id="productFilter" onchange="renderProducts()"><option value="">All divisions</option></select></div>
+   <div class="field">
+  <label>Filter division</label>
+  <select id="productFilter" onchange="syncProductDivisionFromFilter()">
+    <option value="">All divisions</option>
+  </select>
+</div>
   </div>
   <div class="table-wrap" id="productTable"></div>
  </div>
