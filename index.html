@@ -236,14 +236,79 @@ function refreshSelects(){
  fillSelect("coPatient",db.patients.map(p=>({value:p.id,label:p.name+" ("+p.ref+")"})),"Select patient");
  updateBatchSelect();
 }
+
+const divisionCategoryFilters = {
+  nutrition: "",
+  wellness: "",
+  agriculture: ""
+};
+
 function renderDivisionCatalog(id){
- const d=divisions.find(x=>x.id===id);if(!d)return;const prefix=id,cardHost=$(prefix+"CategoryCards"),select=$(prefix+"Category"),tableHost=$(prefix+"Products"),search=($(prefix+"Search")?.value||"").toLowerCase();
- if(!cardHost||!select||!tableHost)return;
- const selected=select.value;select.innerHTML='<option value="">All '+safe(d.name)+' categories</option>'+d.categories.map(c=>'<option value="'+safe(c)+'">'+safe(c)+'</option>').join("");if(d.categories.includes(selected))select.value=selected;select.onchange=()=>renderDivisionCatalog(id);
- cardHost.innerHTML=d.categories.map(c=>'<button type="button" class="category-tile '+(select.value===c?'active':'')+'" data-category="'+safe(c)+'" onclick="selectDivisionCategory(\''+id+'\',this.dataset.category)">'+safe(c)+'</button>').join("");
- const rows=db.products.filter(p=>p.division===id&&(!select.value||p.category===select.value)&&[p.name,p.code,p.barcode,p.category].join(" ").toLowerCase().includes(search));
- tableHost.innerHTML=table(["Product","Category","Code / Barcode","Unit","Price","Stock","Status","Action"],rows.map(p=>['<b>'+safe(p.name)+'</b>',safe(p.category),safe(p.code)+'<br><span class="barcode-text">'+safe(p.barcode||"")+'</span>',safe(p.unit||"Piece"),fmt(p.price),totalStock(p.id),'<span class="status">'+safe(p.status)+'</span>','<button class="btn small light" onclick="editProductFromDivision(\''+p.id+'\')">EDIT IN MASTER</button>']));
+  const d=divisions.find(x=>x.id===id);
+  if(!d)return;
+
+  const prefix=id;
+  const cardHost=$(prefix+"CategoryCards");
+  const select=$(prefix+"Category");
+  const tableHost=$(prefix+"Products");
+  const search=($(prefix+"Search")?.value||"").toLowerCase();
+
+  if(!cardHost||!select||!tableHost)return;
+
+  const registrationCategory=select.value;
+
+  select.innerHTML=
+    '<option value="">Select product category</option>'+
+    d.categories.map(c=>
+      '<option value="'+safe(c)+'">'+safe(c)+'</option>'
+    ).join("");
+
+  if(d.categories.includes(registrationCategory)){
+    select.value=registrationCategory;
+  }
+
+  const activeFilter=divisionCategoryFilters[id]||"";
+
+  cardHost.innerHTML=
+    '<button type="button" class="category-tile '+
+    (!activeFilter?'active':'')+
+    '" onclick="selectDivisionCategory(\''+id+'\',\'\')">All Categories</button>'+
+    d.categories.map(c=>
+      '<button type="button" class="category-tile '+
+      (activeFilter===c?'active':'')+
+      '" data-category="'+safe(c)+
+      '" onclick="selectDivisionCategory(\''+id+'\',this.dataset.category)">'+
+      safe(c)+'</button>'
+    ).join("");
+
+  const rows=db.products.filter(p=>
+    p.division===id &&
+    (!activeFilter||p.category===activeFilter) &&
+    [p.name,p.code,p.barcode,p.category]
+      .join(" ").toLowerCase().includes(search)
+  );
+
+  tableHost.innerHTML=table(
+    ["Product","Category","Code / Barcode","Unit","Price","Stock","Status","Action"],
+    rows.map(p=>[
+      '<b>'+safe(p.name)+'</b>',
+      safe(p.category),
+      safe(p.code)+'<br><span class="barcode-text">'+safe(p.barcode||"")+'</span>',
+      safe(p.unit||"Piece"),
+      fmt(p.price),
+      totalStock(p.id),
+      '<span class="status">'+safe(p.status)+'</span>',
+      '<button class="btn small light" onclick="editProductFromDivision(\''+p.id+'\')">EDIT IN MASTER</button>'
+    ])
+  );
 }
+
+function selectDivisionCategory(id,category){
+  if(!Object.prototype.hasOwnProperty.call(divisionCategoryFilters,id))return;
+  divisionCategoryFilters[id]=category||"";
+  renderDivisionCatalog(id);
+}
+
 function selectDivisionCategory(id,category){const el=$(id+"Category");if(el){el.value=category;renderDivisionCatalog(id)}}
 function editProductFromDivision(id){showPage("products");editProduct(id)}
 function saveDivisionProduct(event,id){event.preventDefault();const prefix=id,code=$(prefix+"Code").value.trim();if(db.products.some(p=>p.code.toLowerCase()===code.toLowerCase()))return toast("Product code already exists in the enterprise catalogue.");const category=$(prefix+"Category").value;if(!category)return toast("Select a product category.");const p={id:uid("PRD"),division:id,category,name:$(prefix+"Name").value.trim(),code,barcode:$(prefix+"Barcode").value.trim()||code,unit:$(prefix+"Unit").value,cost:+$(prefix+"Cost").value||0,price:+$(prefix+"Price").value,minimum:+$(prefix+"Minimum").value||0,supplier:$(prefix+"Supplier").value.trim(),status:$(prefix+"Status").value,compliance:$(prefix+"Compliance").value.trim(),updated:stamp()};db.products.push(p);save();log("PRODUCT_SAVED",divisionName(id)+" — "+p.code+" — "+p.name);$(prefix+"ProductForm").reset();$(prefix+"Cost").value=0;$(prefix+"Minimum").value=5;renderAll();toast("Product saved to division and central catalogues.")}
