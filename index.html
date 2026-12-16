@@ -535,6 +535,355 @@ function downloadFile(content,name,type){const a=document.createElement("a"),url
 function exportBackup(){downloadFile(JSON.stringify({application:"AAMUSH Global Enterprise System",namespace:KEY,exportedAt:stamp(),data:db},null,2),"AAMUSH_Data_Backup_"+today()+".json","application/json")}
 function restoreBackup(input){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const raw=JSON.parse(r.result),d=raw.data||raw;for(const k of Object.keys(d))if(k in freshData()&&!Array.isArray(d[k]))throw Error("Invalid backup structure");for(const k of ["products","batches","movements","customers","sales","payments","returns"])if(!Array.isArray(d[k]))throw Error("Backup is missing a core AAMUSH register");if(!confirm("Replace current NEOLIFE browser records with this backup? Export a current backup first if needed."))return;db={...freshData(),...d};save();log("BACKUP_RESTORED","Backup imported on "+stamp());renderAll();toast("Backup restored.")}catch(e){toast("Backup file is invalid or incompatible.")}};r.readAsText(f);input.value=""}
 initialise();
+  
+/* ==========================================
+   AAMUSH GLOBAL ENTERPRISE SYSTEM
+   ORBITAL EXECUTIVE HOMEPAGE DESIGN
+   ========================================== */
+
+:root {
+  --aamush-deep: #123b35;
+  --aamush-green: #1c5b4d;
+  --aamush-emerald: #16866b;
+  --aamush-mint: #bce9d5;
+  --aamush-gold: #c7a45a;
+  --aamush-paper: #f6f8f5;
+}
+
+.aamush-home {
+  color: var(--aamush-deep);
+}
+
+/* ORBITAL HERO */
+
+.aamush-home .orbital-hero {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(190px, .65fr);
+  align-items: center;
+  gap: 20px;
+  min-height: 270px;
+  padding: 30px;
+  margin-bottom: 20px;
+  border-radius: 18px;
+  color: white;
+  background:
+    radial-gradient(circle at 78% 45%, #16866b55, transparent 32%),
+    linear-gradient(120deg, #123b35, #1c5b4d 72%, #123b35);
+  border: 1px solid #c7a45a55;
+  box-shadow: 0 12px 35px #123b3520;
+}
+
+.aamush-home .orbital-hero:before,
+.aamush-home .orbital-hero:after {
+  content: "";
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border: 1px solid #bce9d522;
+  border-radius: 50%;
+  right: -90px;
+  top: -35px;
+  pointer-events: none;
+}
+
+.aamush-home .orbital-hero:after {
+  width: 260px;
+  height: 260px;
+  right: -48px;
+  top: 5px;
+  border-color: #c7a45a55;
+}
+
+.aamush-home .hero-copy {
+  position: relative;
+  z-index: 2;
+}
+
+.aamush-home .eyebrow {
+  color: #d8c18b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.3px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.aamush-home .orbital-hero h1 {
+  color: white;
+  font-size: clamp(25px, 3vw, 38px);
+  line-height: 1.12;
+  letter-spacing: -.8px;
+  margin: 0 0 12px;
+}
+
+.aamush-home .hero-description {
+  color: #d5e9df;
+  font-size: 12px;
+  line-height: 1.8;
+  max-width: 680px;
+  margin: 0;
+}
+
+.aamush-home .hero-actions {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-top: 21px;
+}
+
+.aamush-home .hero-actions .btn {
+  padding: 11px 16px;
+  border-radius: 8px;
+  font-size: 11px;
+}
+
+.aamush-home .hero-actions .btn.gold {
+  background: var(--aamush-gold);
+  color: #17372e;
+}
+
+/* ORBITAL EMBLEM */
+
+.aamush-home .orbital-emblem {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 245px;
+  justify-self: center;
+  filter: drop-shadow(0 8px 18px #0005);
+}
+
+/* SECTION HEADINGS */
+
+.aamush-home .section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 23px 0 13px;
+}
+
+.aamush-home .section-heading h2 {
+  margin: 0;
+  font-size: 16px;
+  color: var(--aamush-deep);
+}
+
+.aamush-home .section-heading p {
+  color: #71847a;
+  font-size: 11px;
+  margin: 5px 0 0;
+}
+
+/* EXECUTIVE METRIC CARDS */
+
+.aamush-home .metric-card {
+  background: white;
+  border: 1px solid #e1eae4;
+  border-radius: 12px;
+  padding: 15px;
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.aamush-home .metric-card:after {
+  content: "";
+  position: absolute;
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  right: -25px;
+  bottom: -30px;
+  background: #bce9d544;
+}
+
+.aamush-home .metric-card small {
+  display: block;
+  color: #71847a;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .5px;
+}
+
+.aamush-home .metric-card strong {
+  display: block;
+  color: var(--aamush-deep);
+  font-size: 23px;
+  margin: 10px 0 4px;
+  overflow-wrap: anywhere;
+}
+
+.aamush-home .metric-card span {
+  color: var(--aamush-emerald);
+  font-size: 10px;
+}
+
+/* COMMERCIAL DIVISION PANELS */
+
+.aamush-home .division-panel {
+  background: white;
+  border: 1px solid #e1eae4;
+  border-radius: 13px;
+  padding: 17px;
+  border-top: 3px solid var(--aamush-emerald);
+  min-width: 0;
+}
+
+.aamush-home .division-panel:nth-child(2) {
+  border-top-color: var(--aamush-gold);
+}
+
+.aamush-home .division-panel:nth-child(3) {
+  border-top-color: var(--aamush-green);
+}
+
+.aamush-home .division-panel h3 {
+  color: var(--aamush-deep);
+  font-size: 14px;
+  margin: 0 0 9px;
+}
+
+.aamush-home .division-panel p {
+  color: #71847a;
+  font-size: 11px;
+  line-height: 1.7;
+  min-height: 55px;
+}
+
+.aamush-home .division-panel .division-count {
+  color: var(--aamush-emerald);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.aamush-home .division-panel .btn {
+  margin-top: 12px;
+}
+
+/* SPECIALIST WORKSPACES */
+
+.aamush-home .workspace-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.aamush-home .workspace-tile {
+  display: block;
+  text-align: left;
+  padding: 14px;
+  min-width: 0;
+  border: 1px solid #e1eae4;
+  background: white;
+  border-radius: 11px;
+  color: var(--aamush-deep);
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.aamush-home .workspace-tile:hover {
+  border-color: var(--aamush-emerald);
+  transform: translateY(-2px);
+  box-shadow: 0 7px 17px #123b3512;
+}
+
+.aamush-home .workspace-tile strong {
+  display: block;
+  font-size: 11px;
+  margin: 8px 0 4px;
+}
+
+.aamush-home .workspace-tile small {
+  color: #71847a;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.aamush-home .workspace-icon {
+  color: var(--aamush-emerald);
+  font-size: 20px;
+}
+
+/* TRANSACTION AND INVENTORY PANELS */
+
+.aamush-home .data-panel {
+  background: white;
+  border: 1px solid #e1eae4;
+  border-radius: 12px;
+  padding: 17px;
+  min-width: 0;
+  margin-bottom: 15px;
+}
+
+.aamush-home .data-panel h3 {
+  color: var(--aamush-deep);
+  font-size: 13px;
+  margin: 0 0 13px;
+}
+
+/* GOVERNANCE NOTICE */
+
+.aamush-home .control-notice {
+  border-left: 3px solid var(--aamush-gold);
+  background: #fbf8ef;
+  border-radius: 7px;
+  padding: 13px;
+  color: #52675b;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+/* CORPORATE FOOTER */
+
+.aamush-home .home-footer {
+  border-top: 1px solid #e1eae4;
+  text-align: center;
+  padding: 18px 8px;
+  color: #71847a;
+  font-size: 10px;
+  line-height: 1.8;
+  margin-top: 20px;
+}
+
+/* RESPONSIVE TABLET */
+
+@media(max-width:850px) {
+  .aamush-home .orbital-hero {
+    grid-template-columns: 1fr 160px;
+    padding: 22px;
+  }
+
+  .aamush-home .workspace-grid {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+  }
+}
+
+/* RESPONSIVE MOBILE */
+
+@media(max-width:600px) {
+  .aamush-home .orbital-hero {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .aamush-home .orbital-emblem {
+    width: 145px;
+    margin: 4px auto 0;
+  }
+
+  .aamush-home .orbital-hero h1 {
+    font-size: 25px;
+  }
+
+  .aamush-home .workspace-grid {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+  }
+}
+
 </script>
 </body>
 </html>
