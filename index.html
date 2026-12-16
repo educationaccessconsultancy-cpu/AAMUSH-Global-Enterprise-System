@@ -253,7 +253,215 @@
 </section>
 <section class="page" id="customers">
  <div class="heading"><div><h1>Customer Registry</h1><p>Customer and business accounts with Tanzania location records.</p></div></div>
- <div class="panel"><h3>Customer Registration</h3><form id="customerForm"><input type="hidden" id="cId"><div class="form"><div class="field"><label>Customer / Business Name *</label><input id="cName" required></div><div class="field"><label>Customer Type</label><select id="cType"><option>Individual</option><option>Retailer</option><option>Distributor</option><option>Institution</option><option>Farm / Agricultural Business</option><option>Corporate</option><option>Clinic / Practice</option></select></div><div class="field"><label>Phone Number *</label><input id="cPhone" required placeholder="+255..."></div><div class="field"><label>Email</label><input id="cEmail" type="email"></div><div class="field"><label>Country</label><select id="cCountry"><option>Tanzania</option><option>Other</option></select></div><div class="field"><label>Region *</label><select id="cRegion" required></select></div><div class="field"><label>District / City / Municipality *</label><input id="cDistrict" required></div><div class="field"><label>Ward</label><input id="cWard"></div><div class="field"><label>Street / Village / Hamlet</label><input id="cStreet"></div><div class="field"><label>Account Reference</label><input id="cAccount"></div><div class="wide field"><label>Additional Address / Notes</label><textarea id="cAddress"></textarea></div><div class="wide actions"><button class="btn">SAVE CUSTOMER</button><button class="btn light" type="button" onclick="customerFormReset()">CLEAR</button></div></div></form></div>
+ 
+<div class="panel">
+<h3>International Customer Registration</h3>
+<p class="smalltext muted">International customer and business registration with configurable geographical terminology and delivery information.</p>
+
+<form id="customerForm">
+<input type="hidden" id="cId">
+
+<h4>1. Customer Information</h4>
+<div class="form">
+<div class="field">
+<label>Customer / Business Name *</label>
+<input id="cName" required>
+</div>
+<div class="field">
+<label>Customer Type</label>
+<select id="cType">
+<option>Individual</option>
+<option>Retailer</option>
+<option>Distributor</option>
+<option>Institution</option>
+<option>Farm / Agricultural Business</option>
+<option>Corporate</option>
+<option>Clinic / Practice</option>
+</select>
+</div>
+<div class="field">
+<label>Phone Number *</label>
+<input id="cPhone" required placeholder="+255...">
+</div>
+<div class="field">
+<label>Email</label>
+<input id="cEmail" type="email">
+</div>
+<div class="field">
+<label>Account Reference</label>
+<input id="cAccount">
+</div>
+</div>
+
+<h4>2. Registered Geographical Address</h4>
+<div class="form">
+<div class="field">
+<label>Country *</label>
+<input id="cCountry" value="Tanzania" required>
+</div>
+<div class="field">
+<label>Administrative Level 1 Type</label>
+<select id="cAdmin1Type">
+<option>Region</option>
+<option>State</option>
+<option>Province</option>
+<option>Governorate</option>
+<option>Other</option>
+</select>
+</div>
+<div class="field">
+<label>Administrative Level 1 Name *</label>
+<input id="cRegion" required placeholder="Region / State / Province">
+</div>
+<div class="field">
+<label>Administrative Level 2 Type</label>
+<select id="cAdmin2Type">
+<option>District</option>
+<option>County</option>
+<option>Department</option>
+<option>Prefecture</option>
+<option>Other</option>
+</select>
+</div>
+<div class="field">
+<label>Administrative Level 2 Name *</label>
+<input id="cDistrict" required placeholder="District / County">
+</div>
+<div class="field">
+<label>Administrative Level 3 Type</label>
+<select id="cAdmin3Type">
+<option>Council</option>
+<option>Municipality</option>
+<option>City</option>
+<option>Local Government Authority</option>
+<option>Other</option>
+</select>
+</div>
+<div class="field">
+<label>Administrative Level 3 Name</label>
+<input id="cCouncil" placeholder="Council / Municipality">
+</div>
+<div class="field">
+<label>Administrative Level 4 Type</label>
+<select id="cAdmin4Type">
+<option>Ward</option>
+<option>Division</option>
+<option>Borough</option>
+<option>Other</option>
+</select>
+</div>
+<div class="field">
+<label>Administrative Level 4 Name</label>
+<input id="cWard" placeholder="Ward / Division">
+</div>
+<div class="field">
+<label>Administrative Level 5 Type</label>
+<select id="cAdmin5Type">
+<option>Village</option>
+<option>Mtaa</option>
+<option>Hamlet</option>
+<option>Locality</option>
+<option>Other</option>
+</select>
+</div>
+<div class="field">
+<label>Administrative Level 5 Name</label>
+<input id="cLocality" placeholder="Village / Mtaa / Locality">
+</div>
+<div class="field">
+<label>Administrative Level 6 Type</label>
+<select id="cAdmin6Type">
+<option>Street</option>
+<option>Sub-village</option>
+<option>Kitongoji</option>
+<option>Neighbourhood</option>
+<option>Other</option>
+</select>
+</div>
+<div class="field">
+<label>Administrative Level 6 Name</label>
+<input id="cStreet" placeholder="Street / Kitongoji">
+</div>
+<div class="field">
+<label>Postal / ZIP Code</label>
+<input id="cPostalCode">
+</div>
+<div class="field">
+<label>Physical Address / Building / Plot</label>
+<input id="cPhysicalAddress" placeholder="House, building, plot or road">
+</div>
+<div class="wide field">
+<label>Additional Address / Notes</label>
+<textarea id="cAddress"></textarea>
+</div>
+<div class="wide field">
+<label>Geographical Landmark</label>
+<input id="cLandmark" placeholder="Nearby identifiable landmark">
+</div>
+</div>
+
+<h4>3. Customer Fulfilment Preference</h4>
+<div class="form">
+<div class="field">
+<label>Fulfilment Method *</label>
+<select id="cDeliveryMethod" required>
+<option value="Collection">Customer Collection</option>
+<option value="Delivery">Delivery to Customer</option>
+</select>
+</div>
+<div class="field">
+<label>Delivery Contact Person</label>
+<input id="cDeliveryContact">
+</div>
+<div class="field">
+<label>Delivery Contact Telephone</label>
+<input id="cDeliveryPhone" placeholder="+Country Code">
+</div>
+<div class="field">
+<label>Delivery Country</label>
+<input id="cDeliveryCountry" placeholder="Same as registered address">
+</div>
+<div class="field">
+<label>Delivery Region / State / Province</label>
+<input id="cDeliveryRegion">
+</div>
+<div class="field">
+<label>Delivery District / County</label>
+<input id="cDeliveryDistrict">
+</div>
+<div class="field">
+<label>Delivery Council / Municipality</label>
+<input id="cDeliveryCouncil">
+</div>
+<div class="field">
+<label>Delivery Ward</label>
+<input id="cDeliveryWard">
+</div>
+<div class="field">
+<label>Delivery Village / Mtaa / Locality</label>
+<input id="cDeliveryLocality">
+</div>
+<div class="field">
+<label>Delivery Street / Kitongoji</label>
+<input id="cDeliveryStreet">
+</div>
+<div class="wide field">
+<label>Complete Delivery Address</label>
+<textarea id="cDeliveryAddress" placeholder="Enter the full delivery address if different from the registered address"></textarea>
+</div>
+<div class="wide field">
+<label>Delivery Instructions</label>
+<textarea id="cDeliveryInstructions" placeholder="Access instructions, directions and special delivery information"></textarea>
+</div>
+</div>
+
+<div class="wide actions">
+<button class="btn">SAVE CUSTOMER</button>
+<button class="btn light" type="button" onclick="customerFormReset()">CLEAR</button>
+</div>
+</form>
+</div>
+
  <div class="panel"><h3>Registered Customers</h3><input class="search" id="customerSearch" placeholder="Search name, phone or location" oninput="renderCustomers()"><div class="table-wrap" id="customerTable"></div></div>
 </section>
 <section class="page" id="sales">
