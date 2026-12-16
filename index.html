@@ -330,7 +330,36 @@ const divisions=[
 {id:"wellness",name:"Wellness & Lifestyle",description:"Wellness, personal care and lifestyle products.",categories:["Personal Care","Skin Care","Facial Care","Hair Care","Body Care","Bath and Shower Products","Oral Care","Dental Hygiene Accessories","Beauty and Cosmetic Products","Make-up and Beauty Accessories","Fragrance and Personal Scent","Deodorants and Antiperspirants","Home and Personal Hygiene","Sanitation and Hygiene Products","Wellness Accessories","Fitness and Exercise Accessories","Massage and Relaxation Products","Sleep and Comfort Products","Lifestyle Products","Travel and Everyday Wellness Accessories","Personal Grooming Tools","Natural and Botanical Personal Care","Foot Care Products","Men's Grooming","Women's Personal Care"],controls:["Product Classification","Supplier Documentation","Batch Tracking","Expiry Monitoring Where Applicable","Product Safety Records","Quality Assurance","Customer Feedback"]},
 {id:"agriculture",name:"Agriculture & Farm Solutions",description:"Agricultural products, farm supplies, crop production, livestock and farm management.",categories:["Seeds and Planting Materials","Cereal Seeds","Vegetable Seeds","Legume Seeds","Oilseed Crops","Seedlings and Nursery Materials","Fertilisers and Plant Nutrition","Organic Fertilisers","Inorganic Fertilisers","Compound NPK Fertilisers","Micronutrient Fertilisers","Foliar Fertilisers","Soil and Land Management","Soil Conditioners","Organic Soil Amendments","Compost and Manure","Crop Protection and Plant Health","Insecticides","Fungicides","Herbicides","Biological Crop Protection","Animal Nutrition and Feed","Cattle Feed","Poultry Feed","Pig Feed","Goat and Sheep Feed","Fish Feed","Livestock and Animal Farm Inputs","Veterinary and Animal Health Products","Farm Equipment and Machinery","Tractors and Farm Machinery","Harvesting Equipment","Irrigation and Water Management","Drip Irrigation Systems","Water Pumps","Farm Infrastructure and Supplies","Greenhouse Materials","Agricultural Tools and Technology","Sprayers and Applicators","Precision Agriculture Technology","Farm Management and Production","Organic Farming Supplies","Aquaculture Supplies"],controls:["Agricultural Product Registration","Agricultural Product Classification","Crop and Variety Identification","Seed Quality and Germination Records","Nutrient Composition Records","Active Ingredient and Formulation Records","Supplier and Import Documentation","Batch and Lot Tracking","Manufacturing and Production Records","Expiry and Shelf-Life Monitoring","Storage and Handling Requirements","Agricultural Product Safety Records","Quality Inspection and Assurance","Product Recall and Traceability","Agricultural Distribution Records","Farm and Customer Traceability","Equipment Serial Number Tracking","Warranty and Maintenance Records","Agricultural Regulatory Compliance"]}
 ];
-const regions=["Arusha","Dar es Salaam","Dodoma","Geita","Iringa","Kagera","Katavi","Kigoma","Kilimanjaro","Lindi","Manyara","Mara","Mbeya","Morogoro","Mtwara","Mwanza","Njombe","Pemba North","Pemba South","Pwani","Rukwa","Ruvuma","Shinyanga","Simiyu","Singida","Songwe","Tabora","Tanga","Unguja North","Unguja South","Unguja West"];
+
+const regions = [
+  "Arusha",
+  "Dar es Salaam",
+  "Dodoma",
+  "Geita",
+  "Iringa",
+  "Kagera",
+  "Katavi",
+  "Kigoma",
+  "Kilimanjaro",
+  "Lindi",
+  "Manyara",
+  "Mara",
+  "Mbeya",
+  "Morogoro",
+  "Mtwara",
+  "Mwanza",
+  "Njombe",
+  "Pwani",
+  "Rukwa",
+  "Ruvuma",
+  "Shinyanga",
+  "Simiyu",
+  "Singida",
+  "Songwe",
+  "Tabora",
+  "Tanga"
+];
+
 function freshData(){return {products:[],batches:[],movements:[],customers:[],sales:[],payments:[],returns:[],suppliers:[],purchases:[],patients:[],consultations:[],botanicals:[],compliance:[],expenses:[],staff:[],audit:[]};}
 function loadData(){try{const d=JSON.parse(localStorage.getItem(KEY));return d&&typeof d==="object"?{...freshData(),...d}:freshData()}catch(e){return freshData()}}
 let db=loadData(),cart=[],cameraStream=null,reportRows=[];
