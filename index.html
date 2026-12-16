@@ -883,6 +883,55 @@ initialise();
     grid-template-columns: repeat(2, minmax(0,1fr));
   }
 }
+  
+/* ==========================================
+   AAMUSH NAVIGATION INTERACTION PROTECTION
+   ========================================== */
+
+/* Keep the application navigation interactive */
+header,
+nav,
+.sidebar,
+.sidebar-nav,
+.main-nav,
+.app-sidebar,
+.menu,
+.nav-menu {
+  position: relative;
+  z-index: 100;
+  pointer-events: auto;
+}
+
+/* Ensure navigation links and buttons receive clicks */
+header a,
+header button,
+nav a,
+nav button,
+.sidebar a,
+.sidebar button,
+.sidebar-nav a,
+.sidebar-nav button,
+.main-nav a,
+.main-nav button,
+.app-sidebar a,
+.app-sidebar button,
+.menu a,
+.menu button,
+.nav-menu a,
+.nav-menu button {
+  pointer-events: auto;
+  cursor: pointer;
+  position: relative;
+  z-index: 101;
+}
+
+/* Keep decorative hero elements from intercepting interaction */
+.aamush-home .orbital-hero::before,
+.aamush-home .orbital-hero::after,
+.aamush-home .metric-card::after {
+  pointer-events: none;
+}
+
 
 </script>
 </body>
