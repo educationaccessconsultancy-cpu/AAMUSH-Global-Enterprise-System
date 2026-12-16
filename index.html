@@ -150,6 +150,50 @@
 }
   
 @media print{.sidebar,.topbar,.no-print,.actions{display:none!important}.app{display:block}.content{padding:0}.page{display:none!important}.page.active{display:block!important}body{background:white}}
+.aamush-home .home-footer {
+  border-top: 1px solid #e1eae4;
+  text-align: center;
+  padding: 18px 8px;
+  color: #71847a;
+  font-size: 10px;
+  line-height: 1.8;
+  margin-top: 20px;
+}
+
+/* RESPONSIVE TABLET */
+
+@media(max-width:850px) {
+  .aamush-home .orbital-hero {
+    grid-template-columns: 1fr 160px;
+    padding: 22px;
+  }
+
+  .aamush-home .workspace-grid {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+  }
+}
+
+/* RESPONSIVE MOBILE */
+
+@media(max-width:600px) {
+  .aamush-home .orbital-hero {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .aamush-home .orbital-emblem {
+    width: 145px;
+    margin: 4px auto 0;
+  }
+
+  .aamush-home .orbital-hero h1 {
+    font-size: 25px;
+  }
+
+  .aamush-home .workspace-grid {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+  }
+}
 </style>
 </head>
 <body>
@@ -839,50 +883,7 @@ initialise();
 
 /* CORPORATE FOOTER */
 
-.aamush-home .home-footer {
-  border-top: 1px solid #e1eae4;
-  text-align: center;
-  padding: 18px 8px;
-  color: #71847a;
-  font-size: 10px;
-  line-height: 1.8;
-  margin-top: 20px;
-}
 
-/* RESPONSIVE TABLET */
-
-@media(max-width:850px) {
-  .aamush-home .orbital-hero {
-    grid-template-columns: 1fr 160px;
-    padding: 22px;
-  }
-
-  .aamush-home .workspace-grid {
-    grid-template-columns: repeat(2, minmax(0,1fr));
-  }
-}
-
-/* RESPONSIVE MOBILE */
-
-@media(max-width:600px) {
-  .aamush-home .orbital-hero {
-    grid-template-columns: 1fr;
-    padding: 20px;
-  }
-
-  .aamush-home .orbital-emblem {
-    width: 145px;
-    margin: 4px auto 0;
-  }
-
-  .aamush-home .orbital-hero h1 {
-    font-size: 25px;
-  }
-
-  .aamush-home .workspace-grid {
-    grid-template-columns: repeat(2, minmax(0,1fr));
-  }
-}
   
 /* ==========================================
    AAMUSH NAVIGATION INTERACTION PROTECTION
