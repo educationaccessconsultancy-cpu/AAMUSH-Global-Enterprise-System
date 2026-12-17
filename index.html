@@ -356,66 +356,72 @@
 </select>
 </div>
 <div class="field">
-<select id="cAdmin3">
-  <option value="">Select Council / Municipality</option>
-  <option value="Ilala">Ilala Municipal Council</option>
-  <option value="Kinondoni">Kinondoni Municipal Council</option>
-  <option value="Temeke">Temeke Municipal Council</option>
-  <option value="Ubungo">Ubungo Municipal Council</option>
-  <option value="Kigamboni">Kigamboni Municipal Council</option>
-</select>
-<option>Council</option>
-<option>Municipality</option>
-<option>City</option>
-<option>Local Government Authority</option>
-<option>Other</option>
-</select>
-  <label>Administrative Level 3 Name</label>
-<select id="cAdmin3">
-  <option value="">Select Council / Municipality</option>
-</select>
-</div>
+
 <div class="field">
-<label>Administrative Level 3 Name</label>
-<input id="cCouncil" placeholder="Council / Municipality">
+  <label>Administrative Level 3 — Local Government Authority</label>
+  <select id="cAdmin3">
+    <option value="">Select Council</option>
+  </select>
 </div>
+
 <div class="field">
-<label>Administrative Level 4 Type</label>
-<select id="cAdmin4Type">
-<option>Ward</option>
-<option>Division</option>
-<option>Borough</option>
-<option>Other</option>
-</select>
+  <label>Administrative Level 3 Type</label>
+  <input id="cAdmin3Type" readonly placeholder="Council classification">
 </div>
+
 <div class="field">
-<label>Administrative Level 4 Name</label>
-<input id="cWard" placeholder="Ward / Division">
+  <label>Administrative Level 4 — Ward</label>
+  <select id="cAdmin4Type">
+    <option value="Ward">Ward</option>
+  </select>
+  <select id="cWard">
+    <option value="">Select Ward</option>
+  </select>
 </div>
+
 <div class="field">
-<label>Administrative Level 5 Type</label>
-<select id="cAdmin5Type">
-<option>Village</option>
-<option>Mtaa</option>
-<option>Hamlet</option>
-<option>Locality</option>
-<option>Other</option>
-</select>
+  <label>Administrative Level 5 Type</label>
+  <select id="cAdmin5Type">
+    <option value="">Select locality type</option>
+    <option value="Village">Village</option>
+    <option value="Mtaa">Mtaa</option>
+  </select>
 </div>
+
 <div class="field">
-<label>Administrative Level 5 Name</label>
-<input id="cLocality" placeholder="Village / Mtaa / Locality">
+  <label>Administrative Level 5 — Village / Mtaa</label>
+  <select id="cLocality">
+    <option value="">Select Village / Mtaa</option>
+  </select>
 </div>
+
 <div class="field">
-<label>Administrative Level 6 Type</label>
-<select id="cAdmin6Type">
-<option>Street</option>
-<option>Sub-village</option>
-<option>Kitongoji</option>
-<option>Neighbourhood</option>
-<option>Other</option>
-</select>
+  <label>Administrative Level 6 Type</label>
+  <select id="cAdmin6Type">
+    <option value="">Select locality subdivision</option>
+    <option value="Kitongoji">Kitongoji</option>
+    <option value="Street">Street</option>
+    <option value="Neighbourhood">Neighbourhood</option>
+  </select>
 </div>
+
+<div class="field">
+  <label>Administrative Level 6 — Kitongoji / Street / Neighbourhood</label>
+  <select id="cStreet">
+    <option value="">Select subdivision</option>
+  </select>
+</div>
+
+<div class="field">
+  <label>Postal / ZIP Code</label>
+  <input id="cPostalCode" placeholder="Enter postal code">
+</div>
+
+<div class="field">
+  <label>Physical Address / Building / Plot</label>
+  <input id="cPhysicalAddress" placeholder="House, building, plot or road">
+</div>
+
 <div class="field">
 <label>Administrative Level 6 Name</label>
 <input id="cStreet" placeholder="Street / Kitongoji">
